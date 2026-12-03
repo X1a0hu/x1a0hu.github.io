@@ -86,12 +86,12 @@
   color: var(--g500);
 }
 
-/* 分类导航 Tabs（自适应多分类胶囊 + 微缩封面预览条） */
+/* 分类导航 Tabs（自适应多分类胶囊 + 微缩封面预览条，同心圆角 12px = 8px + 4px） */
 .tabs {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 5px;
+  padding: 4px;
   margin-bottom: 16px;
   border-radius: var(--r-m);
   border: 1px solid var(--border);
@@ -105,21 +105,23 @@
   gap: 10px;
   min-height: 40px;
   padding: 6px 18px;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--r-s);
   background: transparent;
   color: var(--g600);
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   font-weight: 500;
-  transition: background-color .22s, color .22s, box-shadow .22s, transform .15s;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), scale 150ms var(--ease-out);
 }
 
-.tab-btn:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .tab-btn:hover {
+    color: var(--ink);
+  }
 }
 
 .tab-btn:active {
-  transform: scale(.98);
+  scale: 0.96;
 }
 
 .tab-btn.is-active {
@@ -213,9 +215,9 @@
 
 .step {
   margin: 0;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 1.4;
 }
 
 .count-pill {
@@ -565,10 +567,16 @@
   transition: transform .22s cubic-bezier(.22, 1, .36, 1), filter .22s;
 }
 
-.spine-item:hover,
 .spine-item:focus-visible {
   transform: translateY(-7px);
   z-index: 4;
+}
+
+@media (hover: hover) {
+  .spine-item:hover {
+    transform: translateY(-7px);
+    z-index: 4;
+  }
 }
 
 .spine-item.is-selected {
@@ -692,6 +700,8 @@
   border-radius: var(--r-s);
   overflow: hidden;
   background: var(--g200);
+  outline: 1px solid var(--img-rim);
+  outline-offset: -1px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .16);
 }
 
@@ -701,6 +711,8 @@
   border-radius: var(--r-xs);
   overflow: hidden;
   background: var(--g200);
+  outline: 1px solid var(--img-rim);
+  outline-offset: -1px;
   flex-shrink: 0;
 }
 
@@ -764,11 +776,6 @@
   border-radius: 50%;
   background: #131311;
   transform: translate(-50%, -50%);
-}
-
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
 }
 
 .opt-toggle:focus-visible {
@@ -3067,9 +3074,14 @@
     padding: 14px;
   }
 
-  .search-pill,
+  .search-pill {
+    width: 100%;
+    height: 38px;
+  }
+
   .search-pill input {
     width: 100%;
+    font-size: 1rem;
   }
 }
 

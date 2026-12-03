@@ -15,6 +15,23 @@
     { id: 'about', label: '关于', href: './about.html', section: '关于' },
   ];
 
+  function appendArrowLink(parent, labelText, href, arrowChar, external = true) {
+    const a = document.createElement('a');
+    a.href = href;
+    if (external) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    const text = document.createElement('span');
+    text.textContent = labelText;
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = arrowChar;
+    a.append(text, arrow);
+    parent.appendChild(a);
+    return a;
+  }
+
   const headerEl = document.querySelector('[data-site-header]');
   if (headerEl) {
     const activePage = headerEl.getAttribute('data-page') || '';
@@ -68,7 +85,13 @@
     gh.href = githubUrl;
     gh.target = '_blank';
     gh.rel = 'noopener noreferrer';
-    gh.innerHTML = '<span>GitHub</span><span class="site-nav-ext" aria-hidden="true">↗</span>';
+    const ghLabel = document.createElement('span');
+    ghLabel.textContent = 'GitHub';
+    const ghExt = document.createElement('span');
+    ghExt.className = 'site-nav-ext';
+    ghExt.setAttribute('aria-hidden', 'true');
+    ghExt.textContent = '↗';
+    gh.append(ghLabel, ghExt);
     nav.appendChild(gh);
 
     headerEl.append(brand, nav);
@@ -85,25 +108,11 @@
     const links = document.createElement('div');
     links.className = 'site-footer-links';
 
-    const ghLink = document.createElement('a');
-    ghLink.href = githubUrl;
-    ghLink.target = '_blank';
-    ghLink.rel = 'noopener noreferrer';
-    ghLink.textContent = 'GitHub ↗';
-
-    const srcLink = document.createElement('a');
-    srcLink.href = sourceUrl;
-    srcLink.target = '_blank';
-    srcLink.rel = 'noopener noreferrer';
-    srcLink.textContent = 'Source ↗';
-
-    links.append(ghLink, srcLink);
+    appendArrowLink(links, 'GitHub', githubUrl, '↗', true);
+    appendArrowLink(links, '仓库源码', sourceUrl, '↗', true);
 
     if (showTop) {
-      const topLink = document.createElement('a');
-      topLink.href = '#top';
-      topLink.textContent = '回到顶部 ↑';
-      links.appendChild(topLink);
+      appendArrowLink(links, '回到顶部', '#top', '↑', false);
     }
 
     footerEl.append(copy, links);

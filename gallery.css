@@ -37,20 +37,23 @@
 .filter-chip {
   position: relative;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
-  padding: 8px 0;
+  min-height: 36px;
+  padding: 6px 2px;
   border: 0;
   background: none;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--muted);
   white-space: nowrap;
-  transition: color 0.2s ease;
+  transition: color 150ms var(--ease-out);
 }
 
-.filter-chip:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .filter-chip:hover {
+    color: var(--ink);
+  }
 }
 
 .filter-chip.is-active {
@@ -61,8 +64,7 @@
 .filter-chip.is-active::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   bottom: 0;
   height: 2px;
   background: var(--accent);
@@ -70,9 +72,9 @@
 
 .chip-count {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-  color: var(--dim);
+  color: var(--muted);
 }
 
 .filter-chip.is-active .chip-count {
@@ -226,6 +228,8 @@
   overflow: hidden;
   border-radius: 2px;
   background: var(--surface-frame);
+  outline: 1px solid var(--img-rim);
+  outline-offset: -1px;
 }
 
 .card-img,
@@ -234,18 +238,24 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s ease, filter 0.35s ease;
+  transition: transform 0.35s var(--ease-out), filter 0.35s var(--ease-out);
 }
 
-.photo-card:hover .card-img,
 .photo-card:focus-visible .card-img {
   transform: scale(1.018);
   filter: brightness(1.05);
 }
 
-.gallery-grid.is-dragging .photo-card:hover .card-img {
-  transform: none;
-  filter: none;
+@media (hover: hover) {
+  .photo-card:hover .card-img {
+    transform: scale(1.018);
+    filter: brightness(1.05);
+  }
+
+  .gallery-grid.is-dragging .photo-card:hover .card-img {
+    transform: none;
+    filter: none;
+  }
 }
 
 .card-video {
@@ -380,8 +390,8 @@
 
 /* 暗房全屏灯箱：顶部栏 + 居中照片 + 底部双栏说明与同组缩略图 */
 .lightbox {
-  width: 100vw;
-  height: 100svh;
+  width: 100%;
+  height: 100dvh;
   max-width: none;
   max-height: none;
   margin: 0;
@@ -392,6 +402,7 @@
   color: var(--ink);
   box-shadow: none;
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .lightbox::backdrop {
@@ -705,7 +716,7 @@
   }
 
   .photo-card {
-    flex-basis: min(320px, calc(100vw - 40px));
+    flex-basis: min(320px, calc(100% - 40px));
     padding: 26px 12px 26px;
   }
 

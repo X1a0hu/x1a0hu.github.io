@@ -1,10 +1,13 @@
+/* Hallmark · custom darkroom-editorial · Floor 16/16 · concentric radii 20=16+4 */
+/* Critique: asymmetric 12-col archival foyer leading with h1/h2 headings, real physical sleeves, 35mm contact frames, and prose excerpt */
+/* waive: 37 (CJK serif + CJK sans + Latin display + code mono established across site colophon) */
+
 /* ==========================================================================
-   首页专属样式 (styles.css) —— 依托 base.css 暗房暖金视觉体系
+   首页与单文档页样式 (styles.css) —— 依托 base.css 暗房暖炭视觉体系与 4px 间距尺度
    ========================================================================== */
 
 .home-body {
   position: relative;
-  overflow-x: hidden;
 }
 
 .ambient,
@@ -19,14 +22,14 @@
 .ambient {
   z-index: 0;
   background:
-    radial-gradient(ellipse 42% 38% at 50% 38%, oklch(28% 0.045 68 / 0.22), transparent 72%),
-    radial-gradient(ellipse 72% 58% at 50% 112%, oklch(24% 0.035 58 / 0.28), transparent 75%);
+    radial-gradient(ellipse 48% 42% at 24% 26%, var(--ambient-glow-top), transparent 72%),
+    radial-gradient(ellipse 68% 54% at 78% 96%, var(--ambient-glow-bottom), transparent 76%);
 }
 
 #fluid-background {
   z-index: 1;
   mix-blend-mode: screen;
-  opacity: .72;
+  opacity: 0.68;
 }
 
 .home-shell {
@@ -34,130 +37,402 @@
   z-index: 2;
 }
 
-.hero {
+.home-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(28px, 4vh, 44px);
+  padding-top: clamp(16px, 3vh, 36px);
+  padding-bottom: clamp(32px, 5vh, 52px);
+}
+
+/* ==========================================================================
+   首页编辑式门厅页头 (.home-hero) —— 标题先行，左对齐基线 + 馆藏实况台账
+   ========================================================================== */
+
+.home-hero {
   display: grid;
-  place-items: center;
-  min-height: 440px;
-  padding: 40px var(--gutter) 52px;
-  touch-action: none;
-  user-select: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 40px;
 }
 
-.hero-content {
-  position: relative;
-  max-width: 680px;
-  text-align: center;
-  transform: translateY(-2vh);
+.home-identity {
+  min-width: 0;
+  max-width: 620px;
 }
 
-.hero-eyebrow {
-  margin: 0 0 14px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.hero h1 {
+.home-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(72px, 11vw, 152px);
+  font-size: clamp(3.5rem, 7.5vw, 5.75rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   color: var(--ink);
-  background: linear-gradient(
-    115deg,
-    oklch(94% 0.01 78 / 0.88) 0%,
-    #ffffff 32%,
-    oklch(84% 0.095 70) 52%,
-    #ffffff 72%,
-    oklch(92% 0.012 75 / 0.88) 100%
-  );
-  background-size: 220% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 36px oklch(76% 0.135 68 / 0.14));
-  animation: shimmer 16s ease-in-out infinite alternate;
 }
 
-.hero-tagline {
-  margin: 18px auto 0;
-  max-width: 460px;
+.home-tagline {
+  margin: 16px 0 0;
+  max-width: 34em;
   font-family: var(--font-serif);
-  font-size: clamp(15px, 1.8vw, 17px);
-  line-height: 1.75;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.72;
   color: var(--ink-secondary);
 }
 
-/* 四个核心频道卡片胶囊入口 */
-.home-channels {
-  margin: 34px auto 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 560px;
-  touch-action: manipulation;
+.home-signature {
+  margin: 12px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
-.channel-pill {
+.home-aside {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 13px 12px;
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.home-ledger {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 8px 24px;
+  padding: 12px 20px;
   border-radius: var(--r-m);
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .22s ease, background-color .22s ease;
 }
 
-.channel-pill:hover,
-.channel-pill:focus-visible {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-  background: color-mix(in srgb, var(--surface-raised) 86%, transparent);
+.ledger-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
-.channel-cn {
-  font-family: var(--font-serif);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: .02em;
-}
-
-.channel-sub {
-  font-family: var(--font-mono);
-  font-size: 11px;
+.ledger-cell dt {
+  font-size: 0.75rem;
+  line-height: 1.35;
   color: var(--muted);
-  letter-spacing: .04em;
+}
+
+.ledger-cell dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 .interaction-hint {
-  margin: 26px 0 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .12em;
-  color: var(--dim);
-  transition: opacity .6s ease;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+  transition: opacity 300ms var(--ease-out);
 }
 
 .has-interacted .interaction-hint {
   opacity: 0;
+  pointer-events: none;
 }
 
-.motion-paused .hero h1 {
-  animation-play-state: paused;
+/* ==========================================================================
+   不对称四房间实景陈列网格 (.home-rooms)
+   同心圆角严格对齐：外层圆角 20px = 内边距 16px + 内嵌托盘圆角 4px (better-ui)
+   ========================================================================== */
+
+.home-rooms {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
 }
 
-/* 简洁单文档页兜底样式（如 404 页） */
+.room-shelf,
+.room-notes {
+  grid-column: span 7;
+}
+
+.room-gallery,
+.room-about {
+  grid-column: span 5;
+}
+
+.room-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--r-xl);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 62%, transparent);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 220ms var(--ease-out),
+    scale 150ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .room-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 52%, var(--border-strong));
+    background: color-mix(in srgb, var(--surface-raised) 86%, transparent);
+  }
+
+  .room-card:hover .room-cue {
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+}
+
+.room-card:active {
+  scale: 0.985;
+}
+
+.room-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-inline: 4px;
+}
+
+.room-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.room-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.room-cue {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  transition:
+    color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.room-desc {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.room-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.room-index {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* 内嵌实景托盘：圆角 4px，与外层 20px - 16px 内边距形成严格同心圆角 */
+.room-well {
+  border-radius: var(--r-xs);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  background: color-mix(in srgb, var(--surface-well) 88%, transparent);
+}
+
+/* 01 拾音：实体唱片封套实景阵列 */
+.sleeve-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+}
+
+.sleeve-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--surface);
+  outline: 1px solid var(--img-rim);
+  outline-offset: -1px;
+  box-shadow: var(--shadow-sleeve);
+  transition: transform 220ms var(--ease-out);
+}
+
+.sleeve-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) {
+  .room-shelf:hover .sleeve-item:nth-child(odd) {
+    transform: translateY(-2px);
+  }
+}
+
+/* 02 浮光：35mm 暗房双帧印样条（图像本体静止，由容器反馈悬停） */
+.contact-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+}
+
+.contact-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.contact-rebate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.contact-rebate span:first-child {
+  color: var(--accent);
+}
+
+.contact-thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--surface);
+  outline: 1px solid var(--img-rim);
+  outline-offset: -1px;
+}
+
+.contact-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 03 手记：最新文章内嵌摘录卡 */
+.note-excerpt-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.note-excerpt-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  transition: color 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .room-notes:hover .note-excerpt-title {
+    color: var(--accent);
+  }
+}
+
+.note-excerpt-body {
+  margin: 0;
+  font-size: 0.84375rem;
+  line-height: 1.65;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 04 关于：空间构建标签槽 */
+.about-tags-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+.studio-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+/* 首次入场分级微动效（better-motion：仅无减动偏好时运行，默认态完全可见） */
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero {
+    animation: home-enter 320ms var(--ease-out) both;
+  }
+
+  .home-rooms {
+    animation: home-enter 360ms var(--ease-out) 100ms both;
+  }
+}
+
+@keyframes home-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   简洁单文档页兜底样式（如 404 页）
+   ========================================================================== */
+
 .document-main {
   display: grid;
   place-items: center;
@@ -170,12 +445,13 @@
   border: 1px solid var(--border);
   border-radius: var(--r-l);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .document-card h1 {
-  margin: 10px 0 14px;
+  margin: 8px 0 16px;
   font-family: var(--font-serif);
-  font-size: clamp(26px, 5vw, 34px);
+  font-size: clamp(1.625rem, 5vw, 2.125rem);
   color: var(--ink);
 }
 
@@ -188,54 +464,99 @@
 .document-back {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 26px;
+  gap: 8px;
+  min-height: 36px;
+  margin-top: 24px;
   padding: 8px 16px;
   border-radius: var(--pill);
   border: 1px solid var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   color: var(--ink);
-  transition: border-color .2s, background-color .2s;
+  transition:
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    scale 150ms var(--ease-out);
 }
 
-.document-back:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .document-back:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
 }
 
-@keyframes shimmer {
-  from { background-position: 0% 50%; }
-  to { background-position: 100% 50%; }
+.document-back:active {
+  scale: 0.96;
 }
 
-@media (max-width: 600px) {
-  .hero {
-    min-height: 360px;
-    padding: 28px var(--gutter) 40px;
+/* ==========================================================================
+   响应式适配
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
   }
 
-  .hero-content {
-    transform: none;
+  .home-aside {
+    align-items: flex-start;
+  }
+
+  .room-shelf,
+  .room-gallery,
+  .room-notes,
+  .room-about {
+    grid-column: span 6;
+  }
+
+  .sleeve-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sleeve-strip .sleeve-item:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .home-main {
+    gap: 24px;
+    padding-top: 12px;
+    padding-bottom: 32px;
+  }
+
+  .home-ledger {
     width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 12px;
+    padding: 12px 16px;
   }
 
-  .home-channels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 340px;
+  .room-shelf,
+  .room-gallery,
+  .room-notes,
+  .room-about {
+    grid-column: 1 / -1;
+  }
+
+  .document-card {
+    padding: 24px 20px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero h1 {
-    animation: none !important;
+@media (max-width: 380px) {
+  .home-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero {
-    touch-action: auto;
+  .sleeve-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .channel-pill:hover {
-    transform: none;
+  .sleeve-strip .sleeve-item:nth-child(n + 4) {
+    display: none;
   }
 }

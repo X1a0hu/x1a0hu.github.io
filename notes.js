@@ -161,7 +161,9 @@
     tags.forEach(tag => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `note-filter-btn${tag === activeTag ? ' is-active' : ''}`;
+      const active = tag === activeTag;
+      btn.className = `note-filter-btn${active ? ' is-active' : ''}`;
+      btn.setAttribute('aria-pressed', String(active));
       btn.textContent = tag === 'all' ? '全部' : tag;
       btn.addEventListener('click', () => {
         activeTag = tag;
@@ -254,6 +256,13 @@
     }
 
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (pushUrl) {
+      const readerTitle = document.getElementById('reader-title');
+      if (readerTitle) {
+        readerTitle.setAttribute('tabindex', '-1');
+        readerTitle.focus({ preventScroll: true });
+      }
+    }
   }
 
   function showIndex(pushUrl = false) {

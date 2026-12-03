@@ -188,10 +188,15 @@
 
   function applyTheme(theme) {
     const isDark = theme === 'dark';
+    rootEl.classList.add('is-switching-theme');
     rootEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
     themeBtn?.classList.toggle('is-on', isDark);
     themeBtn?.setAttribute('aria-pressed', String(isDark));
     if (metaThemeColor) metaThemeColor.content = isDark ? '#0e0d0c' : '#f4f2ec';
+    void rootEl.offsetHeight;
+    requestAnimationFrame(() => {
+      rootEl.classList.remove('is-switching-theme');
+    });
   }
 
   applyTheme(shelfConfig.defaultTheme === 'dark' ? 'dark' : 'light');
