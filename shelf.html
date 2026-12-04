@@ -1,128 +1,123 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark" id="top">
+<html lang="zh-CN" id="top">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0e0d0c" id="meta-theme-color" />
-    <meta name="description" content="拾音，HULAB 的实体唱片与演出现场归档，收纳真实拥有的 CD、白胶与演出票根。" />
+    <meta name="theme-color" content="#f8f4ed" />
+    <meta name="description" content="拾音，HULAB 的实体唱片内页手账与演出现场票根归档。" />
     <meta property="og:title" content="拾音 · HULAB" />
-    <meta property="og:description" content="实体唱片（CD / 白胶）与演出现场票根收藏室。" />
+    <meta property="og:description" content="把真正拥有的实体唱片与去过的演出现场，安静收进纸页里。" />
     <meta property="og:type" content="website" />
     <title>拾音 · HULAB</title>
-    <link rel="icon" href="./favicon.svg?v=hulab" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.svg?v=paper-1" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Space+Grotesk:wght@500;700&display=swap" />
-    <link rel="stylesheet" href="./base.css?v=hulab-21" />
-    <link rel="stylesheet" href="./shelf.css?v=hulab-21" />
-    <script defer src="./site.config.js?v=hulab-21"></script>
-    <script defer src="./shell.js?v=hulab-21"></script>
-    <script defer src="./shelf.config.js?v=hulab-21"></script>
-    <script defer src="./shelf.js?v=hulab-21"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="./base.css?v=paper-1" />
+    <link rel="stylesheet" href="./shelf.css?v=paper-1" />
+    <script defer src="./site.config.js?v=paper-1"></script>
+    <script defer src="./shell.js?v=paper-1"></script>
+    <script defer src="./shelf.config.js?v=paper-1"></script>
+    <script defer src="./shelf.js?v=paper-1"></script>
   </head>
   <body class="shelf-body">
-    <a class="skip-link" href="#media-stage">跳到藏品陈列架</a>
+    <a class="skip-link" href="#shelf-catalogue">跳到藏品手账目录</a>
 
     <div class="site-shell">
-      <header class="site-header" data-site-header data-page="shelf">
-        <a class="site-brand" href="./">
-          <span class="site-brand-name">HULAB</span>
-          <span class="site-brand-sep" aria-hidden="true">/</span>
-          <span class="site-brand-section">拾音</span>
-        </a>
-        <nav class="site-nav" aria-label="全站主导航">
-          <a class="site-nav-link" href="./">首页</a>
-          <a class="site-nav-link" href="./gallery.html">画廊</a>
-          <a class="site-nav-link" href="./shelf.html" aria-current="page">书影音</a>
-          <a class="site-nav-link" href="./notes.html">笔记</a>
-          <a class="site-nav-link" href="./about.html">关于</a>
-        </nav>
-      </header>
+      <div class="site-header-wrap">
+        <header class="site-header" data-site-header data-page="shelf">
+          <a class="site-brand" href="./">
+            <span class="brand-seal" aria-hidden="true"></span>
+            <span class="site-brand-name">HULAB</span>
+            <span class="site-brand-sep" aria-hidden="true">/</span>
+            <span class="site-brand-section">拾音</span>
+          </a>
+          <nav class="site-nav" aria-label="全站主导航">
+            <a class="site-nav-link" href="./">首页</a>
+            <a class="site-nav-link" href="./notes.html">手记</a>
+            <a class="site-nav-link" href="./gallery.html">浮光</a>
+            <a class="site-nav-link" href="./shelf.html" aria-current="page">拾音</a>
+            <a class="site-nav-link" href="./about.html">关于</a>
+          </nav>
+        </header>
+      </div>
 
       <main class="shelf-main site-container" aria-labelledby="shelf-title">
-        <section class="page-hero shelf-hero">
+        <section class="page-hero">
           <div>
-            <p class="page-eyebrow">01 · 实体唱片与演出现场</p>
             <h1 class="page-title" id="shelf-title">拾音</h1>
           </div>
           <div class="page-intro">
-            <p class="page-subtitle" id="shelf-subtitle">把真正拥有的实体唱片与去过的演出现场，安静收进架子里。</p>
+            <p class="page-subtitle" id="shelf-subtitle">把真正拥有的实体唱片与去过的演出现场，安静收进纸页里。</p>
             <p class="page-meta" id="shelf-summary"></p>
           </div>
         </section>
 
-        <nav class="tabs" id="tabs" aria-label="媒介分类切换"></nav>
+        <!-- 纸本章节切换与载体/年份筛选 -->
+        <section class="shelf-toolbar" aria-label="拾音分类与筛选">
+          <div class="toolbar-primary">
+            <div class="chapter-tabs" id="shelf-tabs" role="tablist" aria-label="藏品类别"></div>
 
-        <section class="box share-box" aria-labelledby="shelf-heading">
-          <div class="shelf-controls">
-            <div class="where-row">
-              <div class="step-row">
-                <h2 class="step" id="shelf-heading">Albums · 实体唱片</h2>
-                <span class="count-pill" id="category-count">12</span>
-                <div class="segmented" id="era-picker" role="group" aria-label="载体或年份筛选"></div>
-              </div>
-
-              <div class="right-tools">
-                <div class="search-pill">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                  <input type="search" id="shelf-filter" placeholder="筛选唱片、载体或场馆..." aria-label="筛选当前分类作品" />
-                </div>
-
-                <div class="opts">
-                  <button type="button" class="opt-toggle" id="toggle-jacket" aria-pressed="false" aria-label="展开选中专辑封面" title="在侧脊旁展开选中专辑封面页">
-                    <span class="opt-label">封面</span>
-                    <span class="opt-track"><span class="opt-thumb"></span></span>
-                  </button>
-                  <button type="button" class="opt-toggle is-on" id="toggle-theme" aria-pressed="true" aria-label="暗房深色模式" title="切换暗房深色或暖纸浅色">
-                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-                    <span class="opt-label">暗房</span>
-                    <span class="opt-track"><span class="opt-thumb"></span></span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="look-bar" id="look" role="tablist" aria-label="拟物展示样式切换"></div>
-          </div>
-
-          <div class="well">
-            <div class="post" id="post-card">
-              <div class="media-stage" id="media-stage" aria-live="polite"></div>
-            </div>
-
-            <div class="spotlight" id="spotlight">
-              <div class="spotlight-cover-wrap" id="spotlight-cover-wrap"></div>
-              <div class="spotlight-body">
-                <div class="spotlight-top">
-                  <span class="spotlight-rank" id="spotlight-rank">#01</span>
-                  <span class="spotlight-year" id="spotlight-year">2010</span>
-                  <span class="spotlight-rating" id="spotlight-rating" hidden></span>
-                  <span class="spotlight-formats" id="spotlight-formats"></span>
-                </div>
-                <h3 class="spotlight-title" id="spotlight-title">万能青年旅店</h3>
-                <p class="spotlight-creator" id="spotlight-creator">万能青年旅店</p>
-                <p class="spotlight-edition" id="spotlight-edition" hidden></p>
-                <p class="spotlight-note" id="spotlight-note"></p>
-              </div>
-              <div class="spotlight-nav">
-                <button type="button" class="spot-btn" id="spot-prev" aria-label="上一项">←</button>
-                <button type="button" class="spot-btn" id="spot-next" aria-label="下一项">→</button>
-              </div>
-            </div>
-
-            <div class="index-drawer">
-              <div class="index-header">
-                <span id="index-title">馆藏索引 · 点击任意条目定位详情</span>
-                <span id="index-summary">共 12 项</span>
-              </div>
-              <ol class="lines" id="titles"></ol>
+            <div class="search-field">
+              <label class="sr-only" for="shelf-filter">筛选当前分类藏品</label>
+              <input
+                type="search"
+                id="shelf-filter"
+                name="q"
+                autocomplete="off"
+                placeholder="检索作品、音乐人或场馆…"
+              />
             </div>
           </div>
+
+          <div class="subfilter-bar" id="subfilter-bar" role="group" aria-label="按载体或年份筛选"></div>
+        </section>
+
+        <p class="sr-only" id="shelf-live-status" aria-live="polite"></p>
+
+        <!-- 当前展读唱片内页评注 (Liner Notes Spread，票根模式下自动收起) -->
+        <section class="liner-spread" id="liner-spread" aria-label="当前展读唱片内页">
+          <div class="liner-visual">
+            <div class="sleeve-stage">
+              <div class="sleeve-jacket">
+                <img id="liner-cover" src="./covers/oys-self-titled.jpg" alt="" width="220" height="220" decoding="async" />
+              </div>
+              <div class="disc-peek is-cd" id="liner-disc" aria-hidden="true">
+                <span class="disc-hole"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="liner-notes-body">
+            <div class="liner-kicker">
+              <span class="liner-index" id="liner-index">No. 01</span>
+              <span id="liner-year">2010</span>
+              <span class="liner-format" id="liner-format">实体 CD</span>
+            </div>
+
+            <h2 class="liner-title" id="liner-title">万能青年旅店</h2>
+            <p class="liner-creator" id="liner-creator">万能青年旅店</p>
+            <p class="liner-edition" id="liner-edition"></p>
+            <p class="liner-quote" id="liner-note"></p>
+
+            <div class="liner-nav">
+              <button type="button" class="liner-step-btn" id="liner-prev" aria-label="查看上一张唱片">上一张</button>
+              <button type="button" class="liner-step-btn" id="liner-next" aria-label="查看下一张唱片">下一张</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 唱片画册网格 / 演出纸质票根夹页 -->
+        <section class="catalogue-section" id="shelf-catalogue" aria-label="馆藏列表">
+          <noscript><p class="shelf-empty">请启用 JavaScript 以浏览唱片内页与演出票根。</p></noscript>
         </section>
       </main>
 
       <footer class="site-footer" data-site-footer>
-        <p>© 2026 HULAB</p>
+        <div class="footer-colophon">
+          <p class="footer-motto">留一点纸上空白，慢慢写，慢慢走。</p>
+          <p class="footer-copy">© 2026 HULAB (@X1a0hu)</p>
+        </div>
       </footer>
     </div>
   </body>

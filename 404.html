@@ -3,29 +3,40 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0e0d0c" />
+    <meta name="theme-color" content="#f8f4ed" />
+    <meta name="description" content="页面未找到，回到 HULAB 纸上个人空间首页。" />
     <title>404 · HULAB</title>
-    <link rel="icon" href="/favicon.svg?v=hulab" type="image/svg+xml" />
-    <link rel="stylesheet" href="/base.css?v=hulab-21" />
-    <link rel="stylesheet" href="/styles.css?v=hulab-21" />
-    <script defer src="/site.config.js?v=hulab-21"></script>
-    <script defer src="/shell.js?v=hulab-21"></script>
+    <link rel="icon" href="/favicon.svg?v=paper-1" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="/base.css?v=paper-1" />
+    <link rel="stylesheet" href="/styles.css?v=paper-1" />
+    <script defer src="/site.config.js?v=paper-1"></script>
+    <script defer src="/shell.js?v=paper-1"></script>
   </head>
   <body>
     <div class="site-shell">
-      <header class="site-header" data-site-header>
-        <a class="site-brand" href="/"><span class="site-brand-name">HULAB</span></a>
-      </header>
+      <div class="site-header-wrap">
+        <header class="site-header" data-site-header>
+          <a class="site-brand" href="/">
+            <span class="brand-seal" aria-hidden="true"></span>
+            <span class="site-brand-name">HULAB</span>
+          </a>
+        </header>
+      </div>
       <main class="document-main">
-        <article class="document-card">
-          <p class="page-eyebrow">404 · 迷路小径</p>
-          <h1>这里还没有足迹。</h1>
-          <p>这个页面可能已移动，也可能还没开始书写。</p>
-          <a class="document-back" href="/"><span aria-hidden="true">←</span><span>回到 HULAB 首页</span></a>
+        <article class="document-sheet">
+          <h1>这一页还是空白。</h1>
+          <p>你翻到的地址可能已经移走，或者还没有落下字迹。</p>
+          <a class="editorial-link" href="/"><span aria-hidden="true">←</span> 回到首页扉页</a>
         </article>
       </main>
       <footer class="site-footer" data-site-footer data-back-top="false">
-        <p>© 2026 HULAB</p>
+        <div class="footer-colophon">
+          <p class="footer-motto">留一点纸上空白，慢慢写，慢慢走。</p>
+          <p class="footer-copy">© 2026 HULAB (@X1a0hu)</p>
+        </div>
       </footer>
     </div>
   </body>

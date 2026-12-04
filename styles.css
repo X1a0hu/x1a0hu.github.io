@@ -1,427 +1,488 @@
-/* Hallmark · custom darkroom-editorial · Floor 16/16 · concentric radii 20=16+4 */
-/* Critique: asymmetric 12-col archival foyer leading with h1/h2 headings, real physical sleeves, 35mm contact frames, and prose excerpt */
-/* waive: 37 (CJK serif + CJK sans + Latin display + code mono established across site colophon) */
+/* Hallmark · custom warm-paper-monograph · genre: editorial · posture: restrained */
+/* Critique: literary personal folio with asymmetric 7:5 opening spread, double-ruled essay spread, hairline work index, and understated warm-paper marginalia */
 
 /* ==========================================================================
-   首页与单文档页样式 (styles.css) —— 依托 base.css 暗房暖炭视觉体系与 4px 间距尺度
+   首页与单页短笺样式 (styles.css) —— 纸本杂志与独立画册排印
    ========================================================================== */
-
-.home-body {
-  position: relative;
-}
-
-.ambient,
-#fluid-background {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.ambient {
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 48% 42% at 24% 26%, var(--ambient-glow-top), transparent 72%),
-    radial-gradient(ellipse 68% 54% at 78% 96%, var(--ambient-glow-bottom), transparent 76%);
-}
-
-#fluid-background {
-  z-index: 1;
-  mix-blend-mode: screen;
-  opacity: 0.68;
-}
-
-.home-shell {
-  position: relative;
-  z-index: 2;
-}
 
 .home-main {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(28px, 4vh, 44px);
-  padding-top: clamp(16px, 3vh, 36px);
-  padding-bottom: clamp(32px, 5vh, 52px);
 }
 
 /* ==========================================================================
-   首页编辑式门厅页头 (.home-hero) —— 标题先行，左对齐基线 + 馆藏实况台账
+   1. 卷首扉页 (.folio-hero) —— 大片留白、人物自述与单幅装裱画页
    ========================================================================== */
 
-.home-hero {
+.folio-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 24px 40px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 48px var(--col-gap);
+  padding-top: clamp(48px, 7vh, 88px);
+  padding-bottom: clamp(64px, 9vh, 112px);
 }
 
-.home-identity {
+.hero-prose {
   min-width: 0;
-  max-width: 620px;
+  max-width: 36rem;
 }
 
-.home-title {
+.hero-heading {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 7.5vw, 5.75rem);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-family: var(--font-serif);
+  font-size: clamp(2.375rem, 4.6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
-.home-tagline {
-  margin: 16px 0 0;
-  max-width: 34em;
+.hero-seal-rule {
+  width: 40px;
+  height: 0;
+  margin: 28px 0;
+  border: 0;
+  border-top: 2px solid var(--accent);
+}
+
+.hero-bio {
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1rem, 1.35vw, 1.125rem);
-  line-height: 1.72;
-  color: var(--ink-secondary);
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.9;
+  color: var(--ink-2);
 }
 
-.home-signature {
-  margin: 12px 0 0;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--muted);
+.hero-bio strong {
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.home-aside {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 36px;
+}
+
+/* 右侧纸本卡纸装裱插页 */
+.hero-plate {
+  margin: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
   gap: 12px;
 }
 
-.home-ledger {
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  gap: 8px 24px;
-  padding: 12px 20px;
-  border-radius: var(--r-m);
-  border: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
-  background: color-mix(in srgb, var(--surface) 74%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.plate-mat {
+  padding: clamp(16px, 2.2vw, 24px);
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
 }
 
-.ledger-cell {
+.plate-mat img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  outline: 1px solid var(--img-rim);
+  outline-offset: -1px;
+}
+
+.plate-caption {
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   2. 纸本章节通用双栏骨架 (.folio-section / .editorial-split)
+   ========================================================================== */
+
+.folio-section {
+  padding-bottom: clamp(64px, 8vh, 104px);
+}
+
+.editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: start;
+  gap: 32px var(--col-gap);
+  padding-top: 40px;
+}
+
+.split-head {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 12px;
 }
 
-.ledger-cell dt {
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: var(--muted);
-}
-
-.ledger-cell dd {
+.section-heading {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 
-.interaction-hint {
+.section-lead {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
+  max-width: 24ch;
+  font-size: 0.9375rem;
+  line-height: 1.75;
   color: var(--muted);
-  transition: opacity 300ms var(--ease-out);
 }
 
-.has-interacted .interaction-hint {
-  opacity: 0;
-  pointer-events: none;
+.split-body {
+  min-width: 0;
 }
 
 /* ==========================================================================
-   不对称四房间实景陈列网格 (.home-rooms)
-   同心圆角严格对齐：外层圆角 20px = 内边距 16px + 内嵌托盘圆角 4px (better-ui)
+   3. 卷一：主打手记散文排印 (.lead-essay)
    ========================================================================== */
 
-.home-rooms {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.room-shelf,
-.room-notes {
-  grid-column: span 7;
-}
-
-.room-gallery,
-.room-about {
-  grid-column: span 5;
-}
-
-.room-card {
-  position: relative;
+.lead-essay {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  min-width: 0;
-  padding: 16px;
-  border-radius: var(--r-xl);
-  border: 1px solid color-mix(in srgb, var(--border-strong) 62%, transparent);
-  background: color-mix(in srgb, var(--surface) 80%, transparent);
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition:
-    transform 220ms var(--ease-out),
-    scale 150ms var(--ease-out),
-    border-color 180ms var(--ease-out),
-    background-color 180ms var(--ease-out);
-}
-
-@media (hover: hover) {
-  .room-card:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--accent) 52%, var(--border-strong));
-    background: color-mix(in srgb, var(--surface-raised) 86%, transparent);
-  }
-
-  .room-card:hover .room-cue {
-    color: var(--accent);
-    transform: translateX(2px);
-  }
-}
-
-.room-card:active {
-  scale: 0.985;
-}
-
-.room-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-inline: 4px;
-}
-
-.room-heading-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: 12px;
+  max-width: 40rem;
 }
 
-.room-title {
-  margin: 0;
+.essay-date {
   font-family: var(--font-serif);
-  font-size: clamp(1.375rem, 2vw, 1.625rem);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.room-cue {
-  flex-shrink: 0;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: var(--muted);
-  transition:
-    color 180ms var(--ease-out),
-    transform 180ms var(--ease-out);
-}
-
-.room-desc {
-  margin: 0;
-  max-width: 46ch;
   font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--ink-secondary);
-}
-
-.room-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
-.room-index {
-  font-family: var(--font-mono);
-  color: var(--accent);
-  font-weight: 500;
+.essay-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
 }
 
-/* 内嵌实景托盘：圆角 4px，与外层 20px - 16px 内边距形成严格同心圆角 */
-.room-well {
-  border-radius: var(--r-xs);
-  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
-  background: color-mix(in srgb, var(--surface-well) 88%, transparent);
-}
-
-/* 01 拾音：实体唱片封套实景阵列 */
-.sleeve-strip {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  padding: 12px;
-}
-
-.sleeve-item {
-  position: relative;
-  aspect-ratio: 1;
-  border-radius: 3px;
-  overflow: hidden;
-  background: var(--surface);
-  outline: 1px solid var(--img-rim);
-  outline-offset: -1px;
-  box-shadow: var(--shadow-sleeve);
-  transition: transform 220ms var(--ease-out);
-}
-
-.sleeve-item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.essay-title a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+  transition:
+    color 160ms var(--ease-out),
+    text-decoration-color 160ms var(--ease-out);
 }
 
 @media (hover: hover) {
-  .room-shelf:hover .sleeve-item:nth-child(odd) {
-    transform: translateY(-2px);
+  .essay-title a:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
   }
 }
 
-/* 02 浮光：35mm 暗房双帧印样条（图像本体静止，由容器反馈悬停） */
-.contact-strip {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  padding: 12px;
+.essay-excerpt {
+  margin: 4px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.92;
+  color: var(--ink-2);
 }
 
-.contact-frame {
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 2.9em;
+  font-weight: 600;
+  line-height: 0.86;
+  padding-inline-end: 12px;
+  padding-top: 4px;
+  color: var(--accent);
+}
+
+.more-notes-list {
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+
+.more-note-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.more-note-title {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  color: var(--ink);
+  transition: color 160ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .more-note-item:hover .more-note-title {
+    color: var(--accent);
+  }
+}
+
+.more-note-date {
+  flex-shrink: 0;
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   4. 卷二：手艺与造物细线目录 (.ruled-index)
+   ========================================================================== */
+
+.ruled-index {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--rule);
+}
+
+.index-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px var(--col-gap);
+  padding-block: 24px;
+  border-top: 1px solid var(--rule);
+  transition: background-color 160ms var(--ease-out);
+}
+
+.index-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.index-row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.index-row-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  transition: color 160ms var(--ease-out);
+}
+
+.index-row-desc {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.index-row-action {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--muted);
+  transition: color 160ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .index-row:hover .index-row-title,
+  .index-row:hover .index-row-action {
+    color: var(--accent);
+  }
+}
+
+/* ==========================================================================
+   5. 卷尾边角：闲暇拾遗暖纸附页 (.marginalia-band) —— 影像与唱片安静点缀
+   ========================================================================== */
+
+.marginalia-band {
+  background-color: var(--paper-warm);
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(56px, 7vh, 88px);
+}
+
+.marginalia-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px var(--col-gap);
+  position: relative;
+}
+
+.marginalia-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.marginalia-col + .marginalia-col {
+  padding-inline-start: clamp(28px, 4vw, 56px);
+  border-inline-start: 1px solid var(--rule);
+}
+
+.marginalia-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.marginalia-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.marginalia-sub {
+  margin: 8px 0 24px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* 左栏：两帧纸上小印样 */
+.mini-prints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px var(--col-gap);
+}
+
+.mini-print {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
 
-.contact-rebate {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
+.mini-print-frame {
+  padding: 8px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  margin-bottom: 4px;
 }
 
-.contact-rebate span:first-child {
-  color: var(--accent);
-}
-
-.contact-thumb {
-  aspect-ratio: 16 / 9;
-  border-radius: 2px;
-  overflow: hidden;
-  background: var(--surface);
+.mini-print-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   outline: 1px solid var(--img-rim);
   outline-offset: -1px;
 }
 
-.contact-thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* 03 手记：最新文章内嵌摘录卡 */
-.note-excerpt-box {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-}
-
-.note-excerpt-title {
-  margin: 0;
+.mini-print-title {
   font-family: var(--font-serif);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: var(--ink);
-  transition: color 180ms var(--ease-out);
+  transition: color 160ms var(--ease-out);
 }
 
 @media (hover: hover) {
-  .room-notes:hover .note-excerpt-title {
+  .mini-print:hover .mini-print-title {
     color: var(--accent);
   }
 }
 
-.note-excerpt-body {
-  margin: 0;
-  font-size: 0.84375rem;
-  line-height: 1.65;
-  color: var(--muted);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-
-/* 04 关于：空间构建标签槽 */
-.about-tags-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 16px;
-}
-
-.studio-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  border-radius: var(--pill);
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
-  font-family: var(--font-sans);
+.mini-print-meta {
   font-size: 0.75rem;
-  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
 }
 
-/* 首次入场分级微动效（better-motion：仅无减动偏好时运行，默认态完全可见） */
+/* 右栏：三张夜里常听的唱片随记（微缩封套 + 一句随感） */
+.listening-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+.listening-item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.listening-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 16px;
+}
+
+.listening-cover {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  outline: 1px solid var(--img-rim);
+  outline-offset: -1px;
+}
+
+.listening-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.listening-work {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  transition: color 160ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .listening-link:hover .listening-work {
+    color: var(--accent);
+  }
+}
+
+.listening-artist {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.listening-quote {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* 一次安静克制的纸页浮现（仅无减动偏好时运行，默认态完全可见） */
 @media (prefers-reduced-motion: no-preference) {
-  .home-hero {
-    animation: home-enter 320ms var(--ease-out) both;
-  }
-
-  .home-rooms {
-    animation: home-enter 360ms var(--ease-out) 100ms both;
+  .folio-hero {
+    animation: folio-settle 420ms var(--ease-out) both;
   }
 }
 
-@keyframes home-enter {
+@keyframes folio-settle {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -430,133 +491,83 @@
 }
 
 /* ==========================================================================
-   简洁单文档页兜底样式（如 404 页）
+   404 等单页短笺样式 (.document-main)
    ========================================================================== */
 
 .document-main {
   display: grid;
   place-items: center;
-  padding: 48px var(--gutter);
+  padding: 64px var(--gutter);
 }
 
-.document-card {
-  width: min(520px, 100%);
-  padding: 36px 32px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+.document-sheet {
+  width: min(480px, 100%);
+  padding-block: 32px;
+  border-block: 3px double var(--rule-ink);
 }
 
-.document-card h1 {
-  margin: 8px 0 16px;
+.document-sheet h1 {
+  margin: 0 0 12px;
   font-family: var(--font-serif);
-  font-size: clamp(1.625rem, 5vw, 2.125rem);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
   color: var(--ink);
 }
 
-.document-card p {
-  margin: 0;
-  color: var(--ink-secondary);
+.document-sheet p {
+  margin: 0 0 24px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   line-height: 1.8;
-}
-
-.document-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  margin-top: 24px;
-  padding: 8px 16px;
-  border-radius: var(--pill);
-  border: 1px solid var(--border-strong);
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: var(--ink);
-  transition:
-    border-color 180ms var(--ease-out),
-    background-color 180ms var(--ease-out),
-    scale 150ms var(--ease-out);
-}
-
-@media (hover: hover) {
-  .document-back:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-}
-
-.document-back:active {
-  scale: 0.96;
+  color: var(--ink-2);
 }
 
 /* ==========================================================================
    响应式适配
    ========================================================================== */
 
-@media (max-width: 960px) {
-  .home-hero {
+@media (max-width: 900px) {
+  .folio-hero {
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 20px;
+    gap: 40px;
+    padding-top: 36px;
+    padding-bottom: 56px;
   }
 
-  .home-aside {
-    align-items: flex-start;
+  .hero-plate {
+    max-width: 440px;
   }
 
-  .room-shelf,
-  .room-gallery,
-  .room-notes,
-  .room-about {
-    grid-column: span 6;
-  }
-
-  .sleeve-strip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .sleeve-strip .sleeve-item:nth-child(n + 5) {
-    display: none;
-  }
-}
-
-@media (max-width: 680px) {
-  .home-main {
+  .editorial-split {
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
-    padding-top: 12px;
-    padding-bottom: 32px;
+    padding-top: 28px;
   }
 
-  .home-ledger {
-    width: 100%;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px 12px;
-    padding: 12px 16px;
+  .section-lead {
+    max-width: 48ch;
   }
 
-  .room-shelf,
-  .room-gallery,
-  .room-notes,
-  .room-about {
-    grid-column: 1 / -1;
+  .marginalia-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
   }
 
-  .document-card {
-    padding: 24px 20px;
+  .marginalia-col + .marginalia-col {
+    padding-inline-start: 0;
+    padding-top: 40px;
+    border-inline-start: 0;
+    border-top: 1px solid var(--rule);
   }
 }
 
-@media (max-width: 380px) {
-  .home-ledger {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 560px) {
+  .index-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 20px;
   }
 
-  .sleeve-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .sleeve-strip .sleeve-item:nth-child(n + 4) {
-    display: none;
+  .mini-prints {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -1,4 +1,4 @@
-// 手记（笔记）页面逻辑：支持分类筛选与纯文本 Markdown (.md) 即时排版渲染
+// 手记（笔记）页面逻辑：纸书目录筛选与纯文本 Markdown (.md) 即时排印渲染
 (() => {
   'use strict';
 
@@ -14,7 +14,7 @@
   const siteName = siteCfg.name || 'HULAB';
   setText('notes-title', notesCfg.title || '手记');
   setText('notes-subtitle', notesCfg.subtitle);
-  setText('notes-count', `共 ${items.length} 篇记录`);
+  setText('notes-count', `共 ${items.length} 篇手记`);
 
   const listSection = document.getElementById('notes-index-view');
   const readerSection = document.getElementById('notes-reader-view');
@@ -41,7 +41,6 @@
     return s;
   }
 
-  // 轻量安全的 Markdown 转 HTML 解析器
   function renderMarkdown(md) {
     const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
     const out = [];
@@ -101,7 +100,7 @@
       if (hMatch) {
         flushPara();
         closeList();
-        const level = Math.min(3, hMatch[1].length + 1); // 文章内 # 渲染为 h2，保持单页唯一 h1
+        const level = Math.min(3, hMatch[1].length + 1);
         out.push(`<h${level}>${formatInline(hMatch[2])}</h${level}>`);
         continue;
       }
@@ -179,6 +178,14 @@
     listEl.textContent = '';
     const visible = activeTag === 'all' ? items : items.filter(i => i.tag === activeTag);
 
+    if (visible.length === 0) {
+      const p = document.createElement('p');
+      p.className = 'notes-empty';
+      p.textContent = '该分类下还没有文章。';
+      listEl.appendChild(p);
+      return;
+    }
+
     visible.forEach(item => {
       const a = document.createElement('a');
       a.className = 'note-row';
@@ -240,7 +247,7 @@
     setText('reader-date', post.date || '');
     setText('reader-tag', post.tag || '');
     setText('reader-title', post.title || '');
-    if (proseEl) proseEl.innerHTML = '<p>正在加载内容…</p>';
+    if (proseEl) proseEl.innerHTML = '<p>正在展开书页…</p>';
 
     try {
       if (post.content) {
@@ -252,7 +259,7 @@
         if (proseEl) proseEl.innerHTML = renderMarkdown(md);
       }
     } catch {
-      if (proseEl) proseEl.innerHTML = `<p>${escapeHtml(post.summary || '暂时无法加载正文内容。')}</p>`;
+      if (proseEl) proseEl.innerHTML = `<p>${escapeHtml(post.summary || '暂时无法读取正文内容。')}</p>`;
     }
 
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -274,12 +281,17 @@
     document.title = `${notesCfg.title || '手记'} · ${siteName}`;
     if (readerSection) readerSection.hidden = true;
     if (listSection) listSection.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  document.getElementById('reader-back')?.addEventListener('click', e => {
+  const handleBack = e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     showIndex(true);
-  });
+  };
+
+  document.getElementById('reader-back')?.addEventListener('click', handleBack);
+  document.getElementById('reader-back-bottom')?.addEventListener('click', handleBack);
 
   window.addEventListener('popstate', () => {
     const slug = new URLSearchParams(location.search).get('post');

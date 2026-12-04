@@ -3,192 +3,222 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0e0d0c" />
-    <meta name="description" content="HULAB 的个人空间，记录代码、影像、实体唱片与随手笔记。" />
-    <meta property="og:title" content="HULAB · 个人空间" />
-    <meta property="og:description" content="留一点空间，安放代码、影像、唱片与偶尔冒出的想法。" />
+    <meta name="theme-color" content="#f8f4ed" />
+    <meta name="description" content="HULAB，@X1a0hu 的纸上个人空间。安放代码、日常手记，以及闲暇时的光影与旧唱片。" />
+    <meta property="og:title" content="HULAB · 纸上个人空间" />
+    <meta property="og:description" content="留一点空白，安放代码、文字与慢下来的日常。" />
     <meta property="og:type" content="website" />
     <title>HULAB · 个人空间</title>
-    <link rel="icon" href="./favicon.svg?v=hulab" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.svg?v=paper-1" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Space+Grotesk:wght@500;700&display=swap" />
-    <link rel="stylesheet" href="./base.css?v=hulab-21" />
-    <link rel="stylesheet" href="./styles.css?v=hulab-21" />
-    <script defer src="./site.config.js?v=hulab-21"></script>
-    <script defer src="./gallery.config.js?v=hulab-21"></script>
-    <script defer src="./shelf.config.js?v=hulab-21"></script>
-    <script defer src="./notes.config.js?v=hulab-21"></script>
-    <script defer src="./shell.js?v=hulab-21"></script>
-    <script defer src="./vendor/fluid.js"></script>
-    <script defer src="./app.js?v=hulab-21"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="./base.css?v=paper-1" />
+    <link rel="stylesheet" href="./styles.css?v=paper-1" />
+    <script defer src="./site.config.js?v=paper-1"></script>
+    <script defer src="./notes.config.js?v=paper-1"></script>
+    <script defer src="./gallery.config.js?v=paper-1"></script>
+    <script defer src="./shelf.config.js?v=paper-1"></script>
+    <script defer src="./shell.js?v=paper-1"></script>
+    <script defer src="./app.js?v=paper-1"></script>
   </head>
   <body class="home-body">
-    <a class="skip-link" href="#home-channels">跳到四个房间入口</a>
-    <div class="ambient" aria-hidden="true"></div>
-    <canvas id="fluid-background" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#home-main">跳到正文内容</a>
 
-    <div class="site-shell home-shell">
-      <header class="site-header" data-site-header data-page="home">
-        <a class="site-brand" href="./"><span class="site-brand-name">HULAB</span></a>
-        <nav class="site-nav" aria-label="全站主导航">
-          <a class="site-nav-link" href="./gallery.html">画廊</a>
-          <a class="site-nav-link" href="./shelf.html">书影音</a>
-          <a class="site-nav-link" href="./notes.html">笔记</a>
-          <a class="site-nav-link" href="./about.html">关于</a>
-          <a class="site-nav-link" href="https://github.com/X1a0hu" target="_blank" rel="noopener noreferrer">
-            <span>GitHub</span><span class="site-nav-ext" aria-hidden="true">↗</span>
+    <div class="site-shell">
+      <div class="site-header-wrap">
+        <header class="site-header" data-site-header data-page="home">
+          <a class="site-brand" href="./">
+            <span class="brand-seal" aria-hidden="true"></span>
+            <span class="site-brand-name">HULAB</span>
           </a>
-        </nav>
-      </header>
+          <nav class="site-nav" aria-label="全站主导航">
+            <a class="site-nav-link" href="./notes.html">手记</a>
+            <a class="site-nav-link" href="./gallery.html">浮光</a>
+            <a class="site-nav-link" href="./shelf.html">拾音</a>
+            <a class="site-nav-link" href="./about.html">关于</a>
+            <a class="site-nav-link" href="https://github.com/X1a0hu" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span><span class="site-nav-ext" aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </header>
+      </div>
 
-      <main class="home-main site-container" id="home-main">
-        <section class="home-hero" aria-labelledby="site-title">
-          <div class="home-identity">
-            <h1 class="home-title" id="site-title">HULAB</h1>
-            <p class="home-tagline" id="site-tagline">留一点空间，安放代码、影像、唱片与偶尔冒出的想法。</p>
-            <p class="home-signature" id="hero-handle">@X1a0hu · 个人空间</p>
+      <main class="home-main" id="home-main">
+        <!-- 卷首扉页：人物自述与一帧画页 -->
+        <section class="folio-hero site-container" aria-labelledby="hero-heading">
+          <div class="hero-prose">
+            <h1 class="hero-heading" id="hero-heading">留一点空白，<br />安放代码与日常。</h1>
+            <hr class="hero-seal-rule" aria-hidden="true" />
+            <p class="hero-bio" id="hero-bio">
+              我是 <strong id="hero-handle">@X1a0hu</strong>。平日与代码和机器打交道，闲下来喜欢把步子放慢：写几篇不赶时间的随笔，拍下路过的街角与黄昏，夜里偶尔放一张买回家的旧唱片。
+            </p>
+            <div class="hero-actions">
+              <a class="btn-ink" href="./notes.html">读最近的手记</a>
+              <a class="editorial-link" href="./about.html">关于这间屋子</a>
+            </div>
           </div>
 
-          <div class="home-aside">
-            <dl class="home-ledger" aria-label="空间馆藏实况">
-              <div class="ledger-cell">
-                <dt>实体唱片</dt>
-                <dd id="stat-albums">12</dd>
-              </div>
-              <div class="ledger-cell">
-                <dt>现场票根</dt>
-                <dd id="stat-tickets">4</dd>
-              </div>
-              <div class="ledger-cell">
-                <dt>暗房影像</dt>
-                <dd id="stat-photos">4</dd>
-              </div>
-              <div class="ledger-cell">
-                <dt>日常手记</dt>
-                <dd id="stat-notes">1</dd>
-              </div>
-            </dl>
-            <p class="interaction-hint" id="interaction-hint" hidden>拖动空白处，拨动暗房光影</p>
+          <figure class="hero-plate" id="hero-plate">
+            <div class="plate-mat">
+              <img
+                id="hero-plate-img"
+                src="./photos/coast-sunset.svg"
+                alt="海岸线日落时分的暖橘色天际与海面波光"
+                width="520"
+                height="520"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="plate-caption" id="hero-plate-caption">
+              日落前的最后十分钟，天际从冷灰慢慢烧成暖橘色。吹了一会儿风，什么也没想。
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 卷一：纸上手记（文字与思考为主体） -->
+        <section class="folio-section site-container" aria-labelledby="writing-heading">
+          <hr class="rule-double" aria-hidden="true" />
+          <div class="editorial-split">
+            <div class="split-head">
+              <h2 class="section-heading" id="writing-heading">纸上手记</h2>
+              <p class="section-lead">不追热点，只记折腾技术时的所得、读书摘录与慢下来的念头。</p>
+              <a class="editorial-link" href="./notes.html">翻阅全部目录</a>
+            </div>
+
+            <div class="split-body" id="home-notes-feed">
+              <article class="lead-essay">
+                <time class="essay-date" id="lead-note-date" datetime="2026-11-28">2026.11.28</time>
+                <h3 class="essay-title">
+                  <a id="lead-note-link" href="./notes.html?post=hello-hulab">把散落各处的角落，收拢到同一个屋檐下</a>
+                </h3>
+                <p class="essay-excerpt dropcap" id="lead-note-excerpt">
+                  以前总觉得个人主页要么空荡荡只有几个外链，要么东西一多就像几个不同模板拼出来的杂货铺。这次干脆把整个空间从头拾掇了一遍，回归纸页般安静耐看的模样。房子收拾干净了，接下来只管慢慢往里放真正喜欢的东西。
+                </p>
+                <a class="editorial-link" id="lead-note-more" href="./notes.html?post=hello-hulab">展开阅读全文</a>
+              </article>
+            </div>
           </div>
         </section>
 
-        <section class="home-rooms" id="home-channels" aria-label="四个房间">
-          <!-- 01 · 拾音：实体唱片与演出现场（标题先行，无上方眉标） -->
-          <a class="room-card room-shelf" href="./shelf.html">
-            <div class="room-copy">
-              <div class="room-heading-row">
-                <h2 class="room-title">拾音</h2>
-                <span class="room-cue" aria-hidden="true">进入陈列架 →</span>
+        <!-- 卷二：手艺与造物（代码与独立空间） -->
+        <section class="folio-section site-container" aria-labelledby="craft-heading">
+          <hr class="rule-hair" aria-hidden="true" />
+          <div class="editorial-split">
+            <div class="split-head">
+              <h2 class="section-heading" id="craft-heading">手艺与造物</h2>
+              <p class="section-lead">写代码是日常功课，偏爱结构克制、没有多余负担的小工具。</p>
+            </div>
+
+            <div class="split-body">
+              <div class="ruled-index">
+                <a class="index-row" id="link-repos" href="https://github.com/X1a0hu?tab=repositories" target="_blank" rel="noopener noreferrer">
+                  <div class="index-row-main">
+                    <h3 class="index-row-title">开源仓库与实验代码</h3>
+                    <p class="index-row-desc">日常折腾的脚本、工具与技术练习，全部公开存放在 GitHub。</p>
+                  </div>
+                  <span class="index-row-action">浏览仓库</span>
+                </a>
+
+                <a class="index-row" id="link-source" href="https://github.com/X1a0hu/x1a0hu.github.io" target="_blank" rel="noopener noreferrer">
+                  <div class="index-row-main">
+                    <h3 class="index-row-title">HULAB 纸本源码</h3>
+                    <p class="index-row-desc">纯原生 HTML、CSS 与轻脚本手工排印，零框架冗余，打开即读。</p>
+                  </div>
+                  <span class="index-row-action">查看源码</span>
+                </a>
+
+                <a class="index-row" href="./about.html">
+                  <div class="index-row-main">
+                    <h3 class="index-row-title">自序与空间版记</h3>
+                    <p class="index-row-desc">关于为什么在算法信息流之外保留这样一处安静的自留地。</p>
+                  </div>
+                  <span class="index-row-action">阅读自序</span>
+                </a>
               </div>
-              <p class="room-desc">只摆真正买回家的实体 CD、白胶唱片，以及亲身去过的演出现场票根。</p>
-              <div class="room-meta">
-                <span class="room-index">01</span>
-                <span id="room-shelf-meta">12 张实体唱片，4 场现场</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 卷尾边角：日常拾遗（影像与唱片仅作安静的页尾注脚点缀） -->
+        <section class="marginalia-band" aria-label="闲暇拾遗">
+          <div class="site-container marginalia-grid">
+            <!-- 左栏：两帧随手拍 -->
+            <div class="marginalia-col">
+              <div class="marginalia-head">
+                <h2 class="marginalia-title">窗边浮光</h2>
+                <a class="editorial-link" href="./gallery.html">翻看整册</a>
+              </div>
+              <p class="marginalia-sub">路过的雨夜、窗台与海岸，顺手留下的几帧实况。</p>
+
+              <div class="mini-prints" id="home-mini-prints">
+                <a class="mini-print" href="./gallery.html">
+                  <div class="mini-print-frame">
+                    <img src="./photos/night-sky.svg" alt="" width="280" height="210" loading="lazy" decoding="async" />
+                  </div>
+                  <span class="mini-print-title">静夜微光</span>
+                  <span class="mini-print-meta">窗边，24mm f/1.4</span>
+                </a>
+
+                <a class="mini-print" href="./gallery.html">
+                  <div class="mini-print-frame">
+                    <img src="./photos/rain-window.svg" alt="" width="280" height="210" loading="lazy" decoding="async" />
+                  </div>
+                  <span class="mini-print-title">雨夜玻璃上的散景</span>
+                  <span class="mini-print-meta">街角，50mm f/1.8</span>
+                </a>
               </div>
             </div>
 
-            <div class="room-well sleeve-strip" id="home-sleeves" aria-hidden="true">
-              <div class="sleeve-item">
-                <img src="./covers/oys-self-titled.jpg" alt="" width="96" height="96" decoding="async" />
+            <!-- 右栏：三张夜里常听的唱片随记 -->
+            <div class="marginalia-col">
+              <div class="marginalia-head">
+                <h2 class="marginalia-title">夜里拾音</h2>
+                <a class="editorial-link" href="./shelf.html">展开手账</a>
               </div>
-              <div class="sleeve-item">
-                <img src="./covers/oys-cable-temple.jpg" alt="" width="96" height="96" decoding="async" />
-              </div>
-              <div class="sleeve-item">
-                <img src="./covers/pink-floyd-dsotm.jpg" alt="" width="96" height="96" decoding="async" />
-              </div>
-              <div class="sleeve-item">
-                <img src="./covers/yao-xiangjianhenwan-24.jpg" alt="" width="96" height="96" decoding="async" />
-              </div>
-              <div class="sleeve-item">
-                <img src="./covers/cuntie-alive-in-china.jpg" alt="" width="96" height="96" decoding="async" />
-              </div>
-            </div>
-          </a>
+              <p class="marginalia-sub">架上收着的几张实体唱片，偶尔在深夜拿出来重听。</p>
 
-          <!-- 02 · 浮光：35mm 暗房影像集 -->
-          <a class="room-card room-gallery" href="./gallery.html">
-            <div class="room-copy">
-              <div class="room-heading-row">
-                <h2 class="room-title">浮光</h2>
-                <span class="room-cue" aria-hidden="true">浏览胶卷 →</span>
-              </div>
-              <p class="room-desc">暗房印样台与连续胶卷，收纳雨夜玻璃、海岸日落与深夜桌面的随手拍。</p>
-              <div class="room-meta">
-                <span class="room-index">02</span>
-                <span id="room-gallery-meta">4 组 35mm 影像</span>
-              </div>
-            </div>
+              <ul class="listening-notes" id="home-listening-list">
+                <li class="listening-item">
+                  <a class="listening-link" href="./shelf.html">
+                    <img class="listening-cover" src="./covers/oys-cable-temple.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+                    <div class="listening-body">
+                      <span class="listening-work">冀西南林路行 <span class="listening-artist">/ 万能青年旅店</span></span>
+                      <p class="listening-quote">石刻拓片与管弦摇滚交织出的太行山河长卷。</p>
+                    </div>
+                  </a>
+                </li>
 
-            <div class="room-well contact-strip" id="home-frames" aria-hidden="true">
-              <div class="contact-frame">
-                <div class="contact-rebate">
-                  <span>01A</span>
-                  <span>24mm · f/1.4</span>
-                </div>
-                <div class="contact-thumb">
-                  <img src="./photos/night-sky.svg" alt="" width="240" height="160" decoding="async" />
-                </div>
-              </div>
-              <div class="contact-frame">
-                <div class="contact-rebate">
-                  <span>02A</span>
-                  <span>35mm · f/2.0</span>
-                </div>
-                <div class="contact-thumb">
-                  <img src="./photos/coast-sunset.svg" alt="" width="240" height="160" decoding="async" />
-                </div>
-              </div>
-            </div>
-          </a>
+                <li class="listening-item">
+                  <a class="listening-link" href="./shelf.html">
+                    <img class="listening-cover" src="./covers/yao-xiangjianhenwan-24.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+                    <div class="listening-body">
+                      <span class="listening-work">24' 相见恨晚 <span class="listening-artist">/ 腰乐队</span></span>
+                      <p class="listening-quote">纯白压纹封套配温润白胶，十年后再读《晚春》，依然相见恨晚。</p>
+                    </div>
+                  </a>
+                </li>
 
-          <!-- 03 · 手记：Markdown 日常文字归档 -->
-          <a class="room-card room-notes" id="room-notes-link" href="./notes.html?post=hello-hulab">
-            <div class="room-copy">
-              <div class="room-heading-row">
-                <h2 class="room-title">手记</h2>
-                <span class="room-cue" aria-hidden="true">阅读全文 →</span>
-              </div>
-              <p class="room-desc">摆脱富文本排版负担，用纯文本 Markdown 记下日常折腾与慢下来的想法。</p>
-              <div class="room-meta">
-                <span class="room-index">03</span>
-                <time id="room-note-date">2026.11.28</time>
-                <span id="room-note-count">最新手记</span>
-              </div>
+                <li class="listening-item">
+                  <a class="listening-link" href="./shelf.html">
+                    <img class="listening-cover" src="./covers/pink-floyd-wywh.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+                    <div class="listening-body">
+                      <span class="listening-work">Wish You Were Here <span class="listening-artist">/ Pink Floyd</span></span>
+                      <p class="listening-quote">合成器铺陈响起时，所有思念都有了重量。</p>
+                    </div>
+                  </a>
+                </li>
+              </ul>
             </div>
-
-            <div class="room-well note-excerpt-box">
-              <p class="note-excerpt-title" id="room-note-title">把散落各处的角落，收拢到同一个屋檐下</p>
-              <p class="note-excerpt-body" id="room-note-summary">重新整理了个人空间的四个房间：浮光放照片，拾音放实体唱片与演出票根，手记留给日常文字。</p>
-            </div>
-          </a>
-
-          <!-- 04 · 关于：空间自述与开源造物 -->
-          <a class="room-card room-about" href="./about.html">
-            <div class="room-copy">
-              <div class="room-heading-row">
-                <h2 class="room-title">关于</h2>
-                <span class="room-cue" aria-hidden="true">了解关于 →</span>
-              </div>
-              <p class="room-desc">在算法与信息流之外留一间安静的数字房间，收纳喜欢的事物与正在维护的代码。</p>
-              <div class="room-meta">
-                <span class="room-index">04</span>
-                <span>空间自述与开源造物</span>
-              </div>
-            </div>
-
-            <div class="room-well about-tags-box" aria-hidden="true">
-              <span class="studio-chip">纯静态原生构建</span>
-              <span class="studio-chip">暗房暖炭色板</span>
-              <span class="studio-chip">GitHub @X1a0hu</span>
-            </div>
-          </a>
+          </div>
         </section>
       </main>
 
-      <footer class="site-footer" data-site-footer data-back-top="false">
-        <p>© <span id="year">2026</span> <span id="footer-name">HULAB</span></p>
+      <footer class="site-footer" data-site-footer>
+        <div class="footer-colophon">
+          <p class="footer-motto">留一点纸上空白，慢慢写，慢慢走。</p>
+          <p class="footer-copy">© 2026 HULAB (@X1a0hu)</p>
+        </div>
       </footer>
     </div>
   </body>
