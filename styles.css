@@ -1,573 +1,241 @@
-/* Hallmark · custom warm-paper-monograph · genre: editorial · posture: restrained */
-/* Critique: literary personal folio with asymmetric 7:5 opening spread, double-ruled essay spread, hairline work index, and understated warm-paper marginalia */
-
 /* ==========================================================================
-   首页与单页短笺样式 (styles.css) —— 纸本杂志与独立画册排印
+   首页专属样式 (styles.css) —— 依托 base.css 暗房暖金视觉体系
    ========================================================================== */
 
-.home-main {
-  display: flex;
-  flex-direction: column;
+.home-body {
+  position: relative;
+  overflow-x: hidden;
 }
 
-/* ==========================================================================
-   1. 卷首扉页 (.folio-hero) —— 大片留白、人物自述与单幅装裱画页
-   ========================================================================== */
-
-.folio-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: center;
-  gap: 48px var(--col-gap);
-  padding-top: clamp(48px, 7vh, 88px);
-  padding-bottom: clamp(64px, 9vh, 112px);
-}
-
-.hero-prose {
-  min-width: 0;
-  max-width: 36rem;
-}
-
-.hero-heading {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.375rem, 4.6vw, 3.75rem);
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.hero-seal-rule {
-  width: 40px;
-  height: 0;
-  margin: 28px 0;
-  border: 0;
-  border-top: 2px solid var(--accent);
-}
-
-.hero-bio {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
-  line-height: 1.9;
-  color: var(--ink-2);
-}
-
-.hero-bio strong {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 28px;
-  margin-top: 36px;
-}
-
-/* 右侧纸本卡纸装裱插页 */
-.hero-plate {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.plate-mat {
-  padding: clamp(16px, 2.2vw, 24px);
-  background: var(--paper-warm);
-  border: 1px solid var(--rule);
-}
-
-.plate-mat img {
+.ambient,
+#fluid-background {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  outline: 1px solid var(--img-rim);
-  outline-offset: -1px;
+  height: 100%;
+  pointer-events: none;
 }
 
-.plate-caption {
-  font-family: var(--font-serif);
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--muted);
+.ambient {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 42% 38% at 50% 38%, oklch(28% 0.045 68 / 0.22), transparent 72%),
+    radial-gradient(ellipse 72% 58% at 50% 112%, oklch(24% 0.035 58 / 0.28), transparent 75%);
 }
 
-/* ==========================================================================
-   2. 纸本章节通用双栏骨架 (.folio-section / .editorial-split)
-   ========================================================================== */
-
-.folio-section {
-  padding-bottom: clamp(64px, 8vh, 104px);
+#fluid-background {
+  z-index: 1;
+  mix-blend-mode: screen;
+  opacity: .72;
 }
 
-.editorial-split {
+.home-shell {
+  position: relative;
+  z-index: 2;
+}
+
+.hero {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  align-items: start;
-  gap: 32px var(--col-gap);
-  padding-top: 40px;
+  place-items: center;
+  min-height: 440px;
+  padding: 40px var(--gutter) 52px;
+  touch-action: none;
+  user-select: none;
 }
 
-.split-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+.hero-content {
+  position: relative;
+  max-width: 680px;
+  text-align: center;
+  transform: translateY(-2vh);
 }
 
-.section-heading {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 2.8vw, 2.375rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-
-.section-lead {
-  margin: 0;
-  max-width: 24ch;
-  font-size: 0.9375rem;
-  line-height: 1.75;
-  color: var(--muted);
-}
-
-.split-body {
-  min-width: 0;
-}
-
-/* ==========================================================================
-   3. 卷一：主打手记散文排印 (.lead-essay)
-   ========================================================================== */
-
-.lead-essay {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  max-width: 40rem;
-}
-
-.essay-date {
-  font-family: var(--font-serif);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
-.essay-title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink);
-}
-
-.essay-title a {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.24em;
-  text-decoration-thickness: 1px;
-  transition:
-    color 160ms var(--ease-out),
-    text-decoration-color 160ms var(--ease-out);
-}
-
-@media (hover: hover) {
-  .essay-title a:hover {
-    color: var(--accent);
-    text-decoration-color: var(--accent);
-  }
-}
-
-.essay-excerpt {
-  margin: 4px 0 8px;
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  line-height: 1.92;
-  color: var(--ink-2);
-}
-
-.dropcap::first-letter {
-  float: left;
-  font-family: var(--font-serif);
-  font-size: 2.9em;
-  font-weight: 600;
-  line-height: 0.86;
-  padding-inline-end: 12px;
-  padding-top: 4px;
+.hero-eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 
-.more-notes-list {
-  margin-top: 32px;
-  border-top: 1px solid var(--rule);
-  display: flex;
-  flex-direction: column;
-}
-
-.more-note-item {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 16px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.more-note-title {
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(72px, 11vw, 152px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   color: var(--ink);
-  transition: color 160ms var(--ease-out);
+  background: linear-gradient(
+    115deg,
+    oklch(94% 0.01 78 / 0.88) 0%,
+    #ffffff 32%,
+    oklch(84% 0.095 70) 52%,
+    #ffffff 72%,
+    oklch(92% 0.012 75 / 0.88) 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 36px oklch(76% 0.135 68 / 0.14));
+  animation: shimmer 16s ease-in-out infinite alternate;
 }
 
-@media (hover: hover) {
-  .more-note-item:hover .more-note-title {
-    color: var(--accent);
-  }
-}
-
-.more-note-date {
-  flex-shrink: 0;
+.hero-tagline {
+  margin: 18px auto 0;
+  max-width: 460px;
   font-family: var(--font-serif);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
+  font-size: clamp(15px, 1.8vw, 17px);
+  line-height: 1.75;
+  color: var(--ink-secondary);
 }
 
-/* ==========================================================================
-   4. 卷二：手艺与造物细线目录 (.ruled-index)
-   ========================================================================== */
-
-.ruled-index {
-  display: flex;
-  flex-direction: column;
-  border-bottom: 1px solid var(--rule);
-}
-
-.index-row {
+/* 四个核心频道卡片胶囊入口 */
+.home-channels {
+  margin: 34px auto 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 12px var(--col-gap);
-  padding-block: 24px;
-  border-top: 1px solid var(--rule);
-  transition: background-color 160ms var(--ease-out);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 560px;
+  touch-action: manipulation;
 }
 
-.index-row:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
-.index-row-main {
-  min-width: 0;
+.channel-pill {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 13px 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .22s ease, background-color .22s ease;
 }
 
-.index-row-title {
-  margin: 0;
+.channel-pill:hover,
+.channel-pill:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--surface-raised) 86%, transparent);
+}
+
+.channel-cn {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--ink);
-  transition: color 160ms var(--ease-out);
+  letter-spacing: .02em;
 }
 
-.index-row-desc {
-  margin: 0;
-  max-width: 48ch;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--ink-2);
-}
-
-.index-row-action {
-  flex-shrink: 0;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
+.channel-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--muted);
-  transition: color 160ms var(--ease-out);
+  letter-spacing: .04em;
 }
 
-@media (hover: hover) {
-  .index-row:hover .index-row-title,
-  .index-row:hover .index-row-action {
-    color: var(--accent);
-  }
+.interaction-hint {
+  margin: 26px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--dim);
+  transition: opacity .6s ease;
 }
 
-/* ==========================================================================
-   5. 卷尾边角：闲暇拾遗暖纸附页 (.marginalia-band) —— 影像与唱片安静点缀
-   ========================================================================== */
-
-.marginalia-band {
-  background-color: var(--paper-warm);
-  border-top: 1px solid var(--rule);
-  padding-block: clamp(56px, 7vh, 88px);
+.has-interacted .interaction-hint {
+  opacity: 0;
 }
 
-.marginalia-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 48px var(--col-gap);
-  position: relative;
+.motion-paused .hero h1 {
+  animation-play-state: paused;
 }
 
-.marginalia-col {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.marginalia-col + .marginalia-col {
-  padding-inline-start: clamp(28px, 4vw, 56px);
-  border-inline-start: 1px solid var(--rule);
-}
-
-.marginalia-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.marginalia-title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.marginalia-sub {
-  margin: 8px 0 24px;
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--muted);
-}
-
-/* 左栏：两帧纸上小印样 */
-.mini-prints {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px var(--col-gap);
-}
-
-.mini-print {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.mini-print-frame {
-  padding: 8px;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  margin-bottom: 4px;
-}
-
-.mini-print-frame img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  outline: 1px solid var(--img-rim);
-  outline-offset: -1px;
-}
-
-.mini-print-title {
-  font-family: var(--font-serif);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--ink);
-  transition: color 160ms var(--ease-out);
-}
-
-@media (hover: hover) {
-  .mini-print:hover .mini-print-title {
-    color: var(--accent);
-  }
-}
-
-.mini-print-meta {
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
-/* 右栏：三张夜里常听的唱片随记（微缩封套 + 一句随感） */
-.listening-notes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--rule);
-}
-
-.listening-item {
-  border-bottom: 1px solid var(--rule);
-}
-
-.listening-link {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding-block: 16px;
-}
-
-.listening-cover {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  outline: 1px solid var(--img-rim);
-  outline-offset: -1px;
-}
-
-.listening-body {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.listening-work {
-  font-family: var(--font-serif);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink);
-  transition: color 160ms var(--ease-out);
-}
-
-@media (hover: hover) {
-  .listening-link:hover .listening-work {
-    color: var(--accent);
-  }
-}
-
-.listening-artist {
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.listening-quote {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-
-/* 一次安静克制的纸页浮现（仅无减动偏好时运行，默认态完全可见） */
-@media (prefers-reduced-motion: no-preference) {
-  .folio-hero {
-    animation: folio-settle 420ms var(--ease-out) both;
-  }
-}
-
-@keyframes folio-settle {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ==========================================================================
-   404 等单页短笺样式 (.document-main)
-   ========================================================================== */
-
+/* 简洁单文档页兜底样式（如 404 页） */
 .document-main {
   display: grid;
   place-items: center;
-  padding: 64px var(--gutter);
+  padding: 48px var(--gutter);
 }
 
-.document-sheet {
-  width: min(480px, 100%);
-  padding-block: 32px;
-  border-block: 3px double var(--rule-ink);
+.document-card {
+  width: min(520px, 100%);
+  padding: 36px 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  background: var(--surface);
 }
 
-.document-sheet h1 {
-  margin: 0 0 12px;
+.document-card h1 {
+  margin: 10px 0 14px;
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-size: clamp(26px, 5vw, 34px);
   color: var(--ink);
 }
 
-.document-sheet p {
-  margin: 0 0 24px;
-  font-family: var(--font-serif);
-  font-size: 1rem;
+.document-card p {
+  margin: 0;
+  color: var(--ink-secondary);
   line-height: 1.8;
-  color: var(--ink-2);
 }
 
-/* ==========================================================================
-   响应式适配
-   ========================================================================== */
+.document-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 26px;
+  padding: 8px 16px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  transition: border-color .2s, background-color .2s;
+}
 
-@media (max-width: 900px) {
-  .folio-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-    padding-top: 36px;
-    padding-bottom: 56px;
+.document-back:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@keyframes shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 360px;
+    padding: 28px var(--gutter) 40px;
   }
 
-  .hero-plate {
-    max-width: 440px;
+  .hero-content {
+    transform: none;
+    width: 100%;
   }
 
-  .editorial-split {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding-top: 28px;
-  }
-
-  .section-lead {
-    max-width: 48ch;
-  }
-
-  .marginalia-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-  }
-
-  .marginalia-col + .marginalia-col {
-    padding-inline-start: 0;
-    padding-top: 40px;
-    border-inline-start: 0;
-    border-top: 1px solid var(--rule);
+  .home-channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 340px;
   }
 }
 
-@media (max-width: 560px) {
-  .index-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding-block: 20px;
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 {
+    animation: none !important;
   }
 
-  .mini-prints {
-    grid-template-columns: minmax(0, 1fr);
+  .hero {
+    touch-action: auto;
+  }
+
+  .channel-pill:hover {
+    transform: none;
   }
 }

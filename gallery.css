@@ -1,57 +1,32 @@
-/* Hallmark · custom warm-paper-monograph · genre: editorial · posture: restrained */
-/* Critique: printed photography monograph with matted plates, asymmetric lead spread + paired folios, serif field notes, and warm linen lightbox */
+/* 画廊页：暗房 35mm 胶片与印样台（继承 base.css 全站统一色板与顶栏页脚） */
+.gallery-body {
+  --surface-film: oklch(16.2% 0.01 58);
+  --surface-frame: oklch(10% 0.008 60);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --sprocket: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='12' viewBox='0 0 36 12'><rect x='10' y='1.5' width='16' height='9' rx='2.5' fill='%23070605' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='0.75'/></svg>");
+}
 
-/* ==========================================================================
-   浮光画册样式 (gallery.css) —— 纸上摄影小画册与展墙灯箱
-   ========================================================================== */
-
+/* 主体居中平衡，消除底部空黑区 */
 .gallery-main {
-  padding-bottom: clamp(56px, 8vh, 96px);
-}
-
-/* 可选近况纸条（仅在 gallery.config.js 开启 nowStatus 时展示） */
-.now-slip {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 20px;
-  padding-block: 16px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.9375rem;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding-block: 8px 24px;
 }
 
-.now-label {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.now-text {
-  margin: 0;
-  flex: 1 1 280px;
-  font-family: var(--font-serif);
-  color: var(--ink-2);
-}
-
-.now-time {
-  font-family: var(--font-serif);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
-/* 筛选目录条 */
+/* 筛选条：靠留白分组，取消上下双边框 */
 .gallery-controls {
-  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  padding-bottom: 16px;
 }
 
 .filter-bar {
   display: flex;
   align-items: center;
   gap: 24px;
-  padding-block: 16px;
   overflow-x: auto;
-  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 
@@ -63,22 +38,19 @@
   position: relative;
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
-  min-height: 36px;
-  padding: 4px 0;
+  gap: 6px;
+  padding: 8px 0;
   border: 0;
   background: none;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 14px;
+  font-weight: 400;
   color: var(--muted);
   white-space: nowrap;
-  transition: color 160ms var(--ease-out);
+  transition: color 0.2s ease;
 }
 
-@media (hover: hover) {
-  .filter-chip:hover {
-    color: var(--ink);
-  }
+.filter-chip:hover {
+  color: var(--ink);
 }
 
 .filter-chip.is-active {
@@ -89,206 +61,341 @@
 .filter-chip.is-active::after {
   content: "";
   position: absolute;
-  inset-inline: 0;
+  left: 0;
+  right: 0;
   bottom: 0;
-  height: 1.5px;
+  height: 2px;
   background: var(--accent);
 }
 
 .chip-count {
-  font-family: var(--font-serif);
-  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
+  color: var(--dim);
 }
 
-/* ==========================================================================
-   摄影画册装裱版面 (.plates-grid / .plate-card)
-   首幅作品采用 7:5 对开跨页，其余作品采用双联错落画页排布
-   ========================================================================== */
-
-.monograph-plates {
-  padding-top: 48px;
+.filter-chip.is-active .chip-count {
+  color: var(--accent);
 }
 
-.plates-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 56px var(--col-gap);
+/* 核心质感对象：全宽出血 35mm 胶片条（细颗粒 + 上下物理边线 + 真实圆角齿孔） */
+.film-stage {
+  position: relative;
+  width: 100%;
+  background: var(--surface-film);
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.09),
+    inset 0 -1px 0 oklch(0% 0 0 / 0.7);
 }
 
-.plate-card {
-  grid-column: span 6;
-  margin: 0;
+.film-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gallery-grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
   padding: 0;
-  border: 0;
-  background: none;
-  text-align: start;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  user-select: none;
+}
+
+.gallery-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-grid.is-single {
+  padding-inline: max(var(--gutter), calc((100% - var(--container-max)) / 2 + var(--gutter)));
+}
+
+.photo-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-  cursor: pointer;
+  flex: 0 0 460px;
+  margin: 0;
+  padding: 28px 16px 28px;
+  border: 0;
+  border-right: 1px solid oklch(100% 0 0 / 0.05);
+  background: transparent;
+  cursor: grab;
 }
 
-/* 第一幅画页：7:5 跨栏对开页 */
-.plate-card.is-lead {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+.gallery-grid.is-single .photo-card {
+  border-left: 1px solid oklch(100% 0 0 / 0.05);
+}
+
+.gallery-grid.is-dragging .photo-card {
+  cursor: grabbing;
+}
+
+/* 35mm 胶片上下圆角齿孔 */
+.photo-card::before,
+.photo-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-image: var(--sprocket);
+  background-repeat: repeat-x;
+  background-position: left center;
+  pointer-events: none;
+}
+
+.photo-card::before {
+  top: 8px;
+}
+
+.photo-card::after {
+  bottom: 8px;
+}
+
+/* 胶片边缘暗房印码（琥珀色帧号 + 多图/实况标记） */
+.card-rebate {
+  display: flex;
   align-items: center;
-  gap: 32px var(--col-gap);
-  padding-bottom: 56px;
-  border-bottom: 1px solid var(--rule);
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-.plate-mat {
+.rebate-code {
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.rebate-stock {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.rebate-flags {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rebate-flags > * + *::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--dim);
+}
+
+.rebate-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  color: var(--ink-secondary);
+}
+
+.rebate-flag.is-live {
+  color: var(--accent);
+}
+
+.rebate-flag-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.card-media {
   position: relative;
   width: 100%;
-  padding: clamp(16px, 2vw, 24px);
-  background: var(--paper-warm);
-  border: 1px solid var(--rule);
-  transition: border-color 180ms var(--ease-out);
-}
-
-@media (hover: hover) {
-  .plate-card:hover .plate-mat {
-    border-color: var(--rule-strong);
-  }
-
-  .plate-card:hover .plate-title {
-    color: var(--accent);
-  }
-}
-
-.plate-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--paper-deep);
-  outline: 1px solid var(--img-rim);
-  outline-offset: -1px;
+  border-radius: 2px;
+  background: var(--surface-frame);
 }
 
-.plate-card.is-lead .plate-media {
-  aspect-ratio: 5 / 4;
-}
-
-.plate-img,
-.plate-video {
+.card-img,
+.card-video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.35s ease, filter 0.35s ease;
 }
 
-.plate-video {
+.photo-card:hover .card-img,
+.photo-card:focus-visible .card-img {
+  transform: scale(1.018);
+  filter: brightness(1.05);
+}
+
+.gallery-grid.is-dragging .photo-card:hover .card-img {
+  transform: none;
+  filter: none;
+}
+
+.card-video {
   position: absolute;
   inset: 0;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 220ms var(--ease-out);
+  transition: opacity 0.25s ease;
 }
 
-.plate-card.is-live-playing .plate-video {
+.photo-card.is-live-playing .card-video {
   opacity: 1;
 }
 
-.plate-caption {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.plate-header {
+/* 曝光框下方单行说明：中文标题 + 日期地点 */
+.card-body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+  padding-top: 12px;
+  min-width: 0;
 }
 
-.plate-num {
-  font-family: var(--font-serif);
-  font-size: 0.875rem;
-  font-style: italic;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-}
-
-.plate-badges {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-.plate-title {
+.card-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
   color: var(--ink);
-  transition: color 160ms var(--ease-out);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
 }
 
-.plate-card.is-lead .plate-title {
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+.photo-card:hover .card-title {
+  color: oklch(97% 0.008 78);
 }
 
-.plate-note {
+.card-meta-line {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 0.9375rem;
-  line-height: 1.85;
-  color: var(--ink-2);
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
-.plate-meta {
-  margin: 4px 0 0;
+/* 可选「当下实况」状态条（仅 nowStatus.enabled 为 true 时展示） */
+.now-card {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  font-size: 0.8125rem;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 32px;
+  padding: 16px 20px;
+  border-radius: 4px;
+  background: var(--surface-raised);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.now-badge-wrap,
+.now-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.now-badge {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.now-text {
+  margin: 0;
+  flex: 1 1 320px;
+  color: var(--ink-secondary);
+}
+
+.live-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.gallery-body .empty-note {
+  width: 100%;
+  margin: 0;
+  padding: 64px var(--gutter);
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* 页脚：留白收尾，克制简洁 */
+.gallery-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  padding-bottom: 28px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
-.plate-exif {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
-.empty-note {
-  grid-column: 1 / -1;
+.gallery-footer p {
   margin: 0;
-  padding-block: 48px;
-  font-family: var(--font-serif);
-  color: var(--muted);
 }
 
-/* ==========================================================================
-   纸本展墙大图灯箱 (.lightbox) —— 温润亚麻纸底，取代全黑遮罩
-   ========================================================================== */
+.gallery-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
 
+.gallery-footer a:hover {
+  color: var(--ink);
+}
+
+/* 暗房全屏灯箱：顶部栏 + 居中照片 + 底部双栏说明与同组缩略图 */
 .lightbox {
-  width: 100%;
-  height: 100dvh;
+  width: 100vw;
+  height: 100svh;
   max-width: none;
   max-height: none;
   margin: 0;
   padding: 0;
   border: 0;
-  background: var(--paper-overlay);
+  border-radius: 0;
+  background: var(--surface-backdrop);
   color: var(--ink);
+  box-shadow: none;
   overflow: hidden;
-  overscroll-behavior: contain;
 }
 
 .lightbox::backdrop {
-  background: var(--paper-overlay);
+  background: oklch(8% 0.008 60 / 0.96);
 }
 
 .lightbox-container {
@@ -296,7 +403,7 @@
   grid-template-rows: auto minmax(0, 1fr) auto;
   width: 100%;
   height: 100%;
-  padding: 20px clamp(20px, 4vw, 48px) 28px;
+  padding: 16px clamp(16px, 4vw, 40px) 24px;
   gap: 16px;
 }
 
@@ -305,67 +412,82 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  width: min(1120px, 100%);
+  width: min(1160px, 100%);
   margin-inline: auto;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--rule);
 }
 
 .lightbox-counter-group {
   display: inline-flex;
-  align-items: baseline;
-  gap: 16px;
-  font-family: var(--font-serif);
-  font-size: 0.9375rem;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
 .lightbox-index {
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--accent);
 }
 
 .lightbox-subcount {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+  font-size: 12px;
 }
 
 .lightbox-actions {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-.lightbox-live-btn,
-.lightbox-close {
+.lightbox-live-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius);
-  background: var(--paper);
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: var(--ink);
-  transition:
-    border-color 160ms var(--ease-out),
-    background-color 160ms var(--ease-out);
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--surface-raised);
+  font-size: 13px;
+  color: var(--ink-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-@media (hover: hover) {
-  .lightbox-live-btn:hover,
-  .lightbox-close:hover {
-    border-color: var(--ink);
-    background: var(--paper-warm);
-  }
-}
-
+.lightbox-live-btn:hover,
 .lightbox-live-btn.is-active {
-  border-color: var(--accent);
+  background: var(--accent-soft);
   color: var(--accent);
+}
+
+.live-icon {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.lightbox-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: var(--surface-raised);
+  color: var(--ink);
 }
 
 .lightbox-stage {
@@ -391,11 +513,9 @@
 
 .lightbox-media-wrap {
   position: relative;
-  max-width: 100%;
-  max-height: 100%;
-  padding: 16px;
-  background: var(--paper-warm);
-  border: 1px solid var(--rule);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -403,22 +523,22 @@
 
 .lightbox-img,
 .lightbox-video {
+  display: block;
   max-width: 100%;
-  max-height: calc(100dvh - 280px);
+  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
-  outline: 1px solid var(--img-rim);
-  outline-offset: -1px;
+  border-radius: 2px;
 }
 
 .lightbox-video {
   position: absolute;
-  inset: 16px;
+  inset: 0;
   margin: auto;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 220ms var(--ease-out);
+  transition: opacity 0.25s ease;
 }
 
 .lightbox-media-wrap.is-live-playing .lightbox-video {
@@ -435,73 +555,60 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--paper);
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  color: var(--ink);
-  transition:
-    border-color 160ms var(--ease-out),
-    background-color 160ms var(--ease-out),
-    opacity 160ms var(--ease-out);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
-@media (hover: hover) {
-  .stage-nav:hover:not(:disabled) {
-    border-color: var(--ink);
-    background: var(--paper-warm);
-  }
+.stage-nav:hover:not(:disabled) {
+  background: var(--surface-raised);
+  color: var(--ink);
 }
 
 .stage-nav:disabled {
-  opacity: 0.55;
-  background: var(--paper-warm);
-  color: var(--muted);
-  cursor: not-allowed;
+  opacity: 0.25;
+  cursor: default;
 }
 
-.stage-prev {
-  inset-inline-start: 0;
-}
+.stage-prev { left: 0; }
+.stage-next { right: 0; }
+.stage-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 
-.stage-next {
-  inset-inline-end: 0;
-}
-
+/* 底部双栏说明：左侧宋体标题与正文笔记，右侧元信息与同组缩略图 */
 .lightbox-info {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 20px var(--col-gap);
-  width: min(1120px, 100%);
+  gap: 24px 40px;
+  width: min(1160px, 100%);
   margin-inline: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--rule);
+  padding-top: 8px;
 }
 
 .lightbox-caption {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
 .lightbox-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--ink);
 }
 
 .lightbox-note {
   margin: 0;
-  max-width: 44rem;
-  font-family: var(--font-serif);
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--ink-2);
+  max-width: 44em;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
 }
 
 .lightbox-aside {
@@ -526,13 +633,13 @@
 }
 
 .meta-label {
-  font-size: 0.75rem;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .meta-value {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: 13px;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -540,7 +647,7 @@
 
 .meta-value.is-mono {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 12px;
 }
 
 .lightbox-thumbs {
@@ -550,21 +657,20 @@
 }
 
 .thumb-btn {
-  width: 52px;
+  position: relative;
+  width: 56px;
   height: 38px;
   padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
+  border: 2px solid transparent;
+  border-radius: 2px;
   overflow: hidden;
-  background: var(--paper-warm);
+  background: var(--surface-frame);
   opacity: 0.6;
-  transition: opacity 160ms var(--ease-out), border-color 160ms var(--ease-out);
+  transition: opacity 0.2s ease, border-color 0.2s ease;
 }
 
-@media (hover: hover) {
-  .thumb-btn:hover {
-    opacity: 0.9;
-  }
+.thumb-btn:hover {
+  opacity: 0.9;
 }
 
 .thumb-btn.is-active {
@@ -573,32 +679,60 @@
 }
 
 .thumb-btn img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* ==========================================================================
-   响应式适配
-   ========================================================================== */
-
-@media (max-width: 860px) {
-  .plate-card.is-lead {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-bottom: 40px;
+/* 响应式移动端 */
+@media (max-width: 760px) {
+  .gallery-hero {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 16px;
+    padding-bottom: 28px;
   }
 
-  .plate-card {
-    grid-column: 1 / -1;
+  .gallery-intro {
+    justify-self: start;
+    align-items: flex-start;
+    text-align: left;
   }
 
-  .plates-grid {
-    gap: 44px;
+  .filter-bar {
+    gap: 18px;
+  }
+
+  .photo-card {
+    flex-basis: min(320px, calc(100vw - 40px));
+    padding: 26px 12px 26px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .card-meta-line {
+    font-size: 12px;
+  }
+
+  .lightbox-container {
+    padding: 12px 16px 20px;
+    gap: 12px;
+  }
+
+  .lightbox-stage {
+    padding-inline: 36px;
+  }
+
+  .stage-nav {
+    width: 36px;
+    height: 36px;
   }
 
   .lightbox-info {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
     gap: 16px;
   }
 
@@ -608,24 +742,14 @@
 
   .lightbox-meta-list {
     justify-content: flex-start;
+    gap: 10px 20px;
   }
 }
 
-@media (max-width: 600px) {
-  .monograph-plates {
-    padding-top: 32px;
-  }
-
-  .lightbox-container {
-    padding: 12px 16px 20px;
-  }
-
-  .lightbox-stage {
-    padding-inline: 44px;
-  }
-
-  .stage-nav {
-    width: 36px;
-    height: 36px;
+@media (prefers-reduced-motion: reduce) {
+  .card-img,
+  .card-video,
+  .lightbox-video {
+    transition: none !important;
   }
 }

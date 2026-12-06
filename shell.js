@@ -1,52 +1,25 @@
-// HULAB 纸本全局天头与书尾版记挂载脚本
+// HULAB 全局统一导航与页脚挂载脚本（改一处即可全站同步菜单与站点信息）
 (() => {
   'use strict';
 
   const cfg = window.SITE_CONFIG || {};
   const siteName = cfg.name || 'HULAB';
-  const handle = cfg.handle || '@X1a0hu';
   const githubUrl = cfg.github || 'https://github.com/X1a0hu';
   const sourceUrl = cfg.source || 'https://github.com/X1a0hu/x1a0hu.github.io';
 
-  // 按「文字与人优先、日常兴趣次之」排列目录顺序
   const NAV_ITEMS = [
     { id: 'home', label: '首页', href: './' },
-    { id: 'notes', label: '手记', href: './notes.html', section: '手记' },
-    { id: 'gallery', label: '浮光', href: './gallery.html', section: '浮光' },
-    { id: 'shelf', label: '拾音', href: './shelf.html', section: '拾音' },
+    { id: 'gallery', label: '画廊', href: './gallery.html', section: '浮光' },
+    { id: 'shelf', label: '书影音', href: './shelf.html', section: '拾音' },
+    { id: 'notes', label: '笔记', href: './notes.html', section: '手记' },
     { id: 'about', label: '关于', href: './about.html', section: '关于' },
   ];
-
-  function appendArrowLink(parent, labelText, href, arrowChar, external = true) {
-    const a = document.createElement('a');
-    a.href = href;
-    if (external) {
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-    }
-    const text = document.createElement('span');
-    text.textContent = labelText;
-    const arrow = document.createElement('span');
-    arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = arrowChar;
-    a.append(text, arrow);
-    parent.appendChild(a);
-    return a;
-  }
 
   const headerEl = document.querySelector('[data-site-header]');
   if (headerEl) {
     const activePage = headerEl.getAttribute('data-page') || '';
     const currentItem = NAV_ITEMS.find(item => item.id === activePage);
     const sectionName = headerEl.getAttribute('data-section') || currentItem?.section || '';
-
-    // 为顶栏包一层通栏细线底边（若尚未包裹）
-    if (!headerEl.parentElement?.classList.contains('site-header-wrap')) {
-      const wrap = document.createElement('div');
-      wrap.className = 'site-header-wrap';
-      headerEl.parentNode?.insertBefore(wrap, headerEl);
-      wrap.appendChild(headerEl);
-    }
 
     headerEl.textContent = '';
 
@@ -55,16 +28,12 @@
     brand.href = './';
     brand.setAttribute('aria-label', `${siteName}，回到首页`);
 
-    const seal = document.createElement('span');
-    seal.className = 'brand-seal';
-    seal.setAttribute('aria-hidden', 'true');
-
     const brandName = document.createElement('span');
     brandName.className = 'site-brand-name';
     brandName.textContent = siteName;
-    brand.append(seal, brandName);
+    brand.appendChild(brandName);
 
-    if (sectionName && activePage !== 'home') {
+    if (sectionName) {
       const sep = document.createElement('span');
       sep.className = 'site-brand-sep';
       sep.setAttribute('aria-hidden', 'true');
@@ -82,6 +51,7 @@
     nav.setAttribute('aria-label', '全站主导航');
 
     NAV_ITEMS.forEach(item => {
+      // 首页本身已有醒目的 HULAB 品牌位，无需重复显示“首页”胶囊，保持克制
       if (item.id === 'home' && activePage === 'home') return;
       const a = document.createElement('a');
       a.className = 'site-nav-link';
@@ -98,13 +68,7 @@
     gh.href = githubUrl;
     gh.target = '_blank';
     gh.rel = 'noopener noreferrer';
-    const ghLabel = document.createElement('span');
-    ghLabel.textContent = 'GitHub';
-    const ghExt = document.createElement('span');
-    ghExt.className = 'site-nav-ext';
-    ghExt.setAttribute('aria-hidden', 'true');
-    ghExt.textContent = '↗';
-    gh.append(ghLabel, ghExt);
+    gh.innerHTML = '<span>GitHub</span><span class="site-nav-ext" aria-hidden="true">↗</span>';
     nav.appendChild(gh);
 
     headerEl.append(brand, nav);
@@ -115,29 +79,33 @@
     const showTop = footerEl.getAttribute('data-back-top') !== 'false';
     footerEl.textContent = '';
 
-    const colophon = document.createElement('div');
-    colophon.className = 'footer-colophon';
-
-    const motto = document.createElement('p');
-    motto.className = 'footer-motto';
-    motto.textContent = '留一点纸上空白，慢慢写，慢慢走。';
-
     const copy = document.createElement('p');
-    copy.className = 'footer-copy';
-    copy.textContent = `© ${new Date().getFullYear()} ${siteName} (${handle})`;
-
-    colophon.append(motto, copy);
+    copy.textContent = `© ${new Date().getFullYear()} ${siteName}`;
 
     const links = document.createElement('div');
     links.className = 'site-footer-links';
 
-    appendArrowLink(links, 'GitHub', githubUrl, '↗', true);
-    appendArrowLink(links, '本站源码', sourceUrl, '↗', true);
+    const ghLink = document.createElement('a');
+    ghLink.href = githubUrl;
+    ghLink.target = '_blank';
+    ghLink.rel = 'noopener noreferrer';
+    ghLink.textContent = 'GitHub ↗';
+
+    const srcLink = document.createElement('a');
+    srcLink.href = sourceUrl;
+    srcLink.target = '_blank';
+    srcLink.rel = 'noopener noreferrer';
+    srcLink.textContent = 'Source ↗';
+
+    links.append(ghLink, srcLink);
 
     if (showTop) {
-      appendArrowLink(links, '回到页首', '#top', '↑', false);
+      const topLink = document.createElement('a');
+      topLink.href = '#top';
+      topLink.textContent = '回到顶部 ↑';
+      links.appendChild(topLink);
     }
 
-    footerEl.append(colophon, links);
+    footerEl.append(copy, links);
   }
 })();
