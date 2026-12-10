@@ -1,12 +1,11 @@
 # HULAB · 个人空间
 
-参考 Gx404 的一屏式个人主页，包含 WebGL 流体动画，以及 GitHub、项目、画廊、书影音、笔记和关于入口。
+参考 Gx404 流体背景并融合 Scrolltide 滚动叙事的个人主页，包含 WebGL 流体暗房、实体唱片卷轴、演出轨迹与书影音/笔记/关于入口。
 
 ## 文件
 
 - `index.html`：首页，以及笔记和关于弹窗。
-- `gallery.html`、`gallery.css`、`gallery.js`、`gallery.config.js`：画廊「浮光」的暗房 35mm 胶卷与灯箱页面；照片放入 `photos/` 并在 `gallery.config.js` 中追加条目。
-- `shelf.html`、`shelf.css`、`shelf.js`、`shelf.config.js`、`covers/`：书影音、实体唱片架（按实际拥有的 CD / 黑胶 / 白胶载体严格过滤与拟物呈现）及演出票根墙页面。在 `shelf.config.js` 中修改或追加作品与票根即可自动上架。
+- `shelf.html`、`shelf.css`、`shelf.js`、`shelf.config.js`、`covers/`、`tickets/`：书影音、实体唱片架（按实际拥有的 CD / 黑胶 / 白胶载体严格过滤与拟物呈现）及演出票根墙页面。在 `shelf.config.js` 中修改或追加作品与票根即可自动上架。
 - `site.config.js`：名字、简介和 GitHub 地址。
 - `styles.css`：桌面和手机布局。
 - `app.js`：弹窗、动画控制、配置和无障碍交互。

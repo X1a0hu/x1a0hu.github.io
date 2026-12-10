@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#05070c" />
-    <meta name="description" content="HULAB 的个人空间，收纳代码、实体唱片、演出票根、暗房影像与笔记。" />
+    <meta name="description" content="HULAB 的个人空间，收纳代码、实体唱片、演出票根与笔记。" />
     <meta property="og:title" content="HULAB · 个人空间" />
-    <meta property="og:description" content="HULAB 的个人空间，收纳代码、实体唱片、演出票根、暗房影像与笔记。" />
+    <meta property="og:description" content="HULAB 的个人空间，收纳代码、实体唱片、演出票根与笔记。" />
     <meta property="og:type" content="website" />
     <title>HULAB · 个人空间</title>
     <script>document.documentElement.classList.add('js');</script>
@@ -14,13 +14,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&family=Space+Grotesk:wght@500;700&display=swap" />
-    <link rel="stylesheet" href="./styles.css?v=hulab-4" />
+    <link rel="stylesheet" href="./styles.css?v=hulab-5" />
     <script defer src="./site.config.js?v=hulab-2"></script>
-    <script defer src="./gallery.config.js?v=hulab-18"></script>
     <script defer src="./shelf.config.js?v=hulab-9"></script>
     <script defer src="./vendor/lenis.min.js"></script>
     <script defer src="./vendor/fluid.js"></script>
-    <script defer src="./app.js?v=hulab-4"></script>
+    <script defer src="./app.js?v=hulab-5"></script>
   </head>
   <body class="home-body">
     <a class="skip-link" href="#spaces">跳到内容目录</a>
@@ -33,11 +32,9 @@
       <nav class="home-nav-links" aria-label="首页区块导航">
         <a href="#spaces" data-scroll-target="#spaces">空间</a>
         <a href="#reel-stage" data-scroll-target="#reel-stage">唱片</a>
-        <a href="#journal" data-scroll-target="#journal">浮光</a>
         <a href="#route-stage" data-scroll-target="#route-stage">现场</a>
       </nav>
       <div class="home-nav-right">
-        <a class="nav-subpage" href="./gallery.html">画廊</a>
         <a class="nav-subpage" href="./shelf.html">书影音</a>
         <div class="nav-hud" aria-hidden="true">
           <span id="nav-clock">--:--</span>
@@ -64,7 +61,7 @@
             <div class="hero-center">
               <p class="eyebrow">00 / DARKROOM &amp; CODE</p>
               <h1 id="site-title">HULAB</h1>
-              <p class="hero-lead">代码、实体唱片与暗房微光，一处缓慢生长的 <em class="serif">quiet</em> 空间。</p>
+              <p class="hero-lead">代码、实体唱片与演出现场，一处缓慢生长的 <em class="serif">quiet</em> 空间。</p>
               <p class="interaction-hint" id="interaction-hint" hidden>点击或拖动注入色彩流体 · 向下滚动翻阅档案</p>
             </div>
 
@@ -77,10 +74,6 @@
                 <a class="site-link" href="https://github.com/X1a0hu?tab=repositories" data-projects-link target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3"/></svg>
                   <span>项目</span><span class="sr-only">（在新标签页打开）</span>
-                </a>
-                <a class="site-link" href="./gallery.html">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15.5-4.6-4.6a1.5 1.5 0 0 0-2.1 0L6 19.2"/></svg>
-                  <span>画廊</span>
                 </a>
                 <a class="site-link" href="./shelf.html">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM10 4h4v16h-4zM15 5l3.8-.8 2.2 15.6-3.8.8z"/></svg>
@@ -116,10 +109,6 @@
                 <dd id="stat-tickets">04</dd>
               </div>
               <div>
-                <dt>浮光胶片</dt>
-                <dd id="stat-photos">04</dd>
-              </div>
-              <div>
                 <dt>书影音馆藏</dt>
                 <dd id="stat-total">64</dd>
               </div>
@@ -134,7 +123,7 @@
           <div class="section-head" data-reveal>
             <div>
               <p class="eyebrow">01 / SPACES</p>
-              <h2 id="spaces-title">四个房间，一片 <em class="serif">still</em> 夜色。</h2>
+              <h2 id="spaces-title">三个房间，一片 <em class="serif">still</em> 夜色。</h2>
             </div>
             <p class="section-sub">每个入口都维护独立的配置与材质语言——可以直接推门进去，也可以继续向下沿着卷轴与路线慢看。</p>
           </div>
@@ -148,27 +137,14 @@
               <h3>实体唱片与书影音</h3>
               <p>严格按真实拥有的 CD、10 寸白胶 LP 与演出票根上架，同时收纳书、电影、剧集与单曲记录。</p>
               <div class="space-card__meta">
-                <span id="card-stat-shelf">12 张实体唱片 · 4 张票根</span>
+                <span id="card-stat-shelf">12 张实体唱片 · 4 张演出票根</span>
                 <span>./shelf.html</span>
               </div>
             </a>
 
-            <a class="space-card" href="./gallery.html" data-reveal style="--i: 1">
+            <a class="space-card" href="https://github.com/X1a0hu?tab=repositories" data-projects-link target="_blank" rel="noopener noreferrer" data-reveal style="--i: 1">
               <div class="space-card__top">
-                <span class="space-card__tag">02 · GALLERY</span>
-                <span class="space-card__arrow" aria-hidden="true">↗</span>
-              </div>
-              <h3>浮光 · 35mm 影像集</h3>
-              <p>暗房胶卷与印样台，记录深夜桌面、阵雨街角与海岸线日落前的最后十分钟。</p>
-              <div class="space-card__meta">
-                <span id="card-stat-gallery">04 卷暗房实况</span>
-                <span>./gallery.html</span>
-              </div>
-            </a>
-
-            <a class="space-card" href="https://github.com/X1a0hu?tab=repositories" data-projects-link target="_blank" rel="noopener noreferrer" data-reveal style="--i: 2">
-              <div class="space-card__top">
-                <span class="space-card__tag">03 · CODE</span>
+                <span class="space-card__tag">02 · CODE</span>
                 <span class="space-card__arrow" aria-hidden="true">↗</span>
               </div>
               <h3>代码与实验项目</h3>
@@ -180,9 +156,9 @@
               <span class="sr-only">（在新标签页打开）</span>
             </a>
 
-            <a class="space-card" href="./notes.html" data-dialog="notes-dialog" aria-haspopup="dialog" data-reveal style="--i: 3">
+            <a class="space-card" href="./notes.html" data-dialog="notes-dialog" aria-haspopup="dialog" data-reveal style="--i: 2">
               <div class="space-card__top">
-                <span class="space-card__tag">04 · NOTES</span>
+                <span class="space-card__tag">03 · NOTES</span>
                 <span class="space-card__arrow" aria-hidden="true">✳</span>
               </div>
               <h3>笔记与碎片想法</h3>
@@ -306,71 +282,12 @@
         </div>
       </section>
 
-      <!-- ORDINARY SECTION 2: Visual Journal Contact Sheet -->
-      <section class="section journal" id="journal" aria-labelledby="journal-title">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div>
-              <p class="eyebrow">03 / VISUAL JOURNAL · 浮光</p>
-              <h2 id="journal-title">暗房印样，留住夜色的 <em class="serif">frames</em>。</h2>
-            </div>
-            <div class="section-head-action">
-              <p class="section-sub">你总不忘提醒，再写上一些实况吧。</p>
-              <a class="pill-btn pill-btn--ghost" href="./gallery.html">进入暗房画廊 <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-
-          <ol class="contact-sheet" id="contact-sheet">
-            <li class="sheet-card" data-reveal style="--i: 0">
-              <a href="./gallery.html">
-                <div class="sheet-frame">
-                  <img src="./photos/night-sky.svg" alt="静夜微光：深夜屏幕与窗外深蓝天色" width="1200" height="800" loading="lazy" decoding="async" />
-                  <span class="sheet-code">01A · LIVE</span>
-                </div>
-                <div class="sheet-body">
-                  <h3>静夜微光</h3>
-                  <p class="sheet-meta">24mm · f/1.4 · ISO 800 · 窗边</p>
-                </div>
-              </a>
-            </li>
-            <li class="sheet-card" data-reveal style="--i: 1">
-              <a href="./gallery.html">
-                <div class="sheet-frame">
-                  <img src="./photos/rain-window.svg" alt="雨夜玻璃上的散景：雾气车窗外的路灯虚焦" width="900" height="1125" loading="lazy" decoding="async" />
-                  <span class="sheet-code">02A · LIVE</span>
-                </div>
-                <div class="sheet-body">
-                  <h3>雨夜玻璃上的散景</h3>
-                  <p class="sheet-meta">50mm · f/1.8 · LIVE · 街角</p>
-                </div>
-              </a>
-            </li>
-            <li class="sheet-card" data-reveal style="--i: 2">
-              <a href="./gallery.html">
-                <div class="sheet-frame">
-                  <img src="./photos/late-desk.svg" alt="凌晨一点的桌面实况：咖啡与屏幕光影" width="1000" height="750" loading="lazy" decoding="async" />
-                  <span class="sheet-code">03A · DESK</span>
-                </div>
-                <div class="sheet-body">
-                  <h3>凌晨一点的桌面实况</h3>
-                  <p class="sheet-meta">Desk Setup · Coding · 书桌</p>
-                </div>
-              </a>
-            </li>
-            <li class="sheet-card" data-reveal style="--i: 3">
-              <a href="./gallery.html">
-                <div class="sheet-frame">
-                  <img src="./photos/coast-sunset.svg" alt="日落前的最后十分钟：海平线冷灰到暖橘" width="1000" height="1000" loading="lazy" decoding="async" />
-                  <span class="sheet-code">04A · LIVE</span>
-                </div>
-                <div class="sheet-body">
-                  <h3>日落前的最后十分钟</h3>
-                  <p class="sheet-meta">35mm · f/2.0 · Golden Hour · 海岸线</p>
-                </div>
-              </a>
-            </li>
-            </ol>
-          </div>
+      <!-- QUIET INTERLUDE: Separates Physical Record Reel & Live Trajectory -->
+      <section class="section interlude" aria-label="从唱片到现场">
+        <div class="container interlude__inner" data-reveal>
+          <p class="eyebrow">02 → 03 / FROM STUDIO TO STAGE</p>
+          <p class="interlude__copy">从书架上的实体唱片，走向 <em class="serif">live</em> 演出现场。</p>
+          <p class="interlude__meta">2024.07 — 2026.11 · SHANGHAI → KUALA LUMPUR · 04 SHOWS</p>
         </div>
       </section>
 
@@ -379,7 +296,7 @@
         <div class="stage__pin route-pin">
           <div class="route__header">
             <div>
-              <p class="eyebrow">04 / LIVE TRAJECTORY · 2024—2026</p>
+              <p class="eyebrow">03 / LIVE TRAJECTORY · 2024—2026</p>
               <h2 id="route-title">四场现场，一条 <em class="serif">drawn</em> 轨迹。</h2>
             </div>
             <div class="route__telemetry">
@@ -489,7 +406,7 @@
     <footer class="closing" id="sites">
       <div class="container closing__top" data-reveal>
         <div class="closing__about">
-          <p class="eyebrow">05 / COLOPHON</p>
+          <p class="eyebrow">04 / COLOPHON</p>
           <p class="closing__statement" id="closing-statement">这里是我的个人空间，放一些代码、想法，以及正在探索的事物。</p>
         </div>
 
@@ -501,10 +418,6 @@
           <a class="site-link" id="projects-link" data-projects-link href="https://github.com/X1a0hu?tab=repositories" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3"/></svg>
             <span>项目</span><span class="sr-only">（在新标签页打开）</span>
-          </a>
-          <a class="site-link" href="./gallery.html">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15.5-4.6-4.6a1.5 1.5 0 0 0-2.1 0L6 19.2"/></svg>
-            <span>画廊</span>
           </a>
           <a class="site-link" href="./shelf.html">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM10 4h4v16h-4zM15 5l3.8-.8 2.2 15.6-3.8.8z"/></svg>

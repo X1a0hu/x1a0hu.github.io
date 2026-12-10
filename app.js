@@ -102,9 +102,8 @@
   setLink('#projects-link, [data-projects-link]', config.projects);
   setLink('#source-link', config.source);
 
-  // Pull real counts from shelf.config.js & gallery.config.js so numbers never drift
+  // Pull real counts from shelf.config.js so numbers never drift
   const shelf = window.SHELF_CONFIG?.categories;
-  const gallery = window.GALLERY_CONFIG;
   if (shelf) {
     const albumCount = shelf.albums?.items?.length ?? 12;
     const ticketCount = shelf.tickets?.items?.length ?? 4;
@@ -113,11 +112,6 @@
     setText('stat-tickets', String(ticketCount).padStart(2, '0'));
     setText('stat-total', String(totalShelf));
     setText('card-stat-shelf', `${albumCount} 张实体唱片 · ${ticketCount} 张演出票根`);
-  }
-  if (gallery?.items) {
-    const photoCount = gallery.items.length;
-    setText('stat-photos', String(photoCount).padStart(2, '0'));
-    setText('card-stat-gallery', `${String(photoCount).padStart(2, '0')} 卷暗房实况`);
   }
 
   // Smooth anchor scrolling & back-to-top
