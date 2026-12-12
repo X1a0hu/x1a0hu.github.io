@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101010" />
+    <title>实物展台 · HULAB</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles/objects.css" />
+    <script defer src="./shelf.config.js"></script>
+    <script defer src="./scripts/icons.js"></script>
+    <script defer src="./scripts/objects/catalog.js"></script>
+    <script defer src="./vendor/three-objects.min.js"></script>
+    <script defer src="./scripts/objects/geometry.js"></script>
+    <script defer src="./scripts/objects/cd.js"></script>
+    <script defer src="./scripts/objects/vinyl.js"></script>
+    <script defer src="./scripts/objects/ticket.js"></script>
+    <script defer src="./scripts/objects/export.js"></script>
+    <script defer src="./scripts/objects/viewer.js"></script>
+  </head>
+  <body class="exhibit">
+    <header class="exhibit-header">
+      <a id="return-shelf" href="./shelf.html"><i data-icon="arrow-left"></i>书影音</a>
+      <nav id="formats" aria-label="实物分类"></nav>
+      <button id="save-glb" disabled type="button" title="下载 3D 模型" aria-label="下载 GLB 模型"><i data-icon="download"></i>GLB</button>
+    </header>
+    <main>
+      <div class="workspace">
+        <canvas tabindex="0" role="img" id="viewport" aria-label="3D 实物"></canvas>
+        <img alt="" id="fallback" hidden />
+        <button type="button" id="previous" class="circle" aria-label="上一件" title="上一件"><i data-icon="arrow-left"></i></button>
+        <button type="button" id="next" class="circle" aria-label="下一件" title="下一件"><i data-icon="arrow-right"></i></button>
+        <div id="status" role="status">正在加载模型…</div>
+        <noscript>实物展台需要浏览器开启 JavaScript。</noscript>
+      </div>
+      <div class="commands" role="group" aria-label="模型控制">
+        <button type="button" id="pose"><i data-icon="box"></i><span>展开</span></button>
+        <button type="button" class="tool" id="spin" aria-pressed="false" aria-label="自动旋转" title="自动旋转"><i data-icon="rotate-3d"></i></button>
+        <button type="button" class="tool" id="minus" aria-label="缩小" title="缩小"><i data-icon="zoom-out"></i></button>
+        <button type="button" class="tool" id="plus" aria-label="放大" title="放大"><i data-icon="zoom-in"></i></button>
+        <button type="button" class="tool" id="reset" aria-label="重置视角" title="重置视角"><i data-icon="scan"></i></button>
+      </div>
+      <section class="caption" aria-live="polite">
+        <div><h1 id="object-title">实物展台</h1><p id="object-artist"></p></div>
+        <div><span id="position"></span><p id="edition"></p></div>
+      </section>
+    </main>
+    <nav id="strip" aria-label="全部实物"></nav>
+  </body>
+</html>

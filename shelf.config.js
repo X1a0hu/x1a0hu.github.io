@@ -10,6 +10,7 @@
 //     'white-vinyl' -> 白胶（出现在「黑胶 / 白胶」「唱机」与「全部实体」，渲染为乳白白胶）
 //     * 一张专辑可同时填多个载体，如 ['cd', 'black-vinyl']；未拥有的形态会自动隐藏。
 // - edition: 可选，版本 / 厂牌 / 编号备注（如 '2024 再版白胶 · 局部娱乐'）
+// - discCount: CD 套装的碟数，省略时为 1
 // - color / accent: 拟物侧脊与细节配色
 // - cover: 封面路径（已保存在 ./covers/，支持自定义替换或填写外链）
 // - note: 个人短评
@@ -74,6 +75,7 @@ window.SHELF_CONFIG = Object.freeze({
           year: '2019',
           formats: ['cd'],
           edition: 'PANDA RECORD 日版 2CD · BRANCD-005/006',
+          discCount: 2,
           color: '#f2efe8',
           accent: '#b91c1c',
           cover: './covers/lizhi-best-vol1.jpg',
@@ -85,6 +87,7 @@ window.SHELF_CONFIG = Object.freeze({
           year: '2020',
           formats: ['cd'],
           edition: 'PANDA RECORD 日版 2CD · BRANCD-011/012',
+          discCount: 2,
           color: '#8f816a',
           accent: '#f0dfba',
           cover: './covers/lizhi-best-vol2.jpg',
@@ -96,6 +99,7 @@ window.SHELF_CONFIG = Object.freeze({
           year: '2021',
           formats: ['cd'],
           edition: 'PANDA RECORD 日版 2CD · BRANCD-023/024',
+          discCount: 2,
           color: '#e5e3db',
           accent: '#b82a2a',
           cover: './covers/lizhi-best-vol3.jpg',
@@ -107,6 +111,7 @@ window.SHELF_CONFIG = Object.freeze({
           year: '2025',
           formats: ['cd'],
           edition: 'PANDA RECORD 日版 2CD · BRANCD-061/062',
+          discCount: 2,
           color: '#101012',
           accent: '#e5e5e5',
           cover: './covers/lizhi-tokyo-2024.png',
@@ -151,6 +156,7 @@ window.SHELF_CONFIG = Object.freeze({
           year: '2024',
           formats: ['cd'],
           edition: '3CD 限量现场盒装 · 局部娱乐',
+          discCount: 3,
           color: '#b8b7b3',
           accent: '#141414',
           cover: './covers/cuntie-alive-in-china.jpg',

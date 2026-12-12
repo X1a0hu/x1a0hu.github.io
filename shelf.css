@@ -58,6 +58,19 @@
 #spotlight-edition { display: block; }
 #spotlight-note { font-size: .9375rem; color: var(--quiet); line-height: 1.8; max-width: 46ch; }
 .spotlight-nav { gap: 10px; }
+#inspect-object {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding-inline: 15px; margin-right: 6px; color: var(--bg); background: var(--ink);
+  font-size: .875rem; font-weight: bold; border-radius: 5px;
+}
+#inspect-object:hover { background: var(--accent); }
+@media (min-width: 881px) and (max-width: 1160px) {
+  .spotlight-nav { display: grid; grid-template-columns: repeat(2, 44px); }
+  #inspect-object { padding: 0; grid-column: span 2; margin: 0; }
+}
+@media (max-width: 700px) {
+  #inspect-object { margin-right: auto; }
+}
 .media-stage { margin: 32px auto 44px; }
 .shelf-empty { text-align: center; color: var(--quiet); }
 .shelf-empty .seg-btn { margin-top: 12px; color: var(--ink); border: 1px solid var(--control); }

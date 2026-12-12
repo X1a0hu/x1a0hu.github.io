@@ -123,6 +123,11 @@
       }
     }
     updateStage(stage, view, showJacket);
+    const inspect = byId('inspect-object');
+    const models = window.HulabCatalog.filter(model => model.item === item);
+    const model = models.find(model => model.format === view.filter) || models[0];
+    inspect.hidden = !model;
+    if (model) inspect.href = model.url;
     const ticket = view.kind === 'tickets';
     byId('spotlight-cover-wrap').replaceChildren(createCoverImg(item, view.kind, 'art-img', true));
     text('spotlight-rank', `#${String(view.index + 1).padStart(2, '0')}`);

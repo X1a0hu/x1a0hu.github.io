@@ -1,6 +1,6 @@
 # HULAB · 个人空间
 
-双击 `index.html` 即可打开。五个页面共用原生 HTML、CSS 和经典脚本，无需安装依赖或运行构建。要测试 HTTP 访问时，可在项目根目录运行 `python -m http.server 4173`，打开 `http://localhost:4173/`。
+双击 `index.html` 即可打开。六个页面共用原生 HTML、CSS 和经典脚本，无需安装依赖或运行构建。要测试 HTTP 访问时，可在项目根目录运行 `python -m http.server 4173`，打开 `http://localhost:4173/`。
 
 ## 更新内容
 
@@ -21,6 +21,7 @@
 | `scripts/shelf/model.js` | 载体匹配、年份筛选、搜索和 URL 状态 |
 | `scripts/shelf/media.js`、`stage.js`、`tickets.js`、`export.js` | 同一目录下分别处理封面、展架、票根和 PNG 导出 |
 | `styles/media.css`、`styles/tickets.css` | 各载体和票面样式 |
+| `objects.html`、`styles/objects.css`、`scripts/objects/` | 3D 实物展台、按载体建模、交互和 GLB 导出 |
 | `notes.html`、`about.html`、`404.html` | 可单独打开的页面。笔记和关于保留无脚本正文 |
 
 ## 链接与导出
@@ -28,6 +29,21 @@
 `shelf.html?kind=tickets` 直达演出票根。`shelf.html?kind=albums&item=0` 打开配置中的第一张专辑。`item` 是从零开始的分类内序号，调整数组顺序会改变旧链接的指向。`look`、`filter`、`q` 分别表示展示方式、载体或年份、搜索词。网站使用查询参数记录状态，双击 HTML 时后续选择记在 `#shelf?…` 中，以兼容本地文件访问限制。
 
 下载按钮按当前筛选结果生成排架样式的 PNG。切换主题会改变导出底色。主题偏好保存在浏览器的 `hulab.theme` 中。
+
+## 3D 实物展台
+
+选中实体唱片或演出票根后点击「3D 实物」，也可直接打开 `objects.html`。拖动旋转，滚轮或双指缩放，右键或双指拖动平移。画布聚焦后方向键旋转，加减号缩放，回车开合或翻面。「GLB」下载当前模型，包含贴图和循环动画。浏览器缺少 WebGL 2 时仍可看原图并导出。只有展台加载 Three.js。
+
+展台按配置顺序展示各载体。CD 的 `discCount` 支持 1 到 3，胶片直径按 `edition` 中的 7、10、12 寸识别，默认 12 寸。模型采用毫米建模，导出时换算为米。封面与海报来自馆藏，盘面、背卡、纸标和纪念票按馆藏资料设计。票面条纹仅作装饰，包装、票根尺寸和沟槽分布为估算。
+
+替换本地封面或演出海报后，执行下面的命令刷新 `assets/offline-art.js` 和本地 Three.js 包。在线展台直接读取原图，只有双击 HTML 打开时才加载离线贴图。请使用 `covers/` 或 `tickets/` 下的 JPG、PNG 或 WebP 文件。
+
+```sh
+npm install --no-save --package-lock=false three@0.180.0 esbuild@0.27.3 playwright-core@1.59.1 gltf-validator@2.0.0-dev.3.10
+node tools/build-object-assets.cjs
+```
+
+批量导出时运行 `npx playwright-core install chromium`，或把环境变量 `CHROMIUM_PATH` 指向已有的 Chromium 可执行文件。运行 `node tools/export-objects.cjs` 会逐件检查 GLB 结构、内嵌贴图和动画首尾，在 `exports/models/` 写入模型。该目录不参与网站发布。
 
 ## 检查与发布
 
