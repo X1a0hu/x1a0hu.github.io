@@ -6,7 +6,6 @@
   const track = document.getElementById('reel-track');
   const shows = document.getElementById('shows');
   const directory = document.getElementById('directory');
-  const pad = value => String(value).padStart(2, '0');
 
   if (handle) {
     const badge = document.getElementById('handle');
@@ -96,24 +95,14 @@
     });
   document.getElementById('route-stage').hidden = !tickets.length;
 
-  let total = 0;
   for (const [key, category] of Object.entries(categories)) {
-    const count = category.items.length;
-    if (!count) continue;
-    total += count;
+    if (!category.items.length) continue;
     const link = document.createElement('a');
     const query = new URLSearchParams({ kind: key });
     if (key === 'albums') query.set('look', 'covers');
     link.href = `./shelf.html?${query}`;
-    link.append(category.cnLabel, element('span', '', pad(count)));
+    link.append(category.cnLabel);
     link.insertAdjacentHTML('beforeend', icon('arrow-up-right'));
     directory.append(link);
   }
-  document.getElementById('library-size').textContent = `共 ${total} 件收藏`;
-  for (const [id, count] of [['album', albums.length], ['ticket', tickets.length], ['archive', total]]) {
-    const number = document.getElementById(id + '-count');
-    number.textContent = pad(count);
-    number.closest('a').hidden = !count;
-  }
-  document.querySelector('.totals').hidden = !total;
 })();

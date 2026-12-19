@@ -42,7 +42,7 @@
     mask.canvas.width = light.width;
     mask.canvas.height = light.height;
     mask.scale(1 / resolution, 1 / resolution);
-    const controls = '.identity > :not(h1), #site-title > span:not(.sr-only), .totals a, .site-header, .hero-tools';
+    const controls = '.identity > :not(h1), #site-title > span:not(.sr-only), .site-header, .hero-tools';
     for (const node of document.querySelectorAll(controls)) {
       for (const box of node.getClientRects()) {
         mask.rect(box.left - rect.left, box.top - rect.top, box.width, box.height);

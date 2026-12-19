@@ -6,8 +6,8 @@
 
 ## 更新内容
 
-- `site.config.js` 管理站名、首页简介、笔记和关于正文、GitHub 地址。首屏账号来自 `shelf.config.js` 的 `handle`，英文标题在 `index.html` 的 `#site-title`。修改后，同步检查各 HTML 的静态回退文案和搜索引擎描述。
-- `shelf.config.js` 管理实体唱片、演出票根、单曲、电影、书籍和剧集。向对应分类的 `items` 数组追加记录即可。首页会同步显示唱片、按日期倒序的演出和各分类数量。书影音页按配置顺序展示。
+- `site.config.js` 管理站名、笔记和关于正文、GitHub 地址。「代码项目」和导航栏的 GitHub 共用 `github` 主页链接。首屏账号来自 `shelf.config.js` 的 `handle`，英文标题在 `index.html` 的 `#site-title`。修改后，同步检查各 HTML 的静态回退文案和搜索引擎描述。
+- `shelf.config.js` 管理实体唱片、演出票根、单曲、电影、书籍和剧集。向对应分类的 `items` 数组追加记录即可。首页会同步显示唱片、按日期倒序的演出和各分类入口。书影音页按配置顺序展示。
 - 新增实体唱片时把封面放进 `covers/`，在 `formats` 中只填实际持有的版本，例如 `['cd', 'white-vinyl']`。一个条目拥有多种载体时，馆藏总数只计一次。没有匹配载体的展示方式自动隐藏。
 - 演出海报和实拍票根放在 `tickets/`。`cover` 指向海报，`photo` 可选，`date` 使用 `YYYY.MM.DD`，`year` 用于筛选。单曲、电影、书籍和剧集按 `era` 筛选，`year` 仍表示发行或出版年份。
 - 本地资源路径以页面所在目录为起点，文件名需区分大小写。部分封面使用外链，加载失败时显示本地生成的占位图。没有填写封面地址时，程序会按标题向 iTunes 或 TVmaze 查询，并在浏览器本地缓存结果。所有公开配置均可被访问，发布前请检查票号、照片等内容。
@@ -19,7 +19,6 @@
 | `styles.css`、`scripts/site.js`、`scripts/icons.js`、`scripts/theme.js` | 通用字体、导航、弹窗、图标和六个页面共用的主题偏好 |
 | `index.html`、`styles/home.css`、`app.js` | 首页概览、唱片卷轴、现场列表和分类入口，封面在靠近可见区域时加载 |
 | `assets/portrait.svg`、`scripts/portrait.js` | 首屏人像和点击触发的 ASCII 光影。光迹消失后停止绘制，切到后台、离开首屏或打开弹窗时清空。系统开启减少动态效果时，点击会短暂显示静态字符 |
-| `scripts/darkroom.js`、`vendor/fluid.js` | 打开流体暗房时加载 WebGL，关闭或切到后台时暂停。系统开启减少动态效果时隐藏入口 |
 | `shelf.html`、`shelf.css`、`shelf.js` | 分类、搜索、展示方式、选中作品与浏览历史 |
 | `scripts/shelf/model.js` | 载体匹配、年份筛选、搜索和 URL 状态 |
 | `scripts/shelf/media.js`、`stage.js`、`tickets.js`、`export.js` | 同一目录下分别处理封面、展架、票根和 PNG 导出 |
@@ -58,6 +57,6 @@ node --test tests/*.test.cjs
 
 `tests/static.test.cjs` 检查本地链接、资源、脚本语法和配置，`tests/shelf.test.cjs` 检查筛选与链接恢复。推送至 `main` 或手动运行 `.github/workflows/pages.yml` 会先打包公开文件，用 `HULAB_SITE_ROOT=_site` 检查待上传目录，通过后发布至 GitHub Pages。新增资源建议放入已有的公开目录。
 
-可选的浏览器检查使用上文批量导出所需的 `playwright-core` 和 Chromium。运行 `node tools/check-home.cjs` 检查五种屏幕尺寸下的首页布局、计数、弹窗焦点及全部唱片入口，并验证 ASCII 光影的点击落点、拖动、淡出、触屏滚动、键盘操作和减少动态效果偏好。同样支持 `HULAB_SITE_ROOT` 和 `CHROMIUM_PATH`。
+可选的浏览器检查使用上文批量导出所需的 `playwright-core` 和 Chromium。运行 `node tools/check-home.cjs` 检查五种屏幕尺寸下的首页布局、GitHub 主页链接、弹窗焦点及全部唱片入口，并验证 ASCII 光影的点击落点、拖动、淡出、触屏滚动、键盘操作和减少动态效果偏好。同样支持 `HULAB_SITE_ROOT` 和 `CHROMIUM_PATH`。
 
 第三方授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

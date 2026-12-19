@@ -42,8 +42,15 @@ for (const page of ['index.html', 'shelf.html', 'objects.html', 'notes.html', 'a
   });
 }
 
-test('the darkroom can load its renderer on demand', () => {
-  checkReference('index.html', 'vendor/fluid.js', new Set());
+test('the home page links to the profile and keeps the portrait control text-only', () => {
+  const home = read('index.html');
+  const window = {};
+  vm.runInNewContext(read('site.config.js'), { window });
+  const project = home.match(/<a href="([^"]+)" data-link="github"/);
+  assert.equal(project?.[1], window.SITE_CONFIG.github);
+  assert.equal(new URL(project[1]).search, '');
+  assert.match(home, /<button[^>]+id="light-trigger"[^>]*>[^<]*点亮字符\s*<\/button>/);
+  assert.doesNotMatch(home, /class="totals"|id="darkroom"|href="\.\/objects\.html"/);
 });
 
 test('every physical edition has a unique model link and matching offline artwork', () => {
@@ -78,7 +85,7 @@ test('profile and shelf configuration have valid defaults and local artwork', ()
   }
   const profile = window.SITE_CONFIG;
   assert.ok(profile.name.trim());
-  for (const key of ['github', 'projects', 'source']) assert.equal(new URL(profile[key]).protocol, 'https:');
+  for (const key of ['github', 'source']) assert.equal(new URL(profile[key]).protocol, 'https:');
 
   const { categories, defaultCategory } = window.SHELF_CONFIG;
   assert.ok(Object.hasOwn(categories, defaultCategory), `Unknown default category ${defaultCategory}`);

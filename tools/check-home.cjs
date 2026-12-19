@@ -68,12 +68,15 @@ async function checkLayout(page, width, height) {
   const face = await openHome(page);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.ok(await page.evaluate(() => document.fonts.check('500 40px "Geist Pixel Grid"')));
-  const counts = await page.evaluate(() => {
-    const { albums, tickets, ...rest } = window.SHELF_CONFIG.categories;
-    return [albums.items.length, tickets.items.length,
-      [albums, tickets, ...Object.values(rest)].reduce((n, group) => n + group.items.length, 0)];
-  });
-  assert.deepEqual((await page.locator('.totals strong').allTextContents()).map(Number), counts);
+  const titles = await page.evaluate(() => window.SHELF_CONFIG.categories.albums.items.map(item => item.title));
+  assert.deepEqual(await page.locator('.record-title').allTextContents(), titles);
+  assert.equal(await page.locator('.shows li').count(),
+    await page.evaluate(() => window.SHELF_CONFIG.categories.tickets.items.length));
+  assert.equal(await page.locator('.totals, .intro, #light-trigger svg, .hero-tools a[href*="objects.html"]').count(), 0);
+  assert.equal(await page.locator('.hero-tools a').getAttribute('href'), await page.evaluate(() => window.SITE_CONFIG.github));
+  const labels = await page.locator('#directory a').allTextContents();
+  assert.deepEqual(labels.map(label => label.trim()), await page.evaluate(() =>
+    Object.values(window.SHELF_CONFIG.categories).filter(group => group.items.length).map(group => group.cnLabel)));
   await page.mouse.move(...face);
   await idle(page);
   assert.equal(await page.evaluate(() => window.ink.draws), 0, 'Loading or hovering lit the portrait');
@@ -93,8 +96,8 @@ async function checkLayout(page, width, height) {
   await idle(page);
   await page.click('#reel-stage .more');
   await page.waitForLoadState('domcontentloaded');
-  assert.equal(await page.locator('#titles li').count(), counts[0]);
-  console.log(width + 'x' + height, 'layout, totals, tap target, keyboard, dialog and all records OK');
+  assert.equal(await page.locator('#titles li').count(), titles.length);
+  console.log(width + 'x' + height, 'layout, profile link, tap target, keyboard, dialog and all records OK');
 }
 
 async function checkLights(page) {
@@ -126,7 +129,6 @@ async function checkLights(page) {
   console.log('Independent clicks, evolving glyphs, fade to idle, drag trail and blur OK');
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.waitForSelector('#open-darkroom', { state: 'hidden' });
   await page.locator('#light-trigger').press('Space');
   await lit(page, face);
   const still = await page.evaluate(() => window.ink.frames);
@@ -134,8 +136,10 @@ async function checkLights(page) {
   assert.equal(await page.evaluate(() => window.ink.frames), still, 'Reduced motion should show one frame');
   await idle(page);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.waitForSelector('#open-darkroom:visible');
   await idle(page);
+  await page.mouse.click(...face);
+  await lit(page, face);
+  await page.waitForFunction(previous => window.ink.frames > previous, await page.evaluate(() => window.ink.frames));
   console.log('Reduced motion, static click and live preference changes OK');
 }
 

@@ -6,20 +6,19 @@
     <meta name="theme-color" content="#071831" data-light="#eaf3fa" />
     <meta name="description" content="HULAB 的个人空间，收纳代码、实体唱片、演出票根与笔记。" />
     <meta property="og:title" content="HULAB · 个人空间" />
-    <meta property="og:description" content="写代码，收唱片，偶尔去看现场。" />
+    <meta property="og:description" content="HULAB 的个人空间，收纳代码、实体唱片、演出票根与笔记。" />
     <meta property="og:type" content="website" />
     <title>HULAB · 个人空间</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <script src="./scripts/theme.js"></script>
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./styles/home.css?v=ascii-1" />
-    <script defer src="./site.config.js"></script>
-    <script defer src="./shelf.config.js"></script>
-    <script defer src="./scripts/icons.js?v=ascii-1"></script>
+    <link rel="stylesheet" href="./styles/home.css?v=ascii-2" />
+    <script defer src="./site.config.js?v=2"></script>
+    <script defer src="./shelf.config.js?v=2"></script>
+    <script defer src="./scripts/icons.js?v=ascii-2"></script>
     <script defer src="./scripts/site.js"></script>
-    <script defer src="./app.js"></script>
-    <script defer src="./scripts/portrait.js?v=ascii-1"></script>
-    <script defer src="./scripts/darkroom.js"></script>
+    <script defer src="./app.js?v=2"></script>
+    <script defer src="./scripts/portrait.js?v=ascii-2"></script>
   </head>
   <body class="home" id="top" data-page="home">
     <a class="skip-link" href="#spaces">跳到收藏</a>
@@ -45,26 +44,16 @@
               <span>Records <span class="ampersand">&amp;</span></span><br />
               <span>Live Shows.</span>
             </h1>
-            <p class="intro" data-profile="intro">写代码，收唱片，偶尔去看现场。</p>
             <a href="#spaces" class="explore">浏览收藏<i data-icon="arrow-down"></i></a>
           </div>
-          <nav class="totals" aria-label="收藏概览" hidden>
-            <a href="#reel-stage"><strong id="album-count"></strong>实体唱片</a>
-            <a href="#route-stage"><strong id="ticket-count"></strong>演出票根</a>
-            <a href="#library-stage"><strong id="archive-count"></strong>全部收藏</a>
-          </nav>
         </div>
         <div class="hero-tools">
           <div class="container">
-            <a href="https://github.com/X1a0hu?tab=repositories" data-link="projects" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/X1a0hu" data-link="github" target="_blank" rel="noopener noreferrer">
               <i data-icon="code-xml"></i>代码项目<i data-icon="arrow-up-right"></i>
             </a>
-            <a href="./objects.html"><i data-icon="box"></i>3D 展台</a>
             <button type="button" id="light-trigger" aria-controls="portrait-light" title="在人像或背景上点击、拖动，点亮 ASCII 字符" hidden>
-              <i data-icon="pointer-click"></i><span><span class="drag-hint">点击或拖动，</span>点亮字符</span>
-            </button>
-            <button class="darkroom-toggle" type="button" id="open-darkroom" aria-haspopup="dialog" hidden>
-              <i data-icon="waves"></i>流体暗房<i data-icon="expand"></i>
+              点击或拖动，点亮字符
             </button>
           </div>
         </div>
@@ -96,7 +85,7 @@
         <section class="collection" id="library-stage" aria-labelledby="directory-title">
           <header class="section-heading">
             <h2 id="directory-title">书影音 <span class="section-en" lang="en">LIBRARY</span></h2>
-            <a class="more" href="./shelf.html"><span id="library-size">进入收藏</span><i data-icon="arrow-up-right"></i></a>
+            <a class="more" href="./shelf.html">进入收藏<i data-icon="arrow-up-right"></i></a>
           </header>
           <nav id="directory" class="directory" aria-label="浏览全部分类"></nav>
           <noscript><p>书影音收藏需要开启 JavaScript 才能显示。</p></noscript>
@@ -117,10 +106,5 @@
       <p></p>
       <span class="empty-note">还没有公开的笔记。</span>
     </template>
-    <dialog class="darkroom" id="darkroom" aria-label="流体暗房">
-      <canvas id="fluid-background" aria-hidden="true"></canvas>
-      <p role="status" hidden>当前浏览器无法启动 WebGL。</p>
-      <button type="button" class="circle close-panel" aria-label="关闭流体暗房" autofocus><i data-icon="x"></i></button>
-    </dialog>
   </body>
 </html>
