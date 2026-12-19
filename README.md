@@ -2,6 +2,8 @@
 
 双击 `index.html` 即可打开。六个页面共用原生 HTML、CSS 和经典脚本，无需安装依赖或运行构建。要测试 HTTP 访问时，可在项目根目录运行 `python -m http.server 4173`，打开 `http://localhost:4173/`。
 
+首页默认静止。点击人像或背景，落点会出现随光照强弱变化的 ASCII 字符。按住拖动可画出光迹，松开后逐渐淡去。手机上可轻点或横向拖动，上下滑动仍能滚动页面。用键盘聚焦「点亮字符」后按回车或空格，也能点亮人像。
+
 ## 更新内容
 
 - `site.config.js` 管理站名、首页简介、笔记和关于正文、GitHub 地址。首屏账号来自 `shelf.config.js` 的 `handle`，英文标题在 `index.html` 的 `#site-title`。修改后，同步检查各 HTML 的静态回退文案和搜索引擎描述。
@@ -16,7 +18,7 @@
 | --- | --- |
 | `styles.css`、`scripts/site.js`、`scripts/icons.js`、`scripts/theme.js` | 通用字体、导航、弹窗、图标和六个页面共用的主题偏好 |
 | `index.html`、`styles/home.css`、`app.js` | 首页概览、唱片卷轴、现场列表和分类入口，封面在靠近可见区域时加载 |
-| `assets/portrait.svg`、`scripts/portrait.js` | 首屏人像、随光照变化的字符和暂停按钮。切到后台、离开首屏或打开弹窗时暂停，系统开启减少动态效果时只渲染静帧 |
+| `assets/portrait.svg`、`scripts/portrait.js` | 首屏人像和点击触发的 ASCII 光影。光迹消失后停止绘制，切到后台、离开首屏或打开弹窗时清空。系统开启减少动态效果时，点击会短暂显示静态字符 |
 | `scripts/darkroom.js`、`vendor/fluid.js` | 打开流体暗房时加载 WebGL，关闭或切到后台时暂停。系统开启减少动态效果时隐藏入口 |
 | `shelf.html`、`shelf.css`、`shelf.js` | 分类、搜索、展示方式、选中作品与浏览历史 |
 | `scripts/shelf/model.js` | 载体匹配、年份筛选、搜索和 URL 状态 |
@@ -56,6 +58,6 @@ node --test tests/*.test.cjs
 
 `tests/static.test.cjs` 检查本地链接、资源、脚本语法和配置，`tests/shelf.test.cjs` 检查筛选与链接恢复。推送至 `main` 或手动运行 `.github/workflows/pages.yml` 会先打包公开文件，用 `HULAB_SITE_ROOT=_site` 检查待上传目录，通过后发布至 GitHub Pages。新增资源建议放入已有的公开目录。
 
-可选的浏览器检查使用上文批量导出所需的 `playwright-core` 和 Chromium。运行 `node tools/check-home.cjs` 检查五种屏幕尺寸下的首页计数、动画暂停与恢复、弹窗焦点、全部唱片入口及系统动态效果偏好。同样支持 `HULAB_SITE_ROOT` 和 `CHROMIUM_PATH`。
+可选的浏览器检查使用上文批量导出所需的 `playwright-core` 和 Chromium。运行 `node tools/check-home.cjs` 检查五种屏幕尺寸下的首页布局、计数、弹窗焦点及全部唱片入口，并验证 ASCII 光影的点击落点、拖动、淡出、触屏滚动、键盘操作和减少动态效果偏好。同样支持 `HULAB_SITE_ROOT` 和 `CHROMIUM_PATH`。
 
 第三方授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

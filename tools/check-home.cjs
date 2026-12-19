@@ -7,70 +7,191 @@ const { chromium } = require('playwright-core');
 const root = path.resolve(__dirname, '..', process.env.HULAB_SITE_ROOT || '.');
 const home = pathToFileURL(path.join(root, 'index.html')).href;
 
+// Inspect the actual drawing calls without adding a test API to the homepage.
+function watchPortrait() {
+  const ink = window.ink = { frames: 0, draws: 0, cells: [] };
+  const proto = CanvasRenderingContext2D.prototype;
+  const { clearRect, fillText } = proto;
+  proto.clearRect = function (...args) {
+    if (this.canvas.id === 'portrait-light') {
+      ink.frames++;
+      ink.cells = [];
+    }
+    return clearRect.apply(this, args);
+  };
+  proto.fillText = function (...args) {
+    if (this.canvas.id === 'portrait-light') {
+      ink.draws++;
+      ink.cells.push(args);
+    }
+    return fillText.apply(this, args);
+  };
+}
+
+async function openHome(page) {
+  await page.goto(home);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForSelector('#portrait-light:visible');
+  return page.locator('.portrait img').evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    return [rect.left + rect.width * .49, rect.top + rect.height * .38];
+  });
+}
+
+async function pixels(page, point) {
+  return page.locator('#portrait-light').evaluate((canvas, point) => {
+    const ctx = canvas.getContext('2d');
+    const scale = canvas.width / canvas.clientWidth;
+    const area = point ? [point[0] * scale - 4, point[1] * scale - 4, 8, 8] : [0, 0, canvas.width, canvas.height];
+    return new Uint32Array(ctx.getImageData(...area).data.buffer).some(Boolean);
+  }, point);
+}
+
+async function lit(page, point) {
+  await page.waitForFunction(([px, py]) => window.ink.cells.some(([char, x, y]) =>
+    /^[!-~]$/.test(char) && Math.hypot(px - x, py - y) < 24), point);
+  assert.ok(await pixels(page, point), 'Missing light at ' + point);
+}
+
+async function idle(page) {
+  await page.waitForFunction(() => !window.ink.cells.length);
+  // Allow the last trace of light to fade after the faintest character disappears.
+  await page.waitForTimeout(120);
+  const frames = await page.evaluate(() => window.ink.frames);
+  assert.equal(await pixels(page), false, 'The whole light layer should be transparent');
+  await page.waitForTimeout(120);
+  assert.equal(await page.evaluate(() => window.ink.frames), frames, 'Painting continued while idle');
+}
+
+async function checkLayout(page, width, height) {
+  await page.setViewportSize({ width, height });
+  const face = await openHome(page);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.ok(await page.evaluate(() => document.fonts.check('500 40px "Geist Pixel Grid"')));
+  const counts = await page.evaluate(() => {
+    const { albums, tickets, ...rest } = window.SHELF_CONFIG.categories;
+    return [albums.items.length, tickets.items.length,
+      [albums, tickets, ...Object.values(rest)].reduce((n, group) => n + group.items.length, 0)];
+  });
+  assert.deepEqual((await page.locator('.totals strong').allTextContents()).map(Number), counts);
+  await page.mouse.move(...face);
+  await idle(page);
+  assert.equal(await page.evaluate(() => window.ink.draws), 0, 'Loading or hovering lit the portrait');
+  await page.mouse.click(...face);
+  await lit(page, face);
+  if (await page.locator('#menu').isVisible()) await page.click('#menu');
+  await page.click('#primary-nav [href$="about.html"]');
+  await page.waitForSelector('dialog.panel[open]');
+  assert.equal(await pixels(page), false, 'Opening a dialog should clear light immediately');
+  await idle(page);
+  await page.keyboard.press('Escape');
+  assert.ok(await page.evaluate(() => document.activeElement.matches('#menu, [href$="about.html"]')));
+  await page.locator('#light-trigger').press('Enter');
+  await lit(page, face);
+  await page.click('.explore');
+  await page.waitForFunction(() => document.getElementById('spaces').getBoundingClientRect().top < 20);
+  await idle(page);
+  await page.click('#reel-stage .more');
+  await page.waitForLoadState('domcontentloaded');
+  assert.equal(await page.locator('#titles li').count(), counts[0]);
+  console.log(width + 'x' + height, 'layout, totals, tap target, keyboard, dialog and all records OK');
+}
+
+async function checkLights(page) {
+  const face = await openHome(page);
+  const left = [490, 570], right = [1060, 220];
+  await page.click('#toggle-theme');
+  await page.mouse.click(...left, { button: 'right' });
+  assert.equal(await page.evaluate(() => window.ink.draws), 0);
+  await page.mouse.click(...left);
+  await lit(page, left);
+  assert.equal(await pixels(page, right), false);
+  const first = await page.evaluate(() => window.ink.cells);
+  assert.ok(new Set(first.map(([char]) => char)).size >= 3);
+  await page.waitForFunction(before => window.ink.cells.some(([char, x, y]) =>
+    before.some(([prev, a, b]) => a === x && b === y && prev !== char)), first);
+  await page.mouse.click(...right);
+  await lit(page, right);
+  await lit(page, left);
+  await idle(page);
+  await page.mouse.move(...left);
+  await page.mouse.down();
+  await page.mouse.move(1010, 570);
+  await lit(page, [750, 570]);
+  await lit(page, [1010, 570]);
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await page.mouse.up();
+  assert.equal(await pixels(page), false, 'Blur should cancel a held pointer');
+  await idle(page);
+  console.log('Independent clicks, evolving glyphs, fade to idle, drag trail and blur OK');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForSelector('#open-darkroom', { state: 'hidden' });
+  await page.locator('#light-trigger').press('Space');
+  await lit(page, face);
+  const still = await page.evaluate(() => window.ink.frames);
+  await page.waitForTimeout(250);
+  assert.equal(await page.evaluate(() => window.ink.frames), still, 'Reduced motion should show one frame');
+  await idle(page);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForSelector('#open-darkroom:visible');
+  await idle(page);
+  console.log('Reduced motion, static click and live preference changes OK');
+}
+
+async function checkTouch(page) {
+  const session = await page.context().newCDPSession(page);
+  const touch = (type, x, y) => session.send('Input.dispatchTouchEvent', {
+    type, touchPoints: x == null ? [] : [{ x, y }],
+  });
+  const face = await openHome(page);
+  await page.touchscreen.tap(...face);
+  await lit(page, face);
+  await idle(page);
+  await touch('touchStart', 70, 230);
+  await touch('touchMove', 300, 230);
+  await lit(page, [300, 230]);
+  await lit(page, [155, 230]);
+  await touch('touchCancel');
+  assert.equal(await pixels(page), false, 'Cancelled touches should clear their trail');
+  await idle(page);
+  await touch('touchStart', 110, 260);
+  await touch('touchMove', 115, 263);
+  assert.equal(await pixels(page), false, 'Small finger movements should not begin a stroke');
+  await lit(page, [110, 260]);
+  await touch('touchEnd');
+  await idle(page);
+  const draws = await page.evaluate(() => window.ink.draws);
+  await touch('touchStart', 190, 320);
+  await touch('touchMove', 191, 250);
+  await touch('touchMove', 192, 125);
+  await touch('touchEnd');
+  await page.waitForFunction(() => scrollY > 40);
+  await idle(page);
+  assert.equal(await page.evaluate(() => window.ink.draws), draws, 'Vertical scrolling drew characters');
+  console.log('Touch tap, horizontal drag, cancel, hold, finger jitter and native vertical scroll OK');
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   try {
-    const page = await browser.newPage();
     const errors = [];
-    page.setDefaultTimeout(6000);
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
-    const portrait = page.locator('.portrait img');
-    const pose = () => portrait.evaluate(node => node.style.transform);
-    const moving = async () => page.waitForFunction(previous =>
-      document.querySelector('.portrait img').style.transform !== previous, await pose());
-    async function still() {
-      // Give intersection and resize observers a frame to settle.
-      await page.waitForTimeout(100);
-      const previous = await pose();
-      await page.waitForTimeout(160);
-      assert.equal(await pose(), previous, 'Portrait should be idle');
+    async function newPage(options) {
+      const page = await browser.newPage(options);
+      page.setDefaultTimeout(6000);
+      page.on('pageerror', error => errors.push(error.message));
+      page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+      await page.addInitScript(watchPortrait);
+      return page;
     }
-
+    const page = await newPage();
     for (const [width, height] of [[320, 568], [390, 844], [667, 375], [768, 1024], [1440, 900]]) {
-      await page.setViewportSize({ width, height });
-      await page.goto(home);
-      await page.evaluate(() => document.fonts.ready);
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      assert.ok(await page.evaluate(() => document.fonts.check('500 40px "Geist Pixel Grid"')));
-      const counts = await page.evaluate(() => {
-        const { albums, tickets, ...rest } = window.SHELF_CONFIG.categories;
-        return [albums.items.length, tickets.items.length,
-          [albums, tickets, ...Object.values(rest)].reduce((n, group) => n + group.items.length, 0)];
-      });
-      assert.deepEqual((await page.locator('.totals strong').allTextContents()).map(Number), counts);
-      await moving();
-      await page.click('#toggle-motion');
-      assert.equal(await page.locator('#toggle-motion svg:visible').count(), 1);
-      await still();
-      await page.click('#toggle-motion');
-      await moving();
-      const mobile = await page.locator('#menu').isVisible();
-      if (mobile) await page.click('#menu');
-      await page.click('#primary-nav [href$="about.html"]');
-      await page.waitForSelector('dialog.panel[open]');
-      await still();
-      await page.keyboard.press('Escape');
-      await moving();
-      assert.ok(await page.evaluate(() => document.activeElement.matches('#menu, [href$="about.html"]')));
-      await page.click('.explore');
-      await page.waitForFunction(() => document.getElementById('spaces').getBoundingClientRect().top < 20);
-      await still();
-      await page.click('#reel-stage .more');
-      await page.waitForLoadState('domcontentloaded');
-      assert.equal(await page.locator('#titles li').count(), counts[0]);
-      console.log(width + 'x' + height, 'layout, totals, motion, dialog and all records OK');
+      await checkLayout(page, width, height);
     }
-
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(home);
-    await page.waitForSelector('.portrait.ready', { state: 'attached' });
-    await still();
-    assert.equal(await page.locator('#open-darkroom:visible, #toggle-motion:visible').count(), 0);
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await moving();
+    await checkLights(page);
+    const mobile = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
+    await checkTouch(mobile);
     assert.deepEqual(errors, []);
-    console.log('Reduced motion and live preference changes OK');
   } finally {
     await browser.close();
   }

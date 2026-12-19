@@ -12,13 +12,13 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <script src="./scripts/theme.js"></script>
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./styles/home.css" />
+    <link rel="stylesheet" href="./styles/home.css?v=ascii-1" />
     <script defer src="./site.config.js"></script>
     <script defer src="./shelf.config.js"></script>
-    <script defer src="./scripts/icons.js"></script>
+    <script defer src="./scripts/icons.js?v=ascii-1"></script>
     <script defer src="./scripts/site.js"></script>
     <script defer src="./app.js"></script>
-    <script defer src="./scripts/portrait.js"></script>
+    <script defer src="./scripts/portrait.js?v=ascii-1"></script>
     <script defer src="./scripts/darkroom.js"></script>
   </head>
   <body class="home" id="top" data-page="home">
@@ -34,14 +34,16 @@
       <section class="hero" id="hero-stage" aria-labelledby="site-title">
         <div class="portrait" aria-hidden="true">
           <img src="./assets/portrait.svg" width="1600" height="900" alt="" fetchpriority="high" />
-          <canvas id="portrait-light"></canvas>
         </div>
+        <canvas id="portrait-light" aria-hidden="true" hidden></canvas>
         <div class="container hero-content">
           <div class="identity">
             <p class="handle" id="handle" hidden></p>
             <h1 id="site-title" lang="en">
               <span class="sr-only" data-profile="name">HULAB</span>
-              Code,<br />Records <span class="ampersand">&amp;</span><br />Live Shows.
+              <span>Code,</span><br />
+              <span>Records <span class="ampersand">&amp;</span></span><br />
+              <span>Live Shows.</span>
             </h1>
             <p class="intro" data-profile="intro">写代码，收唱片，偶尔去看现场。</p>
             <a href="#spaces" class="explore">浏览收藏<i data-icon="arrow-down"></i></a>
@@ -58,11 +60,11 @@
               <i data-icon="code-xml"></i>代码项目<i data-icon="arrow-up-right"></i>
             </a>
             <a href="./objects.html"><i data-icon="box"></i>3D 展台</a>
+            <button type="button" id="light-trigger" aria-controls="portrait-light" title="在人像或背景上点击、拖动，点亮 ASCII 字符" hidden>
+              <i data-icon="pointer-click"></i><span><span class="drag-hint">点击或拖动，</span>点亮字符</span>
+            </button>
             <button class="darkroom-toggle" type="button" id="open-darkroom" aria-haspopup="dialog" hidden>
               <i data-icon="waves"></i>流体暗房<i data-icon="expand"></i>
-            </button>
-            <button id="toggle-motion" type="button" aria-label="暂停背景动画" title="暂停背景动画" hidden>
-              <i data-icon="pause"></i><i data-icon="play"></i>
             </button>
           </div>
         </div>

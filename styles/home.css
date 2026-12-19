@@ -43,30 +43,39 @@
 }
 .hero::after { inset-inline: 30.25%; border-inline: 1px solid var(--line); }
 .portrait { position: absolute; inset: 0; pointer-events: none; --center: 50%; --height: 100%; }
-.portrait img, #portrait-light, .portrait::before, .portrait:not(.ready)::after {
+.portrait img, .portrait::before, .portrait::after {
   position: absolute; top: 0; left: var(--center); height: var(--height); width: auto;
   max-width: none; translate: -50% 0; z-index: -2; pointer-events: none;
 }
-.portrait img { transform-origin: 52% 87%; }
 .portrait::before {
   content: ''; aspect-ratio: 16 / 9; z-index: -1; opacity: .64;
   background: url('../assets/dust.svg');
   mask-image: radial-gradient(ellipse 27% 80% at 36% 97%, black, transparent),
     radial-gradient(ellipse 32% 63% at 38% 22%, #0009, transparent);
 }
-#portrait-light { aspect-ratio: 8 / 9; translate: -60% 0; mix-blend-mode: screen; }
-.portrait:not(.ready)::after {
-  content: ''; aspect-ratio: 16 / 9;
-  background: radial-gradient(ellipse 10% 13% at 49% 38%, #c8ed99, #eda56566 53%, transparent),
-    radial-gradient(ellipse 8% 7% at 53% 25%, #dfeeb4b3, transparent),
-    radial-gradient(ellipse 12% 33% at 38% 91%, #d9ffec8c, transparent);
+.portrait::after {
+  content: ''; aspect-ratio: 16 / 9; mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 7% 10% at 49% 38%, #b3d784cf, transparent),
+    radial-gradient(ellipse 14% 9% at 45% 37%, #ee98616b, transparent),
+    radial-gradient(ellipse 7% 9% at 55% 40%, #478edb9c, transparent),
+    radial-gradient(ellipse 8% 6% at 53% 26%, #cbecaaa8, transparent),
+    radial-gradient(ellipse 10% 16% at 48% 31%, #f7976252, transparent),
+    radial-gradient(ellipse 10% 30% at 38% 91%, #d9ffce94, transparent);
 }
+#portrait-light {
+  position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair;
+  touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none;
+}
+.hero-content { position: relative; pointer-events: none; }
+.identity > *, .totals a { width: fit-content; }
+.identity > :not(h1), #site-title > span:not(.sr-only), .totals a { pointer-events: auto; }
 .hero-content, .hero-tools .container, .hero-tools a, .hero-tools button, .handle, .explore,
 .more, .section-heading, .section-actions, .reel-nav { display: flex; align-items: center; }
 .hero-content, .section-heading { justify-content: space-between; }
 .hero-content { padding-block: 40px; }
 .handle {
-  width: fit-content; gap: 10px; padding: 8px 15px; background: var(--glass);
+  gap: 10px; padding: 8px 15px; background: var(--glass);
   border-radius: 99px; color: var(--ink); font: .875rem/1.4 var(--font-mono);
 }
 .handle::before {
@@ -79,29 +88,31 @@
 [data-theme='light'] .handle::before { background: #22644d; box-shadow: 0 0 12px #5ef0ae; }
 .intro { max-width: 24em; font-size: clamp(.9375rem, 1.05vw, 1.25rem); line-height: 1.65; color: var(--quiet); }
 .explore {
-  width: fit-content; margin-top: clamp(22px, 3.5svh, 40px); min-height: 44px;
+  margin-top: clamp(22px, 3.5svh, 40px); min-height: 44px;
   gap: 12px; padding: 0 22px; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: .9375rem;
 }
 .explore:hover { background: var(--accent); }
 .explore .icon { width: 17px; transition: transform .25s; }
 .explore:hover .icon { transform: translateY(3px); }
 .totals { display: grid; gap: clamp(26px, 5.3svh, 68px); min-width: clamp(98px, 8.5vw, 180px); }
-.totals a { color: var(--quiet); font-size: clamp(.9375rem, 1.05vw, 1.25rem); width: fit-content; }
+.totals a { color: var(--quiet); font-size: clamp(.9375rem, 1.05vw, 1.25rem); }
 .totals strong {
   display: block; margin: 0 0 8px -.045em; color: var(--ink);
   font: 500 clamp(2rem, 2.4vw, 3.3rem)/1.1 var(--font-pixel); transition: color .18s;
 }
 .totals a:hover, .totals a:hover strong, .hero-tools :is(a, button):hover { color: var(--accent); }
-.hero-tools { border-top: 1px solid var(--line); background: #030d242b; padding-bottom: env(safe-area-inset-bottom); }
+.hero-tools { position: relative; border-top: 1px solid var(--line); background: #030d242b; padding-bottom: env(safe-area-inset-bottom); }
 [data-theme='light'] .hero-tools { background: #eef6ff70; }
 .hero-tools .container { gap: 28px; min-height: var(--rail); }
 .hero-tools a, .hero-tools button { gap: 9px; font-size: .875rem; min-height: 44px; color: var(--ink); }
 .hero-tools .icon { width: 18px; }
 .hero-tools .icon + .icon { width: 14px; margin-left: -4px; }
 .hero-tools a:nth-child(2) { margin-right: auto; }
-#toggle-motion { justify-content: center; width: 44px; border: 1px solid var(--control); border-radius: 50%; }
-#toggle-motion .icon { width: 16px; margin: 0; }
-#toggle-motion:not(.paused) .icon:last-child, #toggle-motion.paused .icon:first-child { display: none; }
+#light-trigger { text-shadow: 0 1px 6px var(--bg); }
+@media (min-width: 941px) {
+  #light-trigger { position: absolute; left: 50%; translate: -50% 0; }
+  [data-theme='light'] .hero-tools { background: #eef6ffad; }
+}
 .darkroom { max-width: none; max-height: none; width: 100%; height: 100%; background: #050608; }
 .darkroom canvas { width: 100%; height: 100%; display: block; touch-action: none; }
 .darkroom p { position: absolute; top: 50%; width: 100%; text-align: center; }
@@ -187,6 +198,7 @@
   .hero-tools a, .hero-tools button { font-size: .8125rem; gap: 6px; }
   .hero-tools :is(a, .darkroom-toggle) .icon + .icon, .reel-nav { display: none; }
   .hero-tools a:nth-child(2) { margin-right: 0; }
+  .drag-hint { display: none; }
   .records { --visible: 3; --gap: 14px; }
   .section-heading { margin-bottom: 16px; }
   .section-heading h2 { font-size: 1.25rem; gap: 9px; }
@@ -234,8 +246,11 @@
   .record-title { font-size: .9375rem; margin-top: 10px; overflow-wrap: anywhere; }
   .record-meta { font-size: .8125rem; }
 }
-@media (max-width: 375px) {
+@media (max-width: 410px) {
   .hero-tools a .icon, .hero-tools .darkroom-toggle .icon { display: none; }
+}
+@media (max-width: 375px) {
+  #light-trigger .icon { display: none; }
   .directory { column-gap: 14px; }
   .directory a { gap: 6px; font-size: .875rem; }
 }
