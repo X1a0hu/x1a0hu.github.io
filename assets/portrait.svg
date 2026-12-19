@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+    <filter id="haze" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+    <linearGradient id="profile" x1="585" y1="311" x2="1013" y2="436" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0c1c3a"/><stop offset=".31" stop-color="#06071f"/><stop offset="1" stop-color="#010015"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="734" y1="683" x2="1150" y2="766" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#091630"/><stop offset=".27" stop-color="#010117"/><stop offset="1" stop-color="#010014"/>
+    </linearGradient>
+    <radialGradient id="rim">
+      <stop stop-color="#85b6e7" stop-opacity=".65"/><stop offset="1" stop-color="#6889bf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Blue light behind the nape, receding into the dark side of the coat. -->
+  <g filter="url(#haze)">
+    <path d="M838 121Q1086 97 1093 282T1053 508Q1261 572 1315 964H846Z" fill="#194472" opacity=".68"/>
+    <path d="M967 445Q1065 477 1110 578L1238 690 1106 670 1007 562Z" fill="#b1cee1" opacity=".31"/>
+    <path d="M616 324Q575 477 424 643L620 682 801 518 748 365Z" fill="#6e94ad" opacity=".28"/>
+  </g>
+  <g filter="url(#soft)">
+    <path fill="url(#profile)" d="M602 195Q606 158 657 130L722 86Q835 37 921 79Q982 98 1012 168Q1060 201 1040 326L1023 404Q1017 438 970 469L959 523L1026 608 856 695 743 576 771 474 688 451 677 382 638 341 654 264Z"/>
+    <path fill="#010017" d="M594 204Q688 37 858 74Q958 81 983 160Q851 123 731 224Z"/>
+    <path fill="#432943" opacity=".52" d="M743 449L879 406 846 564 759 568Z"/>
+    <path fill="#081333" d="M722 518L835 564 952 510 1032 603 806 696Z"/>
+    <path fill="url(#coat)" d="M712 545Q781 601 959 534L999 573Q1049 620 1116 651Q1205 716 1168 943L798 1003 766 846Z"/>
+    <path fill="#010114" d="M748 560Q906 592 952 529L1155 709 1141 969 791 964Z"/>
+    <path fill="#18345a" d="M629 614L704 537 792 946H656Z"/>
+  </g>
+  <ellipse cx="677" cy="728" rx="126" ry="412" fill="url(#rim)" transform="rotate(-24 677 728)"/>
+</svg>

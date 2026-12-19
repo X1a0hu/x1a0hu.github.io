@@ -3,7 +3,6 @@
 
   const { page } = document.body.dataset;
   const profile = window.SITE_CONFIG || {};
-  const root = document.documentElement;
   const base = page === '404' && location.protocol !== 'file:' ? '/' : './';
   const nav = { home: '首页', shelf: '书影音', notes: '笔记', about: '关于' };
   const pageLink = key => `${base}${key === 'home' ? 'index' : key}.html`;
@@ -54,23 +53,6 @@
   if (profile.name) document.title = document.title.replace('HULAB', () => profile.name);
   const socialTitle = document.querySelector('meta[property="og:title"]');
   if (socialTitle) socialTitle.content = document.title;
-
-  const toggle = document.getElementById('toggle-theme');
-  const themeKey = 'hulab.theme';
-  function setTheme(theme) {
-    root.dataset.theme = theme === 'light' ? 'light' : 'dark';
-    const dark = root.dataset.theme === 'dark';
-    toggle.title = dark ? '切换到浅色' : '切换到深色';
-    toggle.setAttribute('aria-label', toggle.title);
-    document.querySelector('meta[name="theme-color"]').content = dark || page === 'home' ? '#111111' : '#f6f5f1';
-  }
-  let initial = window.SHELF_CONFIG?.defaultTheme ?? 'dark';
-  try { initial = localStorage.getItem(themeKey) || initial; } catch { /* Private browsing */ }
-  setTheme(initial);
-  toggle.addEventListener('click', () => {
-    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-    try { localStorage.setItem(themeKey, root.dataset.theme); } catch { /* Session only */ }
-  });
 
   const menu = document.getElementById('menu');
   function setMenu(open) {

@@ -1,5 +1,8 @@
 // Lucide v0.575.0, ISC. See assets/lucide-LICENSE.txt.
 window.HULAB_ICONS = Object.freeze({
+  "arrow-down": "<path d='M12 5v14m7-7-7 7-7-7'/>",
+  "pause": "<path d='M8 5v14M16 5v14' stroke-width='3'/>",
+  "play": "<path d='M6 4v16l13-8z' fill='currentColor'/>",
   "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5M12 22V12\"/>",
   "arrow-up-right": "<path d=\"M7 7h10v10\" /> <path d=\"M7 17 17 7\" />",
   "arrow-up": "<path d=\"m5 12 7-7 7 7\" /> <path d=\"M12 19V5\" />",

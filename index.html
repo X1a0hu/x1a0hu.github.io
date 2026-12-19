@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#121212" />
+    <meta name="theme-color" content="#071831" data-light="#eaf3fa" />
     <meta name="description" content="HULAB 的个人空间，收纳代码、实体唱片、演出票根与笔记。" />
     <meta property="og:title" content="HULAB · 个人空间" />
     <meta property="og:description" content="写代码，收唱片，偶尔去看现场。" />
     <meta property="og:type" content="website" />
     <title>HULAB · 个人空间</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script src="./scripts/theme.js"></script>
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./styles/home.css" />
     <script defer src="./site.config.js"></script>
@@ -17,6 +18,7 @@
     <script defer src="./scripts/icons.js"></script>
     <script defer src="./scripts/site.js"></script>
     <script defer src="./app.js"></script>
+    <script defer src="./scripts/portrait.js"></script>
     <script defer src="./scripts/darkroom.js"></script>
   </head>
   <body class="home" id="top" data-page="home">
@@ -30,24 +32,37 @@
 
     <main>
       <section class="hero" id="hero-stage" aria-labelledby="site-title">
-        <img class="landscape" src="./assets/ridge.webp" srcset="./assets/ridge-small.webp 1276w, ./assets/ridge.webp 1914w"
-          sizes="(max-width: 680px) 850px, 100vw" width="1914" height="822" alt="" fetchpriority="high" />
+        <div class="portrait" aria-hidden="true">
+          <img src="./assets/portrait.svg" width="1600" height="900" alt="" fetchpriority="high" />
+          <canvas id="portrait-light"></canvas>
+        </div>
         <div class="container hero-content">
           <div class="identity">
-            <p class="kicker">PERSONAL ARCHIVE</p>
-            <h1 id="site-title" data-profile="name">HULAB</h1>
+            <p class="handle" id="handle" hidden></p>
+            <h1 id="site-title" lang="en">
+              <span class="sr-only" data-profile="name">HULAB</span>
+              Code,<br />Records <span class="ampersand">&amp;</span><br />Live Shows.
+            </h1>
             <p class="intro" data-profile="intro">写代码，收唱片，偶尔去看现场。</p>
+            <a href="#spaces" class="explore">浏览收藏<i data-icon="arrow-down"></i></a>
           </div>
-          <div class="hero-tools">
-            <nav class="quick-links" aria-label="首页快捷入口">
-              <a href="#reel-stage"><i data-icon="disc-3"></i>唱片</a>
-              <a href="#route-stage"><i data-icon="ticket"></i>现场</a>
-              <a href="https://github.com/X1a0hu?tab=repositories" data-link="projects" target="_blank" rel="noopener noreferrer">
-                <i data-icon="code-xml"></i>项目<i data-icon="arrow-up-right"></i>
-              </a>
-            </nav>
+          <nav class="totals" aria-label="收藏概览" hidden>
+            <a href="#reel-stage"><strong id="album-count"></strong>实体唱片</a>
+            <a href="#route-stage"><strong id="ticket-count"></strong>演出票根</a>
+            <a href="#library-stage"><strong id="archive-count"></strong>全部收藏</a>
+          </nav>
+        </div>
+        <div class="hero-tools">
+          <div class="container">
+            <a href="https://github.com/X1a0hu?tab=repositories" data-link="projects" target="_blank" rel="noopener noreferrer">
+              <i data-icon="code-xml"></i>代码项目<i data-icon="arrow-up-right"></i>
+            </a>
+            <a href="./objects.html"><i data-icon="box"></i>3D 展台</a>
             <button class="darkroom-toggle" type="button" id="open-darkroom" aria-haspopup="dialog" hidden>
               <i data-icon="waves"></i>流体暗房<i data-icon="expand"></i>
+            </button>
+            <button id="toggle-motion" type="button" aria-label="暂停背景动画" title="暂停背景动画" hidden>
+              <i data-icon="pause"></i><i data-icon="play"></i>
             </button>
           </div>
         </div>
@@ -58,7 +73,7 @@
           <header class="section-heading">
             <h2 id="reel-title">实体唱片 <span class="section-en" lang="en">RECORDS</span></h2>
             <div class="section-actions">
-              <a href="./shelf.html?kind=albums" class="more">查看全部<i data-icon="arrow-up-right"></i></a>
+              <a href="./shelf.html?kind=albums&amp;look=covers" class="more">查看全部<i data-icon="arrow-up-right"></i></a>
               <div class="reel-nav" hidden>
                 <button type="button" class="circle" id="reel-prev" aria-label="上一组唱片" aria-controls="reel-track"><i data-icon="arrow-left"></i></button>
                 <button type="button" class="circle" id="reel-next" aria-label="下一组唱片" aria-controls="reel-track"><i data-icon="arrow-right"></i></button>
@@ -76,7 +91,7 @@
           <ol class="shows" id="shows"></ol>
         </section>
 
-        <section class="collection" aria-labelledby="directory-title">
+        <section class="collection" id="library-stage" aria-labelledby="directory-title">
           <header class="section-heading">
             <h2 id="directory-title">书影音 <span class="section-en" lang="en">LIBRARY</span></h2>
             <a class="more" href="./shelf.html"><span id="library-size">进入收藏</span><i data-icon="arrow-up-right"></i></a>

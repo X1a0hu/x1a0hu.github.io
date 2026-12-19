@@ -1,12 +1,18 @@
 (() => {
   'use strict';
 
-  const { categories = {} } = window.SHELF_CONFIG || {};
+  const { categories = {}, handle } = window.SHELF_CONFIG || {};
   const { icon } = window.HULAB;
   const track = document.getElementById('reel-track');
   const shows = document.getElementById('shows');
   const directory = document.getElementById('directory');
   const pad = value => String(value).padStart(2, '0');
+
+  if (handle) {
+    const badge = document.getElementById('handle');
+    badge.textContent = handle;
+    badge.hidden = false;
+  }
 
   function element(tag, className, text) {
     const el = document.createElement(tag);
@@ -15,6 +21,16 @@
     return el;
   }
 
+  // Native lazy loading can fetch the entire horizontal reel on the first screen.
+  const artwork = 'IntersectionObserver' in window && new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      target.src = target.dataset.src;
+      delete target.dataset.src;
+    }
+  }, { rootMargin: '240px 0px', scrollMargin: '0px 240px' });
+
   function itemLink(list, kind, item, index) {
     const li = document.createElement('li');
     const link = document.createElement('a');
@@ -22,10 +38,12 @@
     const cover = element('span', 'artwork');
     const img = new Image();
     img.alt = '';
-    img.loading = 'lazy';
     img.decoding = 'async';
     img.onerror = () => { cover.textContent = item.title; };
-    img.src = item.cover;
+    if (artwork) {
+      img.dataset.src = item.cover;
+      artwork.observe(img);
+    } else img.src = item.cover;
     cover.append(img);
     link.append(cover);
     li.append(link);
@@ -84,10 +102,18 @@
     if (!count) continue;
     total += count;
     const link = document.createElement('a');
-    link.href = `./shelf.html?kind=${encodeURIComponent(key)}`;
+    const query = new URLSearchParams({ kind: key });
+    if (key === 'albums') query.set('look', 'covers');
+    link.href = `./shelf.html?${query}`;
     link.append(category.cnLabel, element('span', '', pad(count)));
     link.insertAdjacentHTML('beforeend', icon('arrow-up-right'));
     directory.append(link);
   }
   document.getElementById('library-size').textContent = `共 ${total} 件收藏`;
+  for (const [id, count] of [['album', albums.length], ['ticket', tickets.length], ['archive', total]]) {
+    const number = document.getElementById(id + '-count');
+    number.textContent = pad(count);
+    number.closest('a').hidden = !count;
+  }
+  document.querySelector('.totals').hidden = !total;
 })();
