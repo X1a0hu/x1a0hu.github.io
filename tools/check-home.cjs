@@ -66,22 +66,22 @@ async function idle(page) {
 async function checkLayout(page, width, height) {
   await page.setViewportSize({ width, height });
   const face = await openHome(page);
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
+    document.documentElement.scrollHeight <= innerHeight));
   assert.ok(await page.evaluate(() => document.fonts.check('500 40px "Geist Pixel Grid"')));
-  const titles = await page.evaluate(() => window.SHELF_CONFIG.categories.albums.items.map(item => item.title));
-  assert.deepEqual(await page.locator('.record-title').allTextContents(), titles);
-  assert.equal(await page.locator('.shows li').count(),
-    await page.evaluate(() => window.SHELF_CONFIG.categories.tickets.items.length));
-  assert.equal(await page.locator('.totals, .intro, #light-trigger svg, .hero-tools a[href*="objects.html"]').count(), 0);
-  assert.equal(await page.locator('.hero-tools a').getAttribute('href'), await page.evaluate(() => window.SITE_CONFIG.github));
-  const labels = await page.locator('#directory a').allTextContents();
-  assert.deepEqual(labels.map(label => label.trim()), await page.evaluate(() =>
-    Object.values(window.SHELF_CONFIG.categories).filter(group => group.items.length).map(group => group.cnLabel)));
+  assert.equal(await page.locator('#collection:visible, .site-footer:visible, .hero-tools, #collection img').count(), 0);
+  assert.equal(await page.locator('.github').getAttribute('href'), await page.evaluate(() => window.SITE_CONFIG.github));
+  const cursor = () => page.locator('#portrait-light').evaluate(canvas => getComputedStyle(canvas).cursor);
   await page.mouse.move(...face);
+  await page.mouse.wheel(0, height);
   await idle(page);
+  assert.equal(await page.evaluate(() => scrollY), 0);
+  assert.equal(await cursor(), 'default');
   assert.equal(await page.evaluate(() => window.ink.draws), 0, 'Loading or hovering lit the portrait');
-  await page.mouse.click(...face);
+  await page.mouse.down();
+  assert.equal(await cursor(), 'default');
   await lit(page, face);
+  await page.mouse.up();
   if (await page.locator('#menu').isVisible()) await page.click('#menu');
   await page.click('#primary-nav [href$="about.html"]');
   await page.waitForSelector('dialog.panel[open]');
@@ -89,15 +89,37 @@ async function checkLayout(page, width, height) {
   await idle(page);
   await page.keyboard.press('Escape');
   assert.ok(await page.evaluate(() => document.activeElement.matches('#menu, [href$="about.html"]')));
-  await page.locator('#light-trigger').press('Enter');
+  await page.locator('.portrait-action').press('Enter');
   await lit(page, face);
   await page.click('.explore');
-  await page.waitForFunction(() => document.getElementById('spaces').getBoundingClientRect().top < 20);
+  await page.waitForSelector('#collection:visible');
+  assert.equal(page.url(), home + '#collection');
+  assert.ok(await page.locator('.hero').isHidden());
+  const titles = await page.evaluate(() => window.SHELF_CONFIG.categories.albums.items.map(item => item.title));
+  assert.deepEqual(await page.locator('.record-title').allTextContents(), titles);
+  assert.equal(await page.locator('.shows li').count(),
+    await page.evaluate(() => window.SHELF_CONFIG.categories.tickets.items.length));
+  const labels = await page.locator('#directory a').allTextContents();
+  assert.deepEqual(labels.map(label => label.trim()), await page.evaluate(() =>
+    Object.values(window.SHELF_CONFIG.categories).filter(group => group.items.length).map(group => group.cnLabel)));
+  await page.goBack();
+  await page.waitForSelector('.hero:visible');
   await idle(page);
+  assert.ok(await page.evaluate(() => document.activeElement.matches('.explore') && scrollY === 0));
+  await page.goForward();
+  await page.waitForSelector('#collection:visible');
+  await page.reload();
+  await page.click('.return-home');
+  await page.waitForSelector('#portrait-light:visible');
+  await page.mouse.click(...face);
+  await lit(page, face);
+  await page.click('.explore');
+  await page.waitForSelector('#collection:visible');
+  assert.equal(await page.locator('.record-title').count(), titles.length);
   await page.click('#reel-stage .more');
   await page.waitForLoadState('domcontentloaded');
   assert.equal(await page.locator('#titles li').count(), titles.length);
-  console.log(width + 'x' + height, 'layout, profile link, tap target, keyboard, dialog and all records OK');
+  console.log(width + 'x' + height, 'single screen, cursor, keyboard, dialog, collection history and records OK');
 }
 
 async function checkLights(page) {
@@ -129,7 +151,7 @@ async function checkLights(page) {
   console.log('Independent clicks, evolving glyphs, fade to idle, drag trail and blur OK');
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.locator('#light-trigger').press('Space');
+  await page.locator('.portrait-action').press('Space');
   await lit(page, face);
   const still = await page.evaluate(() => window.ink.frames);
   await page.waitForTimeout(250);
@@ -161,19 +183,23 @@ async function checkTouch(page) {
   await idle(page);
   await touch('touchStart', 110, 260);
   await touch('touchMove', 115, 263);
-  assert.equal(await pixels(page), false, 'Small finger movements should not begin a stroke');
   await lit(page, [110, 260]);
   await touch('touchEnd');
   await idle(page);
-  const draws = await page.evaluate(() => window.ink.draws);
   await touch('touchStart', 190, 320);
   await touch('touchMove', 191, 250);
   await touch('touchMove', 192, 125);
   await touch('touchEnd');
+  await lit(page, [192, 125]);
+  assert.ok(await page.evaluate(() => scrollY === 0 && document.getElementById('collection').hidden));
+  await page.tap('.explore');
+  await page.waitForSelector('#collection:visible');
+  await touch('touchStart', 180, 660);
+  await touch('touchMove', 180, 480);
+  await touch('touchMove', 180, 290);
+  await touch('touchEnd');
   await page.waitForFunction(() => scrollY > 40);
-  await idle(page);
-  assert.equal(await page.evaluate(() => window.ink.draws), draws, 'Vertical scrolling drew characters');
-  console.log('Touch tap, horizontal drag, cancel, hold, finger jitter and native vertical scroll OK');
+  console.log('Touch tap, both drag directions, cancel and separate collection scrolling OK');
 }
 
 async function run() {

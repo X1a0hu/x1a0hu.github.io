@@ -42,15 +42,13 @@ for (const page of ['index.html', 'shelf.html', 'objects.html', 'notes.html', 'a
   });
 }
 
-test('the home page links to the profile and keeps the portrait control text-only', () => {
+test('home starts on the portrait with no bottom bar or visible collection', () => {
   const home = read('index.html');
-  const window = {};
-  vm.runInNewContext(read('site.config.js'), { window });
-  const project = home.match(/<a href="([^"]+)" data-link="github"/);
-  assert.equal(project?.[1], window.SITE_CONFIG.github);
-  assert.equal(new URL(project[1]).search, '');
-  assert.match(home, /<button[^>]+id="light-trigger"[^>]*>[^<]*点亮字符\s*<\/button>/);
-  assert.doesNotMatch(home, /class="totals"|id="darkroom"|href="\.\/objects\.html"/);
+  assert.match(home, /<a href="\.\/shelf\.html[^" ]*" class="explore">浏览收藏/);
+  assert.match(home, /id="collection" hidden/);
+  assert.match(home, /<footer[^>]*hidden/);
+  assert.doesNotMatch(home, /hero-tools|light-trigger|代码项目|点击或拖动|class="totals"|id="darkroom"/);
+  assert.doesNotMatch(read('styles/home.css'), /cursor:\s*crosshair/);
 });
 
 test('every physical edition has a unique model link and matching offline artwork', () => {

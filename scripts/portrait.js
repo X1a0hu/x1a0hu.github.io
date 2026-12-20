@@ -2,9 +2,9 @@
   'use strict';
 
   const canvas = document.getElementById('portrait-light');
-  const trigger = document.getElementById('light-trigger');
+  const action = document.querySelector('.portrait-action');
   const portrait = document.querySelector('.portrait img');
-  if (!canvas || !trigger || !portrait) return;
+  if (!canvas || !action || !portrait) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ctx = canvas.getContext('2d');
   const light = document.createElement('canvas');
@@ -21,8 +21,7 @@
 
   function release() {
     if (!pointer) return;
-    clearTimeout(pointer.hold);
-    if (canvas.hasPointerCapture(pointer.id)) canvas.releasePointerCapture(pointer.id);
+    if (action.hasPointerCapture(pointer.id)) action.releasePointerCapture(pointer.id);
     pointer = null;
   }
 
@@ -42,7 +41,7 @@
     mask.canvas.width = light.width;
     mask.canvas.height = light.height;
     mask.scale(1 / resolution, 1 / resolution);
-    const controls = '.identity > :not(h1), #site-title > span:not(.sr-only), .site-header, .hero-tools';
+    const controls = '.identity > :not(h1), #site-title > span:not(.sr-only), .site-header';
     for (const node of document.querySelectorAll(controls)) {
       for (const box of node.getClientRects()) {
         mask.rect(box.left - rect.left, box.top - rect.top, box.width, box.height);
@@ -85,6 +84,7 @@
     if (canvas.clientWidth === width && canvas.clientHeight === height) return;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
+    if (!width || !height) return clear();
     step = Math.max(13, Math.min(22, Math.round(height / 45)));
     const scale = Math.min(2, devicePixelRatio);
     canvas.width = Math.round(width * scale);
@@ -185,27 +185,17 @@
     return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   }
 
-  canvas.addEventListener('pointerdown', event => {
+  action.addEventListener('pointerdown', event => {
     if (pointer || event.button !== 0 || !event.isPrimary) return;
-    canvas.setPointerCapture(event.pointerId);
+    action.setPointerCapture(event.pointerId);
     const { x, y } = point(event);
-    pointer = { id: event.pointerId, x, y };
-    // A tap lights up on release. A deliberate hold can start a stroke in place.
-    if (event.pointerType === 'touch') {
-      pointer.hold = setTimeout(() => { pointer.light = addLight(x, y, true); }, 220);
-    } else pointer.light = addLight(x, y, true);
+    pointer = { id: event.pointerId, x, y, light: addLight(x, y, true) };
   });
-  canvas.addEventListener('pointermove', event => {
+  action.addEventListener('pointermove', event => {
     if (event.pointerId !== pointer?.id) return;
     const { x, y } = point(event);
     const dx = x - pointer.x, dy = y - pointer.y;
     const distance = Math.hypot(dx, dy);
-    if (!pointer.light) {
-      if (distance < 14) return;
-      if (reduced.matches || Math.abs(dy) >= Math.abs(dx)) return release();
-      clearTimeout(pointer.hold);
-      pointer.light = addLight(pointer.x, pointer.y, true);
-    }
     if (reduced.matches || distance < step * .7) return;
     // Fill gaps even when a fast drag delivers only a handful of pointer events.
     const segments = Math.min(12, Math.ceil(distance / (step * 2)));
@@ -217,26 +207,25 @@
     pointer.x = x;
     pointer.y = y;
   });
-  canvas.addEventListener('pointerup', event => {
+  action.addEventListener('pointerup', event => {
     if (event.pointerId !== pointer?.id) return;
-    if (pointer.light) pointer.light.end = performance.now();
-    else addLight(pointer.x, pointer.y, false);
+    pointer.light.end = performance.now();
     release();
   });
   function cancelPointer(event) {
     if (event.pointerId === pointer?.id) clear();
   }
-  canvas.addEventListener('pointercancel', cancelPointer);
-  canvas.addEventListener('lostpointercapture', cancelPointer);
-  trigger.addEventListener('click', () => addLight(face.x, face.y, false));
+  action.addEventListener('pointercancel', cancelPointer);
+  action.addEventListener('lostpointercapture', cancelPointer);
+  // Pointer presses already have a position. Keyboard activation targets the portrait.
+  action.addEventListener('click', event => {
+    if (event.detail === 0 && face) addLight(face.x, face.y, false);
+  });
 
-  canvas.hidden = trigger.hidden = false;
+  action.hidden = false;
   resize();
   new ResizeObserver(resize).observe(canvas);
   document.fonts.ready.then(protectText);
-  new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < .05) clear();
-  }, { threshold: .05 }).observe(canvas);
   document.addEventListener('visibilitychange', clear);
   window.addEventListener('blur', clear);
   reduced.addEventListener('change', clear);

@@ -12,16 +12,16 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <script src="./scripts/theme.js"></script>
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./styles/home.css?v=ascii-2" />
+    <link rel="stylesheet" href="./styles/home.css?v=3" />
     <script defer src="./site.config.js?v=2"></script>
     <script defer src="./shelf.config.js?v=2"></script>
-    <script defer src="./scripts/icons.js?v=ascii-2"></script>
+    <script defer src="./scripts/icons.js?v=3"></script>
     <script defer src="./scripts/site.js"></script>
-    <script defer src="./app.js?v=2"></script>
-    <script defer src="./scripts/portrait.js?v=ascii-2"></script>
+    <script defer src="./app.js?v=3"></script>
+    <script defer src="./scripts/portrait.js?v=3"></script>
   </head>
   <body class="home" id="top" data-page="home">
-    <a class="skip-link" href="#spaces">跳到收藏</a>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
     <header class="site-header">
       <nav class="container plain-nav" aria-label="主导航">
         <a href="./index.html">首页</a><a href="./shelf.html">书影音</a>
@@ -29,12 +29,14 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero" id="hero-stage" aria-labelledby="site-title">
         <div class="portrait" aria-hidden="true">
           <img src="./assets/portrait.svg" width="1600" height="900" alt="" fetchpriority="high" />
         </div>
-        <canvas id="portrait-light" aria-hidden="true" hidden></canvas>
+        <button type="button" class="portrait-action" aria-label="点亮背景光影" hidden>
+          <canvas id="portrait-light" aria-hidden="true"></canvas>
+        </button>
         <div class="container hero-content">
           <div class="identity">
             <p class="handle" id="handle" hidden></p>
@@ -44,22 +46,16 @@
               <span>Records <span class="ampersand">&amp;</span></span><br />
               <span>Live Shows.</span>
             </h1>
-            <a href="#spaces" class="explore">浏览收藏<i data-icon="arrow-down"></i></a>
-          </div>
-        </div>
-        <div class="hero-tools">
-          <div class="container">
-            <a href="https://github.com/X1a0hu" data-link="github" target="_blank" rel="noopener noreferrer">
-              <i data-icon="code-xml"></i>代码项目<i data-icon="arrow-up-right"></i>
-            </a>
-            <button type="button" id="light-trigger" aria-controls="portrait-light" title="在人像或背景上点击、拖动，点亮 ASCII 字符" hidden>
-              点击或拖动，点亮字符
-            </button>
+            <a href="./shelf.html?kind=albums&amp;look=covers" class="explore">浏览收藏<i data-icon="arrow-right"></i></a>
           </div>
         </div>
       </section>
 
-      <div class="container" id="spaces">
+      <div class="container" id="collection" hidden>
+        <div class="collection-head">
+          <h1 tabindex="-1">我的收藏</h1>
+          <a class="return-home" href="#top"><i data-icon="arrow-left"></i>返回首页</a>
+        </div>
         <section id="reel-stage" class="collection" aria-labelledby="reel-title">
           <header class="section-heading">
             <h2 id="reel-title">实体唱片 <span class="section-en" lang="en">RECORDS</span></h2>
@@ -92,7 +88,7 @@
         </section>
       </div>
     </main>
-    <footer class="site-footer" id="sites"></footer>
+    <footer class="site-footer" id="sites" hidden></footer>
 
     <template id="about-content">
       <span class="kicker">ABOUT</span>
