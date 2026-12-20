@@ -2,7 +2,7 @@
 
 双击 `index.html` 即可打开。六个页面共用原生 HTML、CSS 和经典脚本，无需安装依赖或运行构建。要测试 HTTP 访问时，可在项目根目录运行 `python -m http.server 4173`，打开 `http://localhost:4173/`。
 
-首页只显示一屏。鼠标或手指在背景上点击、拖动，会出现随光照强弱变化的 ASCII 字符，松开后逐渐淡去。键盘用户可以用 Tab 聚焦背景，按回车或空格点亮人像。
+首页只显示一屏。用鼠标或手指点击、拖动人像或英文标题，光照到的地方会浮现 ASCII 字符。标题里的小字符沿字母笔画排列，随光影改变颜色和密度。松开后光迹淡去，标题恢复原来的像素字。悬停不会点亮页面。键盘用户可以用 Tab 聚焦背景，按回车或空格点亮人像。
 
 点击「浏览收藏」会在同一页切换到 `#collection`，首次打开时才加载唱片和演出海报。在收藏里可以滚动浏览，点击「返回首页」或使用浏览器后退可回到人像首页。直接打开 `index.html#collection` 也可以进入收藏。
 
@@ -65,6 +65,6 @@ node --test tests/*.test.cjs
 
 `tests/static.test.cjs` 检查本地链接、资源、脚本语法和配置，`tests/shelf.test.cjs` 检查筛选与链接恢复。推送至 `main` 或手动运行 `.github/workflows/pages.yml` 会先打包公开文件，用 `HULAB_SITE_ROOT=_site` 检查待上传目录，通过后发布至 GitHub Pages。新增资源建议放入已有的公开目录。
 
-可选的浏览器检查使用上文批量导出所需的 `playwright-core` 和 Chromium。运行 `node tools/check-home.cjs` 检查首页单屏布局、光标、收藏切换、浏览器历史、弹窗焦点和全部唱片入口，并验证 ASCII 光影的点击落点、双向拖动、淡出、键盘操作和减少动态效果偏好。同样支持 `HULAB_SITE_ROOT` 和 `CHROMIUM_PATH`。
+可选的浏览器检查使用上文批量导出所需的 `playwright-core` 和 Chromium。运行 `node tools/check-home.cjs` 检查首页单屏布局、光标、收藏切换、浏览器历史、弹窗焦点和全部唱片入口，并验证 ASCII 光影的点击落点、标题笔画、双向拖动、淡出、键盘操作和减少动态效果偏好。同样支持 `HULAB_SITE_ROOT` 和 `CHROMIUM_PATH`。
 
 第三方授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

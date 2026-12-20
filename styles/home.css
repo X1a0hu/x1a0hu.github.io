@@ -70,7 +70,7 @@
 #portrait-light { display: block; width: 100%; height: 100%; cursor: default; }
 .hero-content { position: relative; pointer-events: none; padding-block: min(4dvh, 40px); }
 .identity > * { width: fit-content; }
-.identity > :not(h1), #site-title > span:not(.sr-only) { pointer-events: auto; }
+.identity > :not(h1) { pointer-events: auto; }
 .hero-content, .handle, .explore, .collection-head, .return-home,
 .more, .section-heading, .section-actions, .reel-nav { display: flex; align-items: center; }
 .collection-head, .section-heading { justify-content: space-between; }
@@ -82,7 +82,11 @@
   content: ''; width: 7px; height: 7px; border-radius: 50%; background: #d3ffac;
   box-shadow: 0 0 12px #b3ff87b5;
 }
-#site-title { margin: .4em 0 .3em -.035em; font: 500 clamp(2.7rem, min(4.4vw, 10dvh), 5.5rem)/1.045 var(--font-pixel); }
+#site-title {
+  margin: .4em 0 .3em -.035em; font: 500 clamp(2.7rem, min(4.4vw, 10dvh), 5.5rem)/1.045 var(--font-pixel);
+  /* Each light makes a soft opening in the original heading for the ASCII strokes. */
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
 .ampersand { color: #94aac7; }
 [data-theme='light'] .ampersand { color: #426491; }
 [data-theme='light'] .handle::before { background: #22644d; box-shadow: 0 0 12px #5ef0ae; }

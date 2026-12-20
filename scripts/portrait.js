@@ -4,20 +4,26 @@
   const canvas = document.getElementById('portrait-light');
   const action = document.querySelector('.portrait-action');
   const portrait = document.querySelector('.portrait img');
-  if (!canvas || !action || !portrait) return;
+  const title = document.getElementById('site-title');
+  if (!canvas || !action || !portrait || !title) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ctx = canvas.getContext('2d');
   const light = document.createElement('canvas');
   const map = light.getContext('2d', { willReadFrequently: true });
   const mask = document.createElement('canvas').getContext('2d');
-  if (!ctx || !map || !mask) return;
+  const ink = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  if (!ctx || !map || !mask || !ink) return;
 
   const glyphs = '.:+*2=t%#';
+  const titleGlyphs = ':+*x=2%#@';
   const lights = [];
   const cells = [];
+  const strokes = [];
+  const cutouts = [];
   const lifetime = 2400;
   const resolution = 5;
-  let width, height, step, face, pointer, frame, timer, lastPaint;
+  let staticLight = reduced.matches;
+  let width, height, step, face, pointer, frame, timer, lastPaint, titleBox;
 
   function release() {
     if (!pointer) return;
@@ -31,29 +37,94 @@
     frame = 0;
     release();
     lights.length = 0;
+    title.style.maskImage = '';
     ctx.clearRect(0, 0, width, height);
   }
 
-  // Keep type and controls legible when the pointer passes beside them. Cache
-  // the soft cutouts at light-map resolution instead of measuring each frame.
-  function protectText() {
+  // Keep the controls clear while light passes through the heading.
+  function protectControls() {
     const rect = canvas.getBoundingClientRect();
     mask.canvas.width = light.width;
     mask.canvas.height = light.height;
     mask.scale(1 / resolution, 1 / resolution);
-    const controls = '.identity > :not(h1), #site-title > span:not(.sr-only), .site-header';
+    const controls = '.handle, .explore, .site-header';
     for (const node of document.querySelectorAll(controls)) {
       for (const box of node.getClientRects()) {
         mask.rect(box.left - rect.left, box.top - rect.top, box.width, box.height);
       }
     }
-    // Feather each line independently, including on browsers without canvas filters.
+    // Feather the edges even on browsers without canvas filters.
     mask.fill();
     mask.lineJoin = 'round';
     for (let i = 1; i <= 10; i++) {
       mask.lineWidth = step * .5 * i;
       mask.globalAlpha = 1 / i;
       mask.stroke();
+    }
+  }
+
+  function lightIndex(x, y) {
+    return (Math.floor(y / resolution) * light.width + Math.floor(x / resolution)) * 4;
+  }
+
+  // Sample the laid-out letters once per layout. The browser keeps rendering
+  // the real heading, including the coloured ampersand, underneath the mask.
+  function sampleTitle() {
+    strokes.length = 0;
+    const box = title.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const origin = canvas.getBoundingClientRect();
+    const left = box.left - origin.left, top = box.top - origin.top;
+    const style = getComputedStyle(title);
+    const size = parseFloat(style.fontSize);
+    const dx = Math.max(2.5, size * .073), dy = dx * 1.14;
+    titleBox = { left, top, width: box.width, height: box.height, font: dx * 1.5 + 'px "IBM Plex Mono", monospace' };
+    // Four samples per axis keep thin strokes at all screen densities.
+    const samples = 4;
+    ink.canvas.width = Math.ceil(box.width / dx) * samples;
+    ink.canvas.height = Math.ceil(box.height / dy) * samples;
+    ink.scale(samples / dx, samples / dy);
+    ink.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+    const ascent = ink.measureText('Mg').fontBoundingBoxAscent ?? size;
+    const range = document.createRange();
+    const lines = [];
+    for (const line of title.querySelectorAll(':scope > span:not(.sr-only)')) {
+      lines.push(...line.getClientRects());
+      const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (let i = 0; i < node.length; i++) {
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const rect = range.getBoundingClientRect();
+          ink.fillText(node.data[i], rect.left - box.left, rect.top - box.top + ascent);
+        }
+      }
+    }
+
+    const { width: w, height: h } = ink.canvas;
+    const image = ink.getImageData(0, 0, w, h).data;
+    for (let y = 0; y < h; y += samples) {
+      for (let x = 0; x < w; x += samples) {
+        let weight = 0, mx = 0, my = 0;
+        for (let v = y; v < y + samples; v++) {
+          for (let u = x; u < x + samples; u++) {
+            const alpha = image[(v * w + u) * 4 + 3];
+            weight += alpha;
+            mx += alpha * (u + .5);
+            my += alpha * (v + .5);
+          }
+        }
+        const coverage = weight / (255 * samples * samples);
+        if (coverage < .13) continue;
+        // Centre each glyph on the ink, so adjacent letters don't run together.
+        const px = left + mx / weight * dx / samples, py = top + my / weight * dy / samples;
+        strokes.push({ x: px, y: py, coverage, index: lightIndex(px, py) });
+      }
+    }
+    // Leave the spaces and counters free of the much larger background symbols.
+    for (const cell of cells) {
+      const x = cell.x + origin.left, y = cell.y + origin.top;
+      cell.underTitle = lines.some(r => x >= r.left - step / 2 && x <= r.right + step / 2 && y >= r.top && y <= r.bottom);
     }
   }
 
@@ -74,8 +145,7 @@
         };
         const gain = .82 + .36 * spot(.49, .38, .09, .07) + .64 * spot(.53, .26, .07, .04)
           + .48 * spot(.38, .91, .08, .23);
-        const index = (Math.floor(y / resolution) * light.width + Math.floor(x / resolution)) * 4;
-        cells.push({ x, y, gain, index });
+        cells.push({ x, y, gain, index: lightIndex(x, y) });
       }
     }
   }
@@ -98,7 +168,8 @@
     light.height = Math.ceil(height / resolution);
     map.scale(1 / resolution, 1 / resolution);
     samplePortrait();
-    protectText();
+    protectControls();
+    sampleTitle();
     clear();
   }
 
@@ -119,22 +190,52 @@
   // Each press starts its own light. The bands spread from the actual contact
   // point and mix on the map, so overlapping strokes change the characters too.
   function illuminate({ x, y, start, trail }, now, fade) {
-    const age = reduced.matches ? 540 : Math.max(0, now - start);
+    const age = staticLight ? 540 : Math.max(0, now - start);
     const reach = 1 - Math.exp(-age / 280);
     const radius = step * (trail ? 6 : 11) * (.48 + reach * .52 + fade * .25);
     const bend = Math.sin(age / 500) * .22;
-    map.globalAlpha = (1 - fade ** 2) * (trail ? .32 : .8);
+    const power = 1 - fade ** 2;
+    map.globalAlpha = power * (trail ? .32 : .8);
     glow(x, y, radius, radius * .72, .16 + bend, '#72bf89');
     glow(x - radius * .36, y, radius, radius * .42, -.15 + bend, '#db7342');
     glow(x + radius * .33, y - radius * .27, radius * .81, radius * .38, -.56 + bend, '#358adc');
     glow(x + radius * .08, y - radius * .5 * reach, radius * .6, radius * .29, -.34, '#91833c');
+
+    // Intersect the soft openings from overlapping lights, leaving the native
+    // text outside the glow untouched, even at fractional browser zoom.
+    if (!strokes.length) return;
+    const cx = x - titleBox.left, cy = y - titleBox.top;
+    const ry = radius * .72;
+    if (cx < -radius || cy < -ry || cx > titleBox.width + radius || cy > titleBox.height + ry) return;
+    const opacity = 1 - power * (trail ? .68 : 1);
+    cutouts.push(`radial-gradient(${radius}px ${ry}px at ${cx}px ${cy}px, rgba(0,0,0,${opacity}) 24%, black)`);
+  }
+
+  // The same light that erases ink reveals tiny ASCII marks along its strokes.
+  function paintTitle(pixels, now, day) {
+    if (!cutouts.length) return;
+    ctx.save();
+    ctx.font = titleBox.font;
+    for (const { x, y, index: i, coverage } of strokes) {
+      const power = pixels[i + 3] / 255;
+      if (power < .04) continue;
+      const value = power * (.55 + coverage * .5 + .14 * Math.sin(now * .006 + x * .3 + y * .2));
+      ctx.globalAlpha = Math.min(1, power * (coverage * 2.3 + .18));
+      const warm = pixels[i] > pixels[i + 2];
+      ctx.fillStyle = day ? (warm ? '#37170e' : '#002357') : (warm ? '#fffcc2' : '#bcfdff');
+      const glyph = Math.min(titleGlyphs.length - 1, Math.floor(value * titleGlyphs.length));
+      ctx.fillText(titleGlyphs[glyph], x, y);
+    }
+    ctx.restore();
   }
 
   function paint(now) {
     frame = 0;
     lastPaint = now;
+    staticLight = reduced.matches;
     ctx.clearRect(0, 0, width, height);
     map.clearRect(0, 0, width, height);
+    cutouts.length = 0;
     map.globalCompositeOperation = 'lighter';
     for (let i = lights.length - 1; i >= 0; i--) {
       const source = lights[i];
@@ -143,16 +244,19 @@
       if (fade >= 1) lights.splice(i, 1);
       else illuminate(source, now, fade);
     }
+    title.style.maskImage = cutouts.join(',');
     if (!lights.length) return;
 
     map.globalAlpha = 1;
     map.globalCompositeOperation = 'destination-out';
     map.drawImage(mask.canvas, 0, 0, light.width * resolution, light.height * resolution);
     const day = document.documentElement.dataset.theme === 'light';
+    const pixels = map.getImageData(0, 0, light.width, light.height).data;
     ctx.globalAlpha = day ? .74 : .43;
     ctx.drawImage(light, 0, 0, light.width * resolution, light.height * resolution);
-    const pixels = map.getImageData(0, 0, light.width, light.height).data;
-    for (const { x, y, gain, index: i } of cells) {
+    paintTitle(pixels, now, day);
+    for (const { x, y, gain, index: i, underTitle } of cells) {
+      if (underTitle) continue;
       const alpha = pixels[i + 3] / 255;
       if (alpha < .045) continue;
       const brightness = (pixels[i] + 2 * pixels[i + 1] + pixels[i + 2]) / 1020 * alpha;
@@ -161,7 +265,7 @@
       ctx.fillStyle = day ? '#071831' : pixels[i] > pixels[i + 2] ? '#ffffdc' : '#d6f7ff';
       ctx.fillText(glyphs[Math.floor(intensity * (glyphs.length - 1))], x, y);
     }
-    if (reduced.matches) timer = setTimeout(clear, 1800);
+    if (staticLight) timer = setTimeout(clear, 1800);
     else frame = requestAnimationFrame(animate);
   }
 
@@ -225,9 +329,15 @@
   action.hidden = false;
   resize();
   new ResizeObserver(resize).observe(canvas);
-  document.fonts.ready.then(protectText);
+  document.fonts.ready.then(() => { protectControls(); sampleTitle(); });
+  new MutationObserver(clear).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-theme'],
+  });
   document.addEventListener('visibilitychange', clear);
   window.addEventListener('blur', clear);
-  reduced.addEventListener('change', clear);
+  reduced.addEventListener('change', () => {
+    // A new press can already have rendered with this preference before the event arrives.
+    if (staticLight !== reduced.matches) clear();
+  });
   new MutationObserver(clear).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 })();

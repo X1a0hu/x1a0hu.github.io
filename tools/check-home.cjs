@@ -22,7 +22,7 @@ function watchPortrait() {
   proto.fillText = function (...args) {
     if (this.canvas.id === 'portrait-light') {
       ink.draws++;
-      ink.cells.push(args);
+      ink.cells.push([...args, parseFloat(this.font)]);
     }
     return fillText.apply(this, args);
   };
@@ -59,8 +59,47 @@ async function idle(page) {
   await page.waitForTimeout(120);
   const frames = await page.evaluate(() => window.ink.frames);
   assert.equal(await pixels(page), false, 'The whole light layer should be transparent');
+  assert.equal(await page.locator('#site-title').evaluate(el => getComputedStyle(el).maskImage), 'none');
   await page.waitForTimeout(120);
   assert.equal(await page.evaluate(() => window.ink.frames), frames, 'Painting continued while idle');
+}
+
+async function checkHeading(page, touch = false) {
+  await openHome(page);
+  const heading = page.locator('#site-title');
+  const original = await heading.textContent();
+  const lines = await heading.locator(':scope > span:not(.sr-only)').evaluateAll(nodes =>
+    nodes.map(node => node.getBoundingClientRect().toJSON()));
+  const [code, records, shows] = lines;
+  const start = [code.left + code.width * .2, code.top + code.height / 2];
+  const end = [shows.right - shows.width * .2, shows.top + shows.height / 2];
+  const inLine = (line, cells) => cells.filter(([, x, y]) =>
+    x >= line.left && x < line.right && y >= line.top && y < line.bottom);
+  await page.mouse.move(...start);
+  assert.equal(await page.evaluate(() => window.ink.draws), 0, 'Hover should leave letters intact');
+  if (touch) await page.touchscreen.tap(...start);
+  else await page.mouse.down();
+  await lit(page, start);
+  const first = await page.evaluate(() => window.ink.cells);
+  const strokes = inLine(code, first);
+  assert.ok(strokes.length > 20 && strokes.every(([char, , , size]) =>
+    /^[!-~]$/.test(char) && size < code.height / 4), 'Expected fine ASCII along the letter strokes');
+  assert.equal(inLine(shows, first).some(([, x]) => x > shows.right - shows.width * .1), false,
+    'Light leaked to distant letters');
+  assert.notEqual(await heading.evaluate(el => getComputedStyle(el).maskImage), 'none');
+  if (!touch) {
+    await page.waitForFunction(before => window.ink.cells.some(([char, x, y]) =>
+      before.some(([prev, a, b]) => x === a && y === b && prev !== char)), strokes);
+    await page.mouse.move(...end, { steps: 8 });
+    await page.mouse.up();
+    await lit(page, end);
+    const trail = await page.evaluate(() => window.ink.cells);
+    for (const line of [records, shows]) assert.ok(inLine(line, trail).length > 20, 'Missing ASCII on drag');
+  }
+  await idle(page);
+  assert.equal(await heading.textContent(), original);
+  assert.equal(await page.evaluate(() => scrollY), 0);
+  console.log(touch ? 'Touch' : 'Mouse', 'heading strokes, local light and restoration OK');
 }
 
 async function checkLayout(page, width, height) {
@@ -153,6 +192,11 @@ async function checkLights(page) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.locator('.portrait-action').press('Space');
   await lit(page, face);
+  const amp = await page.locator('#site-title .ampersand').boundingBox();
+  const point = [amp.x + amp.width / 2, amp.y + amp.height / 2];
+  await page.mouse.click(...point);
+  await lit(page, point);
+  assert.notEqual(await page.locator('#site-title').evaluate(el => getComputedStyle(el).maskImage), 'none');
   const still = await page.evaluate(() => window.ink.frames);
   await page.waitForTimeout(250);
   assert.equal(await page.evaluate(() => window.ink.frames), still, 'Reduced motion should show one frame');
@@ -218,8 +262,10 @@ async function run() {
     for (const [width, height] of [[320, 568], [390, 844], [667, 375], [768, 1024], [1440, 900]]) {
       await checkLayout(page, width, height);
     }
+    await checkHeading(page);
     await checkLights(page);
     const mobile = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
+    await checkHeading(mobile, true);
     await checkTouch(mobile);
     assert.deepEqual(errors, []);
   } finally {
