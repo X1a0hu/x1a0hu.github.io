@@ -21,6 +21,7 @@ function watchPortrait() {
   };
   proto.fillText = function (...args) {
     if (this.canvas.id === 'portrait-light') {
+      if (!/^[x1a0hu]$/.test(args[0])) throw new Error('Unexpected light character: ' + args[0]);
       ink.draws++;
       ink.cells.push([...args, parseFloat(this.font)]);
     }
@@ -38,6 +39,15 @@ async function openHome(page) {
   });
 }
 
+// Computed font-family alone can't detect a missing Chinese glyph falling back to a system font.
+async function checkPixelFonts(session) {
+  const { root } = await session.send('DOM.getDocument');
+  const { nodeIds } = await session.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: 'body *' });
+  const usage = await Promise.all(nodeIds.map(nodeId => session.send('CSS.getPlatformFontsForNode', { nodeId })));
+  const families = usage.flatMap(({ fonts }) => fonts.map(font => font.familyName));
+  assert.deepEqual(new Set(families), new Set(['Geist Pixel Grid', 'Unifont']));
+}
+
 async function pixels(page, point) {
   return page.locator('#portrait-light').evaluate((canvas, point) => {
     const ctx = canvas.getContext('2d');
@@ -48,8 +58,8 @@ async function pixels(page, point) {
 }
 
 async function lit(page, point) {
-  await page.waitForFunction(([px, py]) => window.ink.cells.some(([char, x, y]) =>
-    /^[!-~]$/.test(char) && Math.hypot(px - x, py - y) < 24), point);
+  await page.waitForFunction(([px, py]) => window.ink.cells.some(([, x, y]) =>
+    Math.hypot(px - x, py - y) < 24), point);
   assert.ok(await pixels(page, point), 'Missing light at ' + point);
 }
 
@@ -82,8 +92,9 @@ async function checkHeading(page, touch = false) {
   await lit(page, start);
   const first = await page.evaluate(() => window.ink.cells);
   const strokes = inLine(code, first);
-  assert.ok(strokes.length > 20 && strokes.every(([char, , , size]) =>
-    /^[!-~]$/.test(char) && size < code.height / 4), 'Expected fine ASCII along the letter strokes');
+  assert.ok(strokes.length > 20 && strokes.every(([, , , size]) => size < code.height / 4),
+    'Expected fine ASCII along the letter strokes');
+  assert.deepEqual(new Set(strokes.map(([char]) => char)), new Set('x1a0hu'));
   assert.equal(inLine(shows, first).some(([, x]) => x > shows.right - shows.width * .1), false,
     'Light leaked to distant letters');
   assert.notEqual(await heading.evaluate(el => getComputedStyle(el).maskImage), 'none');
@@ -102,7 +113,7 @@ async function checkHeading(page, touch = false) {
   console.log(touch ? 'Touch' : 'Mouse', 'heading strokes, local light and restoration OK');
 }
 
-async function checkLayout(page, width, height) {
+async function checkLayout(page, session, width, height) {
   await page.setViewportSize({ width, height });
   const face = await openHome(page);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
@@ -124,6 +135,7 @@ async function checkLayout(page, width, height) {
   if (await page.locator('#menu').isVisible()) await page.click('#menu');
   await page.click('#primary-nav [href$="about.html"]');
   await page.waitForSelector('dialog.panel[open]');
+  await checkPixelFonts(session);
   assert.equal(await pixels(page), false, 'Opening a dialog should clear light immediately');
   await idle(page);
   await page.keyboard.press('Escape');
@@ -132,6 +144,7 @@ async function checkLayout(page, width, height) {
   await lit(page, face);
   await page.click('.explore');
   await page.waitForSelector('#collection:visible');
+  await checkPixelFonts(session);
   assert.equal(page.url(), home + '#collection');
   assert.ok(await page.locator('.hero').isHidden());
   const titles = await page.evaluate(() => window.SHELF_CONFIG.categories.albums.items.map(item => item.title));
@@ -171,7 +184,7 @@ async function checkLights(page) {
   await lit(page, left);
   assert.equal(await pixels(page, right), false);
   const first = await page.evaluate(() => window.ink.cells);
-  assert.ok(new Set(first.map(([char]) => char)).size >= 3);
+  assert.deepEqual(new Set(first.map(([char]) => char)), new Set('x1a0hu'));
   await page.waitForFunction(before => window.ink.cells.some(([char, x, y]) =>
     before.some(([prev, a, b]) => a === x && b === y && prev !== char)), first);
   await page.mouse.click(...right);
@@ -259,9 +272,14 @@ async function run() {
       return page;
     }
     const page = await newPage();
+    // Attach before navigation so Chromium doesn't try to re-fetch a file:// document.
+    const session = await page.context().newCDPSession(page);
+    await session.send('DOM.enable');
+    await session.send('CSS.enable');
     for (const [width, height] of [[320, 568], [390, 844], [667, 375], [768, 1024], [1440, 900]]) {
-      await checkLayout(page, width, height);
+      await checkLayout(page, session, width, height);
     }
+    await session.detach();
     await checkHeading(page);
     await checkLights(page);
     const mobile = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });

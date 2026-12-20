@@ -7,4 +7,5 @@
 - The Latin font files are distributed by [Fontsource](https://fontsource.org/) under the SIL Open Font License 1.1. See [Anton](assets/fonts/anton-LICENSE.txt), [IBM Plex Mono](assets/fonts/ibm-plex-mono-LICENSE.txt) and [Space Grotesk](assets/fonts/space-grotesk-LICENSE.txt).
 - The two `assets/ridge*.webp` files are responsive versions of one AI-generated landscape created for HULAB.
 - [Geist Pixel Grid](https://github.com/vercel/geist-font) from the [geist 1.10.0 package](https://www.npmjs.com/package/geist/v/1.10.0) is distributed under the [SIL Open Font License 1.1](assets/fonts/geist-pixel-LICENSE.txt).
+- [Unifont 18.0.02](https://unifoundry.com/pub/unifont/unifont-18.0.02/font-builds/unifont-18.0.02.otf) is used under the [SIL Open Font License 1.1](assets/fonts/unifont-LICENSE.txt). The home page uses a WOFF2 subset of the original font for its Chinese and Latin text.
 - The home portrait and its animated character lighting are an original implementation inspired by [this motion reference](https://x.com/iskunzhenbai/status/2132662986229907735).

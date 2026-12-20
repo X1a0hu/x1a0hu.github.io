@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'Unifont Home';
+  src: url('../assets/fonts/unifont-home.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* Unifont has a native 16px grid. Keep small labels on that grid and avoid faux bold. */
+.home {
+  --font-mono: 'Unifont Home', monospace;
+  --font-pixel: 'Geist Pixel Grid', var(--font-mono);
+  font-family: var(--font-mono);
+  font-synthesis: none;
+}
+.home .brand { font-family: var(--font-pixel); font-weight: 500; letter-spacing: 0; }
+.home #primary-nav a, .home .github { font-size: 1rem; }
+
 [data-theme='dark'] .home:not(.browsing) .site-header, [data-theme='dark'] .hero {
   --bg: #071831;
   --ink: #f7faff;
@@ -76,7 +92,7 @@
 .collection-head, .section-heading { justify-content: space-between; }
 .handle {
   gap: 10px; padding: 8px 15px; background: var(--glass);
-  border-radius: 99px; color: var(--ink); font: .875rem/1.4 var(--font-mono);
+  border-radius: 99px; color: var(--ink); line-height: 1.25;
 }
 .handle::before {
   content: ''; width: 7px; height: 7px; border-radius: 50%; background: #d3ffac;
@@ -92,7 +108,7 @@
 [data-theme='light'] .handle::before { background: #22644d; box-shadow: 0 0 12px #5ef0ae; }
 .explore {
   margin-top: clamp(22px, 3.5svh, 40px); min-height: 44px;
-  gap: 12px; padding: 0 22px; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: .9375rem;
+  gap: 12px; padding: 0 22px; border-radius: 99px; background: var(--ink); color: var(--bg);
 }
 .explore:hover { background: var(--accent); }
 .explore .icon { width: 17px; transition: transform .25s; }
@@ -192,9 +208,9 @@
     opacity: 1;
   }
   .hero-content { align-items: flex-end; padding: 0 0 8svh; }
-  .handle { font-size: .8125rem; padding: 6px 12px; }
+  .handle { padding: 6px 12px; }
   #site-title { font-size: clamp(2.4rem, min(13vw, 6.7svh), 4.25rem); margin-block: .32em .25em; }
-  .explore { margin-top: 24px; font-size: .875rem; }
+  .explore { margin-top: 24px; }
 }
 @media (min-width: 701px) and (max-aspect-ratio: 5/6) {
   .portrait { --center: 62%; --height: 87%; top: 0; }
@@ -218,6 +234,6 @@
 @media (max-height: 540px) and (orientation: landscape) {
   .hero-content { padding-block: 0; }
   #site-title { font-size: clamp(1.5rem, min(4vw, 10dvh), 2.5rem); margin-block: 0 8px; }
-  .explore { margin-top: 12px; font-size: .8125rem; }
+  .explore { margin-top: 12px; }
   .handle { display: none; }
 }

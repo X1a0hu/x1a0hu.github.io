@@ -14,8 +14,8 @@
   const ink = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   if (!ctx || !map || !mask || !ink) return;
 
-  const glyphs = '.:+*2=t%#';
-  const titleGlyphs = ':+*x=2%#@';
+  const glyphs = 'x1a0hu';
+  const pixelFont = getComputedStyle(title).getPropertyValue('--font-mono').trim();
   const lights = [];
   const cells = [];
   const strokes = [];
@@ -67,6 +67,11 @@
     return (Math.floor(y / resolution) * light.width + Math.floor(x / resolution)) * 4;
   }
 
+  // Offset neighbouring cells through the handle, then shift them with the light.
+  function glyphAt(offset, intensity) {
+    return glyphs[(offset + Math.floor(intensity * glyphs.length)) % glyphs.length];
+  }
+
   // Sample the laid-out letters once per layout. The browser keeps rendering
   // the real heading, including the coloured ampersand, underneath the mask.
   function sampleTitle() {
@@ -78,7 +83,7 @@
     const style = getComputedStyle(title);
     const size = parseFloat(style.fontSize);
     const dx = Math.max(2.5, size * .073), dy = dx * 1.14;
-    titleBox = { left, top, width: box.width, height: box.height, font: dx * 1.5 + 'px "IBM Plex Mono", monospace' };
+    titleBox = { left, top, width: box.width, height: box.height, font: dx * 1.7 + 'px ' + pixelFont };
     // Four samples per axis keep thin strokes at all screen densities.
     const samples = 4;
     ink.canvas.width = Math.ceil(box.width / dx) * samples;
@@ -118,7 +123,7 @@
         if (coverage < .13) continue;
         // Centre each glyph on the ink, so adjacent letters don't run together.
         const px = left + mx / weight * dx / samples, py = top + my / weight * dy / samples;
-        strokes.push({ x: px, y: py, coverage, index: lightIndex(px, py) });
+        strokes.push({ x: px, y: py, coverage, index: lightIndex(px, py), offset: (x + y) / samples });
       }
     }
     // Leave the spaces and counters free of the much larger background symbols.
@@ -145,7 +150,7 @@
         };
         const gain = .82 + .36 * spot(.49, .38, .09, .07) + .64 * spot(.53, .26, .07, .04)
           + .48 * spot(.38, .91, .08, .23);
-        cells.push({ x, y, gain, index: lightIndex(x, y) });
+        cells.push({ x, y, gain, index: lightIndex(x, y), offset: (x + y) / step });
       }
     }
   }
@@ -162,7 +167,7 @@
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = step * 1.12 + 'px "IBM Plex Mono", monospace';
+    ctx.font = step * 1.2 + 'px ' + pixelFont;
     // Sample the light at lower resolution, keeping the text sharp on HiDPI screens.
     light.width = Math.ceil(width / resolution);
     light.height = Math.ceil(height / resolution);
@@ -216,15 +221,14 @@
     if (!cutouts.length) return;
     ctx.save();
     ctx.font = titleBox.font;
-    for (const { x, y, index: i, coverage } of strokes) {
+    for (const { x, y, index: i, coverage, offset } of strokes) {
       const power = pixels[i + 3] / 255;
       if (power < .04) continue;
       const value = power * (.55 + coverage * .5 + .14 * Math.sin(now * .006 + x * .3 + y * .2));
       ctx.globalAlpha = Math.min(1, power * (coverage * 2.3 + .18));
       const warm = pixels[i] > pixels[i + 2];
       ctx.fillStyle = day ? (warm ? '#37170e' : '#002357') : (warm ? '#fffcc2' : '#bcfdff');
-      const glyph = Math.min(titleGlyphs.length - 1, Math.floor(value * titleGlyphs.length));
-      ctx.fillText(titleGlyphs[glyph], x, y);
+      ctx.fillText(glyphAt(offset, value), x, y);
     }
     ctx.restore();
   }
@@ -255,7 +259,7 @@
     ctx.globalAlpha = day ? .74 : .43;
     ctx.drawImage(light, 0, 0, light.width * resolution, light.height * resolution);
     paintTitle(pixels, now, day);
-    for (const { x, y, gain, index: i, underTitle } of cells) {
+    for (const { x, y, gain, index: i, underTitle, offset } of cells) {
       if (underTitle) continue;
       const alpha = pixels[i + 3] / 255;
       if (alpha < .045) continue;
@@ -263,7 +267,7 @@
       const intensity = Math.min(1, brightness * gain * (.95 + .11 * Math.sin(x * 7 + y * 13 + now * .005)));
       ctx.globalAlpha = Math.min(1, intensity * 1.8);
       ctx.fillStyle = day ? '#071831' : pixels[i] > pixels[i + 2] ? '#ffffdc' : '#d6f7ff';
-      ctx.fillText(glyphs[Math.floor(intensity * (glyphs.length - 1))], x, y);
+      ctx.fillText(glyphAt(offset, intensity), x, y);
     }
     if (staticLight) timer = setTimeout(clear, 1800);
     else frame = requestAnimationFrame(animate);

@@ -2,7 +2,7 @@
 
 双击 `index.html` 即可打开。六个页面共用原生 HTML、CSS 和经典脚本，无需安装依赖或运行构建。要测试 HTTP 访问时，可在项目根目录运行 `python -m http.server 4173`，打开 `http://localhost:4173/`。
 
-首页只显示一屏。用鼠标或手指点击、拖动人像或英文标题，光照到的地方会浮现 ASCII 字符。标题里的小字符沿字母笔画排列，随光影改变颜色和密度。松开后光迹淡去，标题恢复原来的像素字。悬停不会点亮页面。键盘用户可以用 Tab 聚焦背景，按回车或空格点亮人像。
+首页只显示一屏。用鼠标或手指点击、拖动人像或英文标题，光照到的地方会浮现 ASCII 字符。两处都只使用 `x1a0hu` 这六个字符。标题里的小字符沿字母笔画排列，随光影改变颜色和密度。松开后光迹淡去，标题恢复原来的像素字。悬停不会点亮页面。键盘用户可以用 Tab 聚焦背景，按回车或空格点亮人像。
 
 点击「浏览收藏」会在同一页切换到 `#collection`，首次打开时才加载唱片和演出海报。在收藏里可以滚动浏览，点击「返回首页」或使用浏览器后退可回到人像首页。直接打开 `index.html#collection` 也可以进入收藏。
 
@@ -19,6 +19,14 @@
 - 新增实体唱片时把封面放进 `covers/`，在 `formats` 中只填实际持有的版本，例如 `['cd', 'white-vinyl']`。一个条目拥有多种载体时，馆藏总数只计一次。没有匹配载体的展示方式自动隐藏。
 - 演出海报和实拍票根放在 `tickets/`。`cover` 指向海报，`photo` 可选，`date` 使用 `YYYY.MM.DD`，`year` 用于筛选。单曲、电影、书籍和剧集按 `era` 筛选，`year` 仍表示发行或出版年份。
 - 本地资源路径以页面所在目录为起点，文件名需区分大小写。部分封面使用外链，加载失败时显示本地生成的占位图。没有填写封面地址时，程序会按标题向 iTunes 或 TVmaze 查询，并在浏览器本地缓存结果。所有公开配置均可被访问，发布前请检查票号、照片等内容。
+
+## 首页像素字体
+
+首页、同页收藏和弹窗使用本地的 Geist Pixel Grid 和 Unifont。Unifont 只打包了可打印的 ASCII 字符和当前文案涉及的字。添加生僻字或新文案后，若发现个别字显示为系统字体，可下载 [Unifont 18.0.02](https://unifoundry.com/pub/unifont/unifont-18.0.02/font-builds/unifont-18.0.02.otf)，在项目根目录运行以下命令，将 `字体路径` 换成下载文件的路径。
+
+```sh
+uv run --no-project --with 'fonttools[woff]==4.69.1' pyftsubset "字体路径" --flavor=woff2 --output-file=assets/fonts/unifont-home.woff2 --unicodes=U+0020-007E --text-file=index.html --text-file=app.js --text-file=scripts/site.js --text-file=site.config.js --text-file=shelf.config.js
+```
 
 ## 页面与脚本
 
