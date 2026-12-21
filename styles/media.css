@@ -335,6 +335,23 @@
   object-fit: cover;
 }
 
+/* 寸铁的字标在封面左侧。按字标取景，保留底部笔画，让灰底融入侧脊。 */
+.cd-art-top:has(> img[src$="/cuntie-alive-in-china.jpg"]) {
+  align-content: center;
+  -webkit-mask-image: none;
+  mask-image: none;
+  mix-blend-mode: darken;
+  filter: brightness(1.25);
+
+  & > img {
+    width: auto;
+    height: min(100%, 35px);
+    aspect-ratio: 4 / 7;
+    margin-inline: auto;
+    object-position: 6% center;
+  }
+}
+
 .cd-text {
   flex: 1;
   width: 100%;
