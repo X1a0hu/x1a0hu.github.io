@@ -13,7 +13,7 @@
   const header = document.querySelector('.site-header');
   header.innerHTML = `
     <div class="container masthead">
-      <a class="brand" href="${pageLink('home')}"><img src="${base}favicon.svg" width="36" height="32" alt=""><span data-profile="name">HULAB</span></a>
+      <a class="brand" href="${pageLink('home')}"><img src="${base}assets/hulab.svg" width="36" height="32" alt=""><span data-profile="name">HULAB</span></a>
       <nav id="primary-nav" aria-label="主导航">
         ${Object.entries(nav).map(([key, text]) => `
           <a href="${pageLink(key)}" ${page === key ? 'aria-current="page"' : ''}>${text}</a>`).join('')}
