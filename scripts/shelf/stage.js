@@ -5,18 +5,19 @@
   const SPINE_MAP = { cds: 'cd', tapes: 'tape', dvd: 'dvd', spines: 'book' };
   const isWhiteVinyl = (item, filter) => filter !== 'black-vinyl' && itemFormats(item).includes('white-vinyl');
 
-  function buildActiveJacket(item, activeCategory) {
+  function buildActiveJacket(item, activeCategory, lookId) {
     const isPoster = activeCategory === 'movies' || activeCategory === 'tv' || activeCategory === 'books';
     const wrap = el('div', `active-jacket${isPoster ? ' is-poster' : ''}`);
 
-    const img = createCoverImg(item, activeCategory, 'art-img', true);
+    wrap.append(createCoverImg(item, activeCategory, 'art-img', true));
+    if (lookId === 'cds') return wrap;
 
     const cap = el('div', 'jacket-caption');
     const t = el('p', 'jacket-title', item.title || '');
     const c = el('p', 'jacket-creator', item.creator || '');
     cap.append(t, c);
 
-    wrap.append(img, cap);
+    wrap.append(cap);
     return wrap;
   }
 
@@ -166,7 +167,7 @@
       mediaStage.querySelector('.active-jacket')?.remove();
       const spine = mediaStage.querySelector(`[data-idx="${index}"]`);
       if (showJacket) {
-        spine.after(buildActiveJacket(item, kind));
+        spine.after(buildActiveJacket(item, kind, look.id));
       }
       revealSpine(spine);
     }
