@@ -142,6 +142,22 @@
     return btn;
   }
 
+  function revealSpine(spine) {
+    const rack = spine.parentElement;
+    if (rack.scrollWidth <= rack.clientWidth) return;
+    const end = rack.querySelector('.active-jacket') || spine;
+    const right = end.offsetLeft + end.offsetWidth + 8;
+    const left = spine.offsetLeft - 8;
+    if (left < rack.scrollLeft) rack.scrollLeft = left;
+    else if (right > rack.scrollLeft + rack.clientWidth) rack.scrollLeft = right - rack.clientWidth;
+  }
+
+  // Keep the selected CD and cover together when the available width changes.
+  const cdRackResize = new ResizeObserver(([{ target }]) => {
+    const selected = target.querySelector('.spine-cd.is-selected');
+    if (selected) revealSpine(selected);
+  });
+
   // Preserve the focused button and the rest of the rack on selection changes.
   function updateStage(mediaStage, { items, index, kind, look }, showJacket) {
     const item = items[index];
@@ -149,17 +165,10 @@
     if (SPINE_MAP[look.id]) {
       mediaStage.querySelector('.active-jacket')?.remove();
       const spine = mediaStage.querySelector(`[data-idx="${index}"]`);
-      const rack = spine.parentElement;
       if (showJacket) {
         spine.after(buildActiveJacket(item, kind));
       }
-      if (rack.scrollWidth > rack.clientWidth) {
-        const end = showJacket ? spine.nextElementSibling : spine;
-        const right = end.offsetLeft + end.offsetWidth + 8;
-        const left = spine.offsetLeft - 8;
-        if (left < rack.scrollLeft) rack.scrollLeft = left;
-        else if (right > rack.scrollLeft + rack.clientWidth) rack.scrollLeft = right - rack.clientWidth;
-      }
+      revealSpine(spine);
     }
   }
 
@@ -316,6 +325,7 @@
   function renderStage(mediaStage, view) {
     const { items: visibleItems, kind: activeCategory, look, filter } = view;
     const activeLook = look.id;
+    cdRackResize.disconnect();
     mediaStage.replaceChildren();
     if (!visibleItems.length) {
       const empty = el('div', 'shelf-empty');
@@ -330,6 +340,10 @@
       mediaStage.append(ticketStage(visibleItems, activeLook));
     } else if (SPINE_MAP[activeLook]) {
       const rack = el('div', 'shelf-rack');
+      if (activeLook === 'cds') {
+        rack.classList.add('cd-rack');
+        cdRackResize.observe(rack);
+      }
       visibleItems.forEach((item, idx) => {
         rack.appendChild(buildSpineElement(item, idx, SPINE_MAP[activeLook], activeCategory));
       });

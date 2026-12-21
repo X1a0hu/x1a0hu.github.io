@@ -209,10 +209,78 @@
   border-radius: var(--pill);
 }
 
-/* 1. CD 晶透亚克力盒侧脊 (.spine-cd)：1:1 复刻源站透明塑料外框 + 实色纸卡侧脊 */
+/* CD 盒和展开的封套共用高度，窄屏下保持在同一排。 */
+.cd-rack {
+  --cd-height: 312px;
+  --cd-spine: 28px;
+  --cd-gap: clamp(7px, .8vw, 10px);
+  position: relative;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  column-gap: var(--cd-gap);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control) transparent;
+  padding-block: 20px;
+}
+
+.spine-cd.is-selected {
+  transform: none;
+}
+
+.cd-rack .active-jacket {
+  display: flex;
+  flex-direction: column;
+  height: var(--cd-height);
+  width: calc(var(--cd-height) - 64px);
+  /* 为盒脊、间距和封套两边的外边距留出空间。 */
+  max-width: calc(100% - var(--cd-spine) - var(--cd-gap) - 10px);
+  aspect-ratio: auto;
+  background: var(--surface);
+  border-radius: 5px;
+  box-shadow: 0 4px 14px #0002, 0 0 0 1px var(--line);
+}
+
+.cd-rack .active-jacket::after {
+  content: none;
+}
+
+.cd-rack .active-jacket .art-img {
+  flex: none;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.cd-rack .jacket-caption {
+  position: static;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 10px;
+  background: var(--surface);
+  border-color: var(--line);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.cd-rack .jacket-title {
+  font-size: 13px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.cd-rack .jacket-creator {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* 1. CD 晶透亚克力盒侧脊 */
 .spine-cd {
-  width: 28px;
-  height: 312px;
+  width: var(--cd-spine);
+  height: var(--cd-height);
   padding: 8px 3px;
   border-radius: 5px;
   background:
