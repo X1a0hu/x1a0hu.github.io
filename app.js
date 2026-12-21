@@ -93,7 +93,7 @@
       .forEach(({ item, index }) => {
         const link = itemLink(shows, 'tickets', item, index);
         const date = element('time', 'show-date', item.date);
-        date.dateTime = item.date.replaceAll('.', '-');
+        date.dateTime = item.date.split('–')[0].replaceAll('.', '-');
         const title = element('span', 'show-info');
         title.append(element('strong', '', item.title), element('span', '', item.creator));
         link.append(date, title, element('span', 'show-venue', item.venue));

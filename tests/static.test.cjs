@@ -28,7 +28,7 @@ function checkReference(source, value, checked) {
   }
 }
 
-for (const page of ['index.html', 'shelf.html', 'objects.html', 'notes.html', 'about.html', '404.html']) {
+for (const page of ['index.html', 'shelf.html', 'notes.html', 'about.html', '404.html']) {
   test(`${page} has all local scripts, styles, links and images`, () => {
     const html = read(page);
     assert.match(html, /<title>.+<\/title>/i);
@@ -49,31 +49,6 @@ test('home starts on the portrait with no bottom bar or visible collection', () 
   assert.match(home, /<footer[^>]*hidden/);
   assert.doesNotMatch(home, /hero-tools|light-trigger|代码项目|点击或拖动|class="totals"|id="darkroom"/);
   assert.doesNotMatch(read('styles/home.css'), /cursor:\s*crosshair/);
-});
-
-test('every physical edition has a unique model link and matching offline artwork', () => {
-  const window = {};
-  for (const filename of ['shelf.config.js', 'scripts/objects/catalog.js', 'assets/offline-art.js']) {
-    vm.runInNewContext(read(filename), { window, URLSearchParams }, { filename });
-  }
-  const { albums, tickets } = window.SHELF_CONFIG.categories;
-  const catalog = window.HulabCatalog;
-  const links = new Set(catalog.map(entry => entry.url));
-  assert.equal(links.size, catalog.length);
-  const editions = albums.items.flatMap(item => item.formats.filter(f => f === 'cd' || f.endsWith('-vinyl')));
-  assert.deepEqual(Array.from(catalog, entry => entry.format), [...editions, ...tickets.items.map(() => 'ticket')]);
-  for (const { url, item, format } of catalog) {
-    const { pathname, searchParams } = new URL(url, origin);
-    assert.equal(pathname, '/objects.html');
-    const category = window.SHELF_CONFIG.categories[searchParams.get('kind')];
-    assert.equal(category.items[searchParams.get('item')], item);
-    assert.equal(searchParams.get('format'), format);
-    if (format === 'cd') assert.ok([1, 2, 3].includes(item.discCount ?? 1), item.title);
-    const src = item.cover || item.photo;
-    if (!src?.startsWith('./')) continue;
-    const encoded = window.HulabArt[src]?.split(',')[1];
-    assert.ok(encoded && encoded === readFileSync(path.join(root, src), 'base64'), `Rebuild offline artwork for ${src}`);
-  }
 });
 
 test('profile and shelf configuration have valid defaults and local artwork', () => {

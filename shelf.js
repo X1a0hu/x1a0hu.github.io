@@ -37,13 +37,13 @@
 
   const icons = {
     cds: 'library', tapes: 'cassette-tape', covers: 'layout-grid', vinyl: 'disc-3',
-    spin: 'disc-3', player: 'audio-lines', vhs: 'cassette-tape', dvd: 'disc-3',
-    spines: 'library', books: 'book-open', scenes: 'film', stubs: 'ticket',
+    player: 'audio-lines', vhs: 'cassette-tape', dvd: 'disc-3',
+    spines: 'library', scenes: 'film', stubs: 'ticket',
     timeline: 'clock-3', wall: 'panels-top-left',
   };
   const labels = {
-    Player: '曲目', Covers: '封面', 'Vinyl Spin': '唱机', CDs: 'CD 架',
-    Posters: '海报', Scenes: '画幅', Spines: '书脊', Books: '立体书',
+    Player: '曲目', Covers: '封面', CDs: 'CD 架',
+    Posters: '海报', Scenes: '画幅', Spines: '书脊',
   };
 
   function categoryButton(kind) {
@@ -123,11 +123,6 @@
       }
     }
     updateStage(stage, view, showJacket);
-    const inspect = byId('inspect-object');
-    const models = window.HulabCatalog.filter(model => model.item === item);
-    const model = models.find(model => model.format === view.filter) || models[0];
-    inspect.hidden = !model;
-    if (model) inspect.href = model.url;
     const ticket = view.kind === 'tickets';
     byId('spotlight-cover-wrap').replaceChildren(createCoverImg(item, view.kind, 'art-img', true));
     text('spotlight-rank', `#${String(view.index + 1).padStart(2, '0')}`);

@@ -143,7 +143,7 @@
   }
 
   // Preserve the focused button and the rest of the rack on selection changes.
-  function updateStage(mediaStage, { items, index, kind, filter, look }, showJacket) {
+  function updateStage(mediaStage, { items, index, kind, look }, showJacket) {
     const item = items[index];
     if (!item) return;
     if (SPINE_MAP[look.id]) {
@@ -161,20 +161,6 @@
         else if (right > rack.scrollLeft + rack.clientWidth) rack.scrollLeft = right - rack.clientWidth;
       }
     }
-    if (look.id !== 'spin') return;
-    const white = isWhiteVinyl(item, filter);
-    const badge = el('span', `spin-spec-badge ${white ? 'is-white' : 'is-black'}`,
-      `${white ? '白胶' : '黑胶'} · 33⅓ RPM`);
-    const sleeve = el('div', 'spin-sleeve');
-    sleeve.append(createCoverImg(item, kind, 'art-img', true));
-    const record = el('div', `spin-record${white ? ' is-white-vinyl' : ''}`);
-    const label = el('div', 'spin-label');
-    label.style.background = item.accent || 'var(--accent)';
-    label.append(createCoverImg(item, kind, '', true), el('div', 'spin-hole'));
-    record.append(label);
-    const platter = mediaStage.querySelector('.platter-zone');
-    platter.setAttribute('aria-hidden', 'true');
-    platter.replaceChildren(badge, sleeve, record, el('div', 'spin-tonearm'));
   }
 
   function ticketStage(visibleItems, activeLook) {
@@ -246,30 +232,6 @@
     return grid;
   }
 
-  function spinStage(visibleItems, activeCategory, filter) {
-    const stage = el('div', 'turntable-stage');
-    const platter = el('div', 'platter-zone');
-    const picker = el('div', 'spin-picker');
-    visibleItems.forEach((item, idx) => {
-      const tBtn = document.createElement('button');
-      tBtn.type = 'button';
-      const thumbWhite = isWhiteVinyl(item, filter);
-      tBtn.className = 'spin-thumb-btn';
-      tBtn.dataset.idx = String(idx);
-      tBtn.title = `#${idx + 1} ${item.title} (${thumbWhite ? '白胶' : '黑胶'})`;
-      tBtn.setAttribute('aria-label', tBtn.title);
-      tBtn.appendChild(createCoverImg(item, activeCategory, 'art-img', idx < 8));
-
-      const dot = el('span', `spin-thumb-dot ${thumbWhite ? 'is-white' : 'is-black'}`);
-      dot.setAttribute('aria-hidden', 'true');
-      tBtn.appendChild(dot);
-      picker.appendChild(tBtn);
-    });
-
-    stage.append(platter, picker);
-    return stage;
-  }
-
   function playerStage(visibleItems, activeCategory) {
     const grid = el('div', 'media-grid is-player-grid');
     visibleItems.forEach((item, idx) => {
@@ -299,7 +261,6 @@
     const grid = el('div', `media-grid${activeLook === 'vinyl' ? ' is-vinyl-grid' : activeLook === 'scenes' ? ' is-scenes-grid' : ''}`);
 
     const isPosterRatio = (activeCategory === 'movies' || activeCategory === 'tv' || activeCategory === 'books') && activeLook === 'covers';
-    const isBook3D = activeLook === 'books';
     const isVhs = activeLook === 'vhs';
     const isScene = activeLook === 'scenes';
 
@@ -307,7 +268,7 @@
       const card = el('button', 'grid-card');
       card.dataset.idx = String(idx);
 
-      const artWrap = el('div', `art-wrap${isPosterRatio ? ' is-poster' : ''}${isBook3D ? ' is-book3d' : ''}${isVhs ? ' is-vhs' : ''}${isScene ? ' is-scene' : ''}`);
+      const artWrap = el('div', `art-wrap${isPosterRatio ? ' is-poster' : ''}${isVhs ? ' is-vhs' : ''}${isScene ? ' is-scene' : ''}`);
 
       if (isVhs) {
         const banner = el('div', 'vhs-banner');
@@ -373,8 +334,6 @@
         rack.appendChild(buildSpineElement(item, idx, SPINE_MAP[activeLook], activeCategory));
       });
       mediaStage.append(rack);
-    } else if (activeLook === 'spin') {
-      mediaStage.append(spinStage(visibleItems, activeCategory, filter));
     } else if (activeLook === 'player') {
       mediaStage.append(playerStage(visibleItems, activeCategory));
     } else {

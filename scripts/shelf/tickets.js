@@ -55,7 +55,16 @@
     return cell;
   }
 
-  // 票根正面随演出主题变化，四套主题共用右侧副券。
+  function dateAndVenue(item) {
+    const specs = el('div', 'tk-specs tk-specs-2');
+    specs.append(
+      makeSpecCell('日期 DATE', [item.date, item.time].filter(Boolean).join(' · ')),
+      makeSpecCell('场馆 VENUE', item.venue || item.city),
+    );
+    return specs;
+  }
+
+  // 票根正面随演出主题变化，各主题共用右侧副券。
   function buildTicketStub(item, index) {
     const btn = el('button');
     btn.dataset.idx = String(index);
@@ -68,7 +77,7 @@
       return btn;
     }
 
-    const theme = ['prism', 'mint', 'woodblock'].includes(item.ticketTheme) ? item.ticketTheme : 'ocean';
+    const theme = ['prism', 'mint', 'woodblock', 'print'].includes(item.ticketTheme) ? item.ticketTheme : 'ocean';
     btn.className = `ticket-card tk-${theme}`;
     btn.style.setProperty('--tk-accent', item.accent || '#ffd60a');
 
@@ -81,7 +90,18 @@
     // 2. 中部：按每场演出的视觉语言构建专属实体票排版
     const body = el('div', 'tk-body');
 
-    if (theme === 'ocean') {
+    if (theme === 'print') {
+      btn.style.setProperty('--tk-paper', item.color);
+      const head = el('div', 'tk-head');
+      head.append(el('span', 'tk-kicker', item.subtitle), el('strong', 'tk-code', item.cityCode));
+      const hero = el('div', 'tk-hero');
+      hero.append(
+        el('p', 'tk-artist', item.creator),
+        el('h3', 'tk-title', item.displayTitle || item.title),
+        el('p', 'tk-subline', item.displaySub),
+      );
+      body.append(head, hero, dateAndVenue(item));
+    } else if (theme === 'ocean') {
       // 【李志 · 跨海登机纪念票】
       const head = el('div', 'tk-head');
 
@@ -190,13 +210,7 @@
 
       hero.append(artist, title);
 
-      const specs = el('div', 'tk-specs tk-specs-2');
-      specs.append(
-        makeSpecCell('日期 DATE', [item.date, item.time].filter(Boolean).join(' · ')),
-        makeSpecCell('场馆 VENUE', item.venue || item.city),
-      );
-
-      frame.append(head, hero, specs);
+      frame.append(head, hero, dateAndVenue(item));
       body.appendChild(frame);
     }
 

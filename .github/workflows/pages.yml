@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir _site
           cp *.html *.css *.js favicon.svg .nojekyll THIRD_PARTY_NOTICES.md _site/
-          cp -R assets styles scripts vendor covers tickets _site/
+          cp -R assets styles scripts covers tickets _site/
       - name: Check the staged site and shelf logic
         env:
           HULAB_SITE_ROOT: _site

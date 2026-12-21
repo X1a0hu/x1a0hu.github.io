@@ -94,6 +94,8 @@
         if (category.filterMode === 'format') return itemFormats(item).includes(filter);
         return String(category.filterMode === 'year' ? item.year : item.era) === filter;
       });
+      // Only sort the filtered copy. Existing ticket links use the original config indices.
+      if (kind === 'tickets') items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       const index = Math.max(0, items.indexOf(target));
       return { kind, category, filters, looks, look, filter, q: request.q || '', items, index };
     }

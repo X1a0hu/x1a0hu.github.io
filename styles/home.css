@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Unifont Home';
-  src: url('../assets/fonts/unifont-home.woff2') format('woff2');
+  src: url('../assets/fonts/unifont-home.woff2?v=2') format('woff2');
   font-display: swap;
 }
 
@@ -162,7 +162,7 @@
 .show-date { font: 500 1.0625rem var(--font-pixel); }
 .show-info { display: grid; gap: 4px; }
 .shows a:hover strong, .shows a:hover .icon, .directory a:hover { color: var(--accent); }
-.directory { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+.directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(27%, 1fr)); gap: 0 48px; }
 .directory a { padding: 18px 0; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 12px; }
 .directory .icon { margin-left: auto; }
 

@@ -40,6 +40,21 @@ test('every filter and look restores the same order and selection from the URL',
   }
 });
 
+test('backfilled tickets sort by date without changing existing links', () => {
+  const festival = { date: '2023.09.16–17', year: '2023' };
+  const winter = { date: '2023.12.23', year: '2023' };
+  const summer = { date: '2025.07.24', year: '2025' };
+  const items = [festival, summer, winter];
+  const tickets = { ...library.categories.tickets, items };
+  const { view } = createLibrary({ categories: { tickets } });
+  assert.deepEqual(view({ kind: 'tickets' }).items, [summer, winter, festival]);
+  const filtered = view({ kind: 'tickets', look: 'timeline', filter: '2023', item: '0' });
+  assert.deepEqual(filtered.items, [winter, festival]);
+  assert.equal(filtered.items[filtered.index], festival);
+  assert.equal(toParams(filtered).get('item'), '0');
+  assert.deepEqual(items, [festival, summer, winter]);
+});
+
 test('album views only show formats in the collection and support multiple editions', () => {
   const items = [{ formats: ['cd'] }, { formats: ['cd', 'white-vinyl'] }, { formats: ['black-vinyl'] }];
   const albums = { ...library.categories.albums, items };
@@ -60,6 +75,21 @@ test('year and reading period use distinct fields and tolerate new years', () =>
   assert.equal(view({ kind: 'books', filter: '2030' }).items[0], items[0]);
   assert.equal(view({ kind: 'books', filter: '2030' }).items.length, 1);
   assert.equal(view({ kind: 'tickets', filter: '2004' }).items[0], items[1]);
+});
+
+test('empty categories stay out of navigation and return when records are added', () => {
+  const albums = { items: [{ title: 'Album' }] };
+  const songs = { items: [] };
+  const config = { categories: { albums, songs } };
+  const empty = createLibrary(config);
+  assert.deepEqual([...empty.keys], ['albums']);
+  assert.equal(empty.total, 1);
+  assert.equal(empty.view({ kind: 'songs' }).kind, 'albums');
+  songs.items.push({ title: 'Song' });
+  const filled = createLibrary(config);
+  assert.deepEqual([...filled.keys], ['albums', 'songs']);
+  assert.equal(filled.total, 2);
+  assert.equal(filled.view({ kind: 'songs' }).items[0], songs.items[0]);
 });
 
 test('empty results, malformed URLs, search and an empty collection are safe', () => {
