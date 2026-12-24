@@ -4,7 +4,7 @@
   const { page } = document.body.dataset;
   const profile = window.SITE_CONFIG || {};
   const base = page === '404' && location.protocol !== 'file:' ? '/' : './';
-  const nav = { home: '首页', shelf: '书影音', notes: '笔记', about: '关于' };
+  const nav = { home: '首页', shelf: '书影音', diary: '日记', about: '关于' };
   const pageLink = key => `${base}${key === 'home' ? 'index' : key}.html`;
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${window.HULAB_ICONS[name]}</svg>`;
   window.HULAB = { icon };
@@ -16,7 +16,7 @@
       <a class="brand" href="${pageLink('home')}"><img src="${base}assets/hulab.svg" width="36" height="32" alt=""><span data-profile="name">HULAB</span></a>
       <nav id="primary-nav" aria-label="主导航">
         ${Object.entries(nav).map(([key, text]) => `
-          <a href="${pageLink(key)}" ${page === key ? 'aria-current="page"' : ''}>${text}</a>`).join('')}
+          <a href="${pageLink(key)}" ${page === key ? 'aria-current="page"' : ''}>${text}${key === 'diary' ? icon('lock') : ''}</a>`).join('')}
       </nav>
       <div class="utilities">
         <a class="github" data-link="github" href="https://github.com/X1a0hu" target="_blank" rel="noopener noreferrer" aria-label="GitHub（新标签页）">
@@ -77,35 +77,32 @@
     if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
   });
 
-  // Use native dialogs on home, and leave modified clicks to the browser.
+  // Only About opens in a dialog. The diary always uses its own page.
   if (page !== 'home' || !window.HTMLDialogElement) return;
-  for (const key of ['notes', 'about']) {
-    const link = header.querySelector(`a[href="${pageLink(key)}"]`);
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (header.classList.contains('expanded')) {
-        setMenu(false);
-        menu.focus();
-      }
-      const dialog = document.createElement('dialog');
-      dialog.className = 'panel';
-      dialog.setAttribute('aria-label', nav[key]);
-      dialog.innerHTML = `<button class="circle close-panel" type="button" aria-label="关闭" autofocus>${icon('x')}</button>`;
-      const content = document.getElementById(`${key}-content`).content.cloneNode(true);
-      content.querySelector('p').textContent = profile[key];
-      const github = content.querySelector('a');
-      if (github) github.href = header.querySelector('.github').href;
-      dialog.append(content);
-      document.body.append(dialog);
-      dialog.querySelector('button').onclick = () => dialog.close();
-      dialog.addEventListener('close', () => dialog.remove());
-      dialog.addEventListener('click', e => {
-        const rect = dialog.getBoundingClientRect();
-        if (e.target === dialog && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) dialog.close();
-      });
-      dialog.showModal();
+  const about = header.querySelector(`a[href="${pageLink('about')}"]`);
+  about.setAttribute('aria-haspopup', 'dialog');
+  about.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (header.classList.contains('expanded')) {
+      setMenu(false);
+      menu.focus();
+    }
+    const dialog = document.createElement('dialog');
+    dialog.className = 'panel';
+    dialog.setAttribute('aria-label', nav.about);
+    dialog.innerHTML = `<button class="circle close-panel" type="button" aria-label="关闭" autofocus>${icon('x')}</button>`;
+    const content = document.getElementById('about-content').content.cloneNode(true);
+    content.querySelector('p').textContent = profile.about;
+    content.querySelector('a').href = header.querySelector('.github').href;
+    dialog.append(content);
+    document.body.append(dialog);
+    dialog.querySelector('button').onclick = () => dialog.close();
+    dialog.addEventListener('close', () => dialog.remove());
+    dialog.addEventListener('click', e => {
+      const rect = dialog.getBoundingClientRect();
+      if (e.target === dialog && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) dialog.close();
     });
-  }
+    dialog.showModal();
+  });
 })();

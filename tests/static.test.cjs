@@ -28,7 +28,7 @@ function checkReference(source, value, checked) {
   }
 }
 
-for (const page of ['index.html', 'shelf.html', 'notes.html', 'about.html', '404.html']) {
+for (const page of ['index.html', 'shelf.html', 'diary.html', 'notes.html', 'about.html', '404.html']) {
   test(`${page} has all local scripts, styles, links and images`, () => {
     const html = read(page);
     assert.match(html, /<title>.+<\/title>/i);
@@ -41,6 +41,17 @@ for (const page of ['index.html', 'shelf.html', 'notes.html', 'about.html', '404
     }
   });
 }
+
+test('the diary has a dedicated page and the old notes link redirects there', () => {
+  const home = read('index.html');
+  const legacy = read('notes.html');
+  assert.match(home, /<a href="\.\/diary\.html">日记/);
+  assert.doesNotMatch(home, /notes\.html|(?:notes|diary)-content|笔记/);
+  assert.match(legacy, /http-equiv="refresh" content="0; url=\.\/diary\.html"/);
+  assert.match(legacy, /<a href="\.\/diary\.html">/);
+  assert.doesNotMatch(legacy, /<script|data-profile/);
+  assert.match(read('diary.html'), /data-page="diary"/);
+});
 
 test('home starts on the portrait with no bottom bar or visible collection', () => {
   const home = read('index.html');
@@ -58,6 +69,7 @@ test('profile and shelf configuration have valid defaults and local artwork', ()
   }
   const profile = window.SITE_CONFIG;
   assert.ok(profile.name.trim());
+  assert.ok(!Object.hasOwn(profile, 'notes') && !Object.hasOwn(profile, 'diary'));
   for (const key of ['github', 'source']) assert.equal(new URL(profile[key]).protocol, 'https:');
 
   const { categories, defaultCategory } = window.SHELF_CONFIG;

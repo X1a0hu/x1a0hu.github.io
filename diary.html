@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080f1c" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>日记 · HULAB</title>
+    <link rel="icon" href="./favicon.svg?v=2" sizes="any" type="image/svg+xml" />
+    <script src="./scripts/theme.js"></script>
+    <link rel="stylesheet" href="./styles.css?v=2" />
+    <link rel="stylesheet" href="./styles/diary.css" />
+    <script defer src="./site.config.js?v=3"></script>
+    <script defer src="./scripts/icons.js?v=4"></script>
+    <script defer src="./scripts/site.js?v=3"></script>
+    <script defer src="./scripts/diary-vault.js"></script>
+    <script defer src="./scripts/diary.js"></script>
+  </head>
+  <body class="diary" id="top" data-page="diary" translate="no">
+    <header class="site-header"><a class="plain-nav container" href="./index.html">← 回到首页</a></header>
+    <main class="container">
+      <section id="diary-cover" aria-labelledby="diary-title">
+        <div class="diary-gate">
+          <span class="kicker" lang="en"><i data-icon="lock"></i> PRIVATE DIARY</span>
+          <h1 id="diary-title">日记</h1>
+          <p>已上锁，仅限本人查看。</p>
+          <noscript>请开启 JavaScript 后解锁。</noscript>
+          <form id="unlock" autocomplete="off" hidden>
+            <div class="unlock-row">
+              <input id="unlock-code" type="password" aria-label="解锁码" placeholder="输入解锁码" autocomplete="off" autocapitalize="off" spellcheck="false" required />
+              <button type="submit">解锁<i data-icon="arrow-right"></i></button>
+            </div>
+            <button class="file-action" id="choose-key" type="button">使用钥匙文件解锁</button>
+            <input id="key-file" type="file" accept=".txt,.key" hidden />
+          </form>
+          <p id="gate-status" role="alert"></p>
+        </div>
+      </section>
+
+      <section id="diary-book" aria-label="我的日记" hidden>
+        <div class="book-heading">
+          <h1>日记</h1>
+          <button id="lock" class="lock-button" type="button"><i data-icon="lock"></i>立即上锁</button>
+        </div>
+        <div class="book-tools">
+          <input id="entry-date" type="date" min="0001-01-01" max="9999-12-31" aria-label="日记日期" autocomplete="off" />
+          <select id="history" aria-label="往日日记" autocomplete="off"></select>
+        </div>
+        <textarea id="entry" aria-label="日记正文" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="今天过得怎么样？"></textarea>
+        <p id="save-status" role="status"></p>
+        <div class="backup-tools">
+          <button type="button" id="export"><i data-icon="download"></i>导出加密备份</button>
+          <button type="button" id="import">导入备份</button>
+          <input id="backup-file" type="file" accept=".json" hidden />
+        </div>
+        <p class="storage-hint">日记只保存在此浏览器。换设备或清除浏览数据前，请先导出加密备份。</p>
+      </section>
+    </main>
+    <footer class="site-footer"></footer>
+  </body>
+</html>
